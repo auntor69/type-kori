@@ -38,11 +38,11 @@ bun run dev
 
 ```sh
 bun run typecheck       # tsc -b --noEmit, TS 7 strict + verbatimModuleSyntax
-bun run lint            # ESLint over src/ and scripts/
+bun run lint            # oxlint over src/ and scripts/
 bun run format:check    # Prettier check
 bun run test            # unit tests, Vitest
 bun run test:scripts    # attribution guard, OG generator, service worker
-bun run validate:text   # content validator (55 items awaiting review is normal)
+bun run validate:text   # content validator (78 items awaiting review is normal)
 bun run check:dictionary
 bun run check:attribution
 bun run build           # must produce a clean static build

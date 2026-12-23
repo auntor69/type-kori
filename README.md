@@ -8,7 +8,7 @@ Learn and practice typing Bangla on a PC keyboard — structured lessons, endles
 speed tests and honest progress tracking, **free, no sign-up, no ads**, and no
 data leaves your device.
 
-*structured lessons · endless stream · 12 lessons · 261 themes · 21 badges ·
+*structured lessons · endless stream · 18 lessons · 261 themes · 21 badges ·
 custom text · weak-key drills · a typing game · generated keyboard guide —
 instantly, in the browser, in English or বাংলা*
 
@@ -37,11 +37,11 @@ Two input modes:
   an OS layout, …). The app compares the Unicode your keyboard produces against
   the target text. Any layout works, and the app scores what you actually typed.
 - **Built-in mode (preview)** — the app converts Roman keystrokes into Bangla
-  itself, so nothing needs to be installed. The rules are backed by a real Bangla
-  word list: the first time the mode is used, the page fetches a correction index
-  of 11,221 spellings and the engine consults it whenever the rules alone would
-  spell a non-word (`Da^Talo` is ডাঁটালো instead of ডাঁটাল). Native speakers have
-  not signed off the rules yet, so it stays an opt-in preview and the system
+  itself, so nothing needs to be installed. The rules are backed by a small
+  correction index built only from the words the app teaches: the first time the
+  mode is used, the page fetches it and the engine consults it whenever the rules
+  alone would spell a non-word (`Tho^T` is ঠোঁট instead of ঠঁট). Native speakers
+  have not signed off the rules yet, so it stays an opt-in preview and the system
   keyboard remains the default.
 
 A word counts as correct when its final Unicode text matches the target after
@@ -56,8 +56,9 @@ them as one JSON file.
 | | |
 |---|---|
 | **Endless stream** | Untimed runs never run out — a fresh line of words is generated whenever the caret gets near the end, keeping up with 100+ WPM typists without a single visual jump. |
+| **Live random text** | Every visit draws its own first run in the browser, so no two visitors start on the same words. Every new test takes a fresh random seed; only a lesson drill, a daily challenge or a shared link is fixed. |
 | **Time / words / zen** | 15/30/60/120-second runs, 10/25/50/100-word goals that end exactly at the goal, or the endless zen stream (`Tab` ends it). |
-| **12 lessons** | A path from the vowels to conjuncts, numbers and real-world text — fixed drills, untimed, passed at 90% accuracy. |
+| **18 lessons** | A path from the vowels to conjuncts, numbers, everyday words and short paragraphs — fixed drills, untimed, passed at 90% accuracy. |
 | **Your own text** | A small named library of your own Bangla passages (12–1200 characters, ASCII or Bengali numerals — the other set can be repaired in with one click). Stored on your device, never uploaded. |
 | **Typing game** | `/game`: words fall, you type them before they land. Three speeds, one point per cluster, three lives. Same vocabulary as the endless stream. |
 | **Share a result** | A finished run becomes a 1200x630 PNG card, painted in the browser. No upload, no service — the file is yours. |
@@ -72,14 +73,14 @@ them as one JSON file.
 
 ## Lessons
 
-`/lessons` is a path of twelve short lessons, from the vowels to conjuncts, numbers
-and real-world text. Each lesson is a fixed drill set with no timer, passed at 90%
-accuracy. The curriculum and its copy are in `src/content/lessons.ts`, the drill
-texts in `content/lessons/drills.json`, and every drill carries the same
-`reviewed` flag as a practice text.
+`/lessons` is a path of eighteen short lessons, from the vowels to conjuncts,
+numbers, everyday words and short paragraphs. Each lesson is a fixed drill set
+with no timer, passed at 90% accuracy. The curriculum and its copy are in
+`src/content/lessons.ts`, the drill texts in `content/lessons/drills.json`, and
+every drill carries the same `reviewed` flag as a practice text.
 
 <p align="center">
-  <img src="docs/assets/lessons.png" alt="The lesson path: twelve lessons from vowels to real-world text" width="100%" />
+  <img src="docs/assets/lessons.png" alt="The lesson path: eighteen lessons from vowels to short paragraphs" width="100%" />
 </p>
 
 ## Your own text
@@ -167,7 +168,7 @@ result cannot disagree.
 
 Astro (static output) + TypeScript, Preact for the interactive islands, Tailwind
 CSS v4 with the CSS-variable tokens in `src/styles/tokens.css`, Vitest for unit
-tests, ESLint and Prettier for lint and format. Content pages are prerendered
+tests, oxlint and Prettier for lint and format. Content pages are prerendered
 HTML; only the typing area and the settings drawer ship JavaScript. There is no
 backend.
 
@@ -195,7 +196,7 @@ Other scripts:
 | `bun run build` | Production build to `dist/` |
 | `bun run preview` | Serve the built output |
 | `bun run typecheck` | `tsc -b --noEmit` |
-| `bun run lint` | ESLint over the source and scripts |
+| `bun run lint` | oxlint over the source and scripts |
 | `bun run format` | Prettier writes the formatted files |
 | `bun run format:check` | Prettier check only (CI gate) |
 | `bun run test` | Unit tests (Vitest) |
@@ -205,10 +206,10 @@ Other scripts:
 | `bun run check:attribution` | Authorship guard: tracked files + commit messages |
 | `node scripts/generate-og.mjs` | Regenerate the per-page social cards in `dist/` (the build runs it for you) |
 | `bun run validate:text` | Content validator: characters, encodings, review flags |
-| `bun run build:dictionary` | Rebuild the word list built-in mode consults (`public/dictionary/bn.txt`) |
-| `bun run check:dictionary` | Fail when that file is out of date against the grammar (CI runs it) |
+| `bun run build:dictionary` | Rebuild the correction index built-in mode consults (`public/dictionary/bn.txt`) |
+| `bun run check:dictionary` | Fail when that file is out of date against the app's vocabulary (CI runs it) |
 
-Pages: `/` (practice), `/lessons` (the twelve-lesson path, one page per lesson),
+Pages: `/` (practice), `/lessons` (the eighteen-lesson path, one page per lesson),
 `/game` (the arcade mode), `/progress` (history and data), `/keyboard` (input
 modes and the cheat sheet), `/guides` and `/guide/<slug>`, `/faq`, `/about`,
 `/privacy`. Every page has an English mirror under `/en/`, and every built page
@@ -222,7 +223,7 @@ bun run test:scripts   # the attribution guard, the OG generator, the service wo
 bun run typecheck
 bun run lint && bun run format:check
 bun run build && bun run test:a11y   # axe over every built page
-# layout and deferred-hydration check against a served build:
+# layout and hydration check against a served build:
 bun run preview & bun run verify:layout
 ```
 
@@ -276,25 +277,21 @@ where it came from in the file's own `meta.sources`, and a row is only marked
 Built-in mode therefore ships as an opt-in preview, not the default. The full
 licence analysis is in `docs/DECISIONS.md`.
 
-### The word list
+### The correction index
 
 A rule table can spell Bangla but cannot know which spellings are words — the one
-thing the reference implementation's own ~150,000-word dictionary does better. So
-built-in mode has a word list too, and it is not copied from anyone's:
-`content/dictionary/bn_BD.dic` is the LibreOffice Bengali spell-check dictionary,
-vendored verbatim at a pinned revision with its licence, and
-`bun run build:dictionary` derives the index the engine reads. Only *corrections*
-ship, which is why the index is 11,221 spellings rather than 90,000: a spelling
-whose rule output is already a real word is left alone, because preferring the
-other word would be a guess with no frequency data behind it. The app's own lesson
-and practice words are folded in as words at build time, so a correction can never
-make a target impossible to type.
+thing the reference implementation's own ~150,000-word dictionary does better.
+Built-in mode consults a correction index too, but it is derived only from content
+this project owns: `bun run build:dictionary` takes every word of the shipped
+practice texts and lesson drills and writes out the spellings the rules get
+wrong (25 corrections in the current content, about 0.5 KiB). A spelling whose
+rule output is already a real word is left alone, because preferring the other
+word would be a guess with no frequency data behind it. No third-party word list
+is vendored or fetched; for any word outside the app's own vocabulary the engine
+uses its rules alone.
 
-The list is fetched on demand and cached by the service worker, so built-in mode
+The index is fetched on demand and cached by the service worker, so built-in mode
 works offline after one visit and system-keyboard users never download it.
-`content/dictionary/NOTICE.md` records its provenance, its **GPL-2.0-only**
-licence (the rest of the project is MIT), and how to remove it — the engine falls
-back to its rules.
 
 One row exists for a different reason: the period key types the danda (`।`).
 Nothing in the published guide documents that, but a Roman keyboard cannot
@@ -309,11 +306,9 @@ not be finished in built-in mode. It is marked `unsourced` and listed in
 - Lesson and practice text: original content of this project, released under CC0
   (`content/`), unless a file states otherwise.
 - The phonetic grammar: original to this project, MIT, like the rest of the code.
-- The word list (`content/dictionary/`, `public/dictionary/bn.txt`): the LibreOffice
-  `bn_BD` Bengali spell-check dictionary and the index derived from it,
-  **GPL-2.0-only**. It is vendored data rather than code;
-  `content/dictionary/NOTICE.md` records the exact revision, the provenance and
-  how to remove it.
+- The correction index (`public/dictionary/bn.txt`): generated only from the
+  project's own lesson and practice words, so it carries the same licence as
+  that content. No third-party word list is vendored or shipped.
 
 ---
 

@@ -8,24 +8,31 @@ All notable changes to Type Kori are recorded in this file. The format follows
 
 First public release of the static Bangla typing trainer
 (<https://typekori.vercel.app>). No backend, no account, no tracker: progress,
-settings and pasted texts live in `localStorage`.
+settings and pasted texts live in `localStorage`. The whole repository is MIT
+(code, grammar, index) and CC0 (original lesson and practice text).
 
 ### Added
 
 - Practice page: endless word stream, timed runs (15/30/60/120 s), word goals
   (10/25/50/100), zen mode and custom text, with live WPM, accuracy, time, KPM
   and combo.
+- Live random practice: every visit draws its own first run in the browser with
+  a fresh random seed, and every new test takes a fresh random seed. No two
+  visitors start on the same words, and no shared preset first text is sent.
 - Two input modes: the system keyboard (any installed Bangla layout) and an
   opt-in built-in phonetic preview with an on-screen key hint. The hint walks a
   spelling that reaches the target word instead of guessing from half-typed
   output.
 - Own grammar for the phonetic conventions (`src/engine/input/phonetic-rules.json`)
-  with provenance per row, plus an on-demand correction index of 11,221 spellings
-  derived from the LibreOffice `bn_BD` word list.
+  with provenance per row, plus a small on-demand correction index built only
+  from the project's own vocabulary.
 - Typing engine: own grapheme-cluster splitter, word-by-word comparison,
   word/keystroke/accuracy/consistency metrics and a pure session state machine.
-- Twelve lessons with a 90% pass criterion; weak-key, mistake-notebook, adaptive
-  and daily-challenge drills.
+- Eighteen lessons with a 90% pass criterion: the twelve of the original path
+  plus six everyday lessons (everyday words, family and people, market and
+  numbers, time and dates, study and work, short paragraphs), with 23 new drills
+  — 52 drills in total; plus weak-key, mistake-notebook, adaptive and
+  daily-challenge drills.
 - Custom text library (up to 20 named passages) with digit repair, and
   shareable test links.
 - Typing game (`/game`) with three speeds, lives and reduced-motion list view.
@@ -37,11 +44,18 @@ settings and pasted texts live in `localStorage`.
   `FAQPage` structured data, keyboard guide generated from the grammar.
 - Offline PWA: hand-written service worker, manifest, per-page social cards,
   sitemap with `hreflang`, canonical URLs.
-- Gates: typecheck, unit tests (739), script tests (32), content validation,
-  dictionary freshness, attribution guard, axe over every built page, and the
+- Gates: typecheck, unit tests, script tests, content validation, dictionary
+  freshness, attribution guard, axe over every built page, and the
   headless-browser layout/hydration check.
 - Lint and format gate: oxlint and Prettier, run in CI.
 - `CHANGELOG.md` and package version `0.1.0`.
+
+### Changed
+
+- The third-party word list is removed. The phonetic correction index is
+  derived only from the words of the app's own practice texts and lesson drills,
+  so the repository is MIT/CC0 throughout; every other word is spelled by the
+  grammar's rules.
 
 ### Fixed
 
@@ -49,6 +63,8 @@ settings and pasted texts live in `localStorage`.
   chose that style; the `numerals` field was stored but never read.
 - The practice key handler no longer reads the first render's sound setting or
   session, which stopped the wrong-script and wrong-word blips from playing.
+- The home page no longer gives every visitor the same first text: it draws
+  fresh random words in the browser on load instead of shipping a shared preset.
 - The dev server binds loopback (`127.0.0.1`) for a local run and all
   interfaces only when `PORT` is set for a hosted preview.
 
@@ -59,5 +75,3 @@ settings and pasted texts live in `localStorage`.
   fails on purpose until then.
 - The Safari/macOS cross-browser pass and the Search Console submission are
   owner tasks; Chromium is covered by the automated layout check.
-- The vendored word list is GPL-2.0-only data while the code is MIT; see
-  `content/dictionary/NOTICE.md`.

@@ -941,4 +941,48 @@ with the reason. Newest last.
   recorded as open in `PROGRESS.md`.
 - 2026-12-23 — **Dependabot security updates and vulnerability alerts are enabled
   on the repository** (they were off), matching Section 12 of the masterplan.
+- 2026-12-23 — **The GPL-2.0-only third-party word list is removed; the whole
+  repository is MIT/CC0.** At the owner's request the vendored LibreOffice
+  `bn_BD.dic`, its `COPYING` and its notice are deleted from `content/dictionary/`.
+  A third-party GPL file cannot be relicensed by relabelling it, so the only
+  clean way to make the repository MIT-only was to delete the data. The
+  2026-10-15 entry above is reversed accordingly: built-in mode still consults a
+  correction index, but `scripts/build-dictionary.ts` now builds it from
+  `targetWords()` — the words of the project's own practice texts and lesson
+  drills — and from nothing else. With the current content that is 350 words →
+  373 spellings → 25 shipped corrections in 0.5 KiB (`public/dictionary/bn.txt`);
+  every other word is spelled by the rules alone, as before the list existed.
+  The `--format`/`--limit` and source-path options are gone with the file format
+  that needed them. The asset tests now assert the index is non-empty and smaller
+  than the vocabulary instead of the old 1,000-entry/5,000-word thresholds.
+  README, CHANGELOG and `docs/VERIFY.md` item 28 are updated; earlier entries in
+  this file stay as the record of what was true then.
+- 2026-12-23 — **Six everyday lessons and 23 drills are added at the owner's
+  request.** Lessons 13–18 are `everyday-words`, `family-people`,
+  `market-numbers`, `time-dates`, `study-work` and `short-paragraphs`
+  (`drill-30`…`drill-52`). The path now has 18 lessons and 52 drills (plus the 26
+  practice texts) — 78 unreviewed items, all still `reviewed: false` for the
+  native speaker pass. The lessons index copy says eighteen, and the
+  all-lessons badge becomes `lesson18` at a threshold of 18 (id and label moved
+  together so "all lessons" stays true); `lessons.test.ts` checks the 18 lessons
+  in order. The original twelve lessons of Section 8 are unchanged.
+- 2026-12-23 — **Home free practice draws a fresh random first run on every
+  visit.** The complaint was exact: the home page passed `seed={1}`, so every
+  visitor got the same first 36 words, because static HTML cannot vary per visit
+  and the island hydrated on the first interaction to keep the engine off the
+  load path. Now `PracticeIsland` takes `live`: the home page hydrates as the
+  page loads and the initial run takes its seed from `randomSeed()`, which uses
+  `crypto.getRandomValues` (new runs and the difficulty/funbox rebuild use it
+  too, instead of `Date.now()`). The server side of a live page renders the words
+  area empty — a shared preset text never flashes — and CSS
+  `.typing-text:empty` reserves three lines' height so the page does not jump
+  when the words arrive. Lesson drills, the daily challenge (`seedFromKey`),
+  custom pastes and share links stay deterministic, and a lesson page keeps its
+  server-rendered drill and deferred hydration; the fetch-and-replay path for a
+  keystroke typed while the module loads is still tested. The cost is recorded,
+  not hidden: the home page now fetches the engine chunk on load again (lesson
+  pages do not), which is the price of per-visit random words on a static host.
+  `scripts/verify-layout.mjs` replaces the "engine not fetched before
+  interaction" assertion with: the words are on screen without interaction, the
+  engine loaded with the page, and two fresh visits draw different first text.
 

@@ -291,3 +291,19 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   The suite is 665 tests across 39 files plus the `scripts/` helpers, and
   `bun tsc -b --noEmit` is clean. The Bangla these features introduced is a first
   draft and is listed in `docs/VERIFY.md` (items 23–42).
+- 2026-12-23 — the third-party word list is gone. The GPL-2.0-only LibreOffice
+  `bn_BD` dictionary is removed from `content/dictionary/` at the owner's request,
+  and `scripts/build-dictionary.ts` now derives the correction index only from the
+  app's own vocabulary (`targetWords()`): 350 words → 25 shipped corrections,
+  0.5 KiB. The whole repository is MIT/CC0; see `DECISIONS.md`.
+- 2026-12-23 — six more lessons and 23 new drills at the owner's request: lessons
+  13–18 (everyday words, family and people, market and numbers, time and dates,
+  study and work, short paragraphs). 18 lessons and 52 drills in total, all new
+  copy still `reviewed: false` (78 unreviewed items).
+- 2026-12-23 — the home speed test is live-random: every visit draws its own
+  first run in the browser with a fresh random seed, so no two visitors start on
+  the same words. The server sends the words area empty (height reserved); the
+  island hydrates at page load for live practice, while lesson drills keep their
+  server-rendered fixed text and deferred hydration. `verify-layout.mjs` now
+  asserts words on screen without interaction and different first text across two
+  visits.
