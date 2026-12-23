@@ -36,6 +36,8 @@ interface Props {
   onRestart: () => void;
   onNext: () => void;
   onUseBuiltin: () => void;
+  /** Start a short drill from the missed words, or null when it is not offered. */
+  onPracticeMistakes: (() => void) | null;
 }
 
 export default function PracticeResults({
@@ -54,6 +56,7 @@ export default function PracticeResults({
   onRestart,
   onNext,
   onUseBuiltin,
+  onPracticeMistakes,
 }: Props) {
   const t = useTranslations(lang);
 
@@ -207,6 +210,16 @@ export default function PracticeResults({
             class="rounded-control border border-border bg-surface px-4 py-2 text-sm font-medium text-text transition-colors duration-150 ease-out hover:bg-surface-2"
           >
             {t("custom.useBuiltin")}
+          </button>
+        )}
+
+        {onPracticeMistakes !== null && mistakes.length > 0 && (
+          <button
+            type="button"
+            onClick={onPracticeMistakes}
+            class="rounded-control border border-accent/40 bg-accent-soft px-4 py-2 text-sm font-medium text-text transition-colors duration-150 ease-out hover:opacity-90"
+          >
+            {t("results.practiceMistakes")}
           </button>
         )}
 

@@ -8,8 +8,9 @@ All notable changes to Type Kori are recorded in this file. The format follows
 
 First public release of the static Bangla typing trainer
 (<https://typekori.vercel.app>). No backend, no account, no tracker: progress,
-settings and pasted texts live in `localStorage`. The whole repository is MIT
-(code, grammar, index) and CC0 (original lesson and practice text).
+settings and pasted texts live in `localStorage`. Code, grammar and original
+content are MIT/CC0; the vendored LibreOffice `bn_BD` word list under
+`content/dictionary/` is GPL-2.0-only data (see its `NOTICE.md`).
 
 ### Added
 
@@ -24,17 +25,23 @@ settings and pasted texts live in `localStorage`. The whole repository is MIT
   spelling that reaches the target word instead of guessing from half-typed
   output.
 - Own grammar for the phonetic conventions (`src/engine/input/phonetic-rules.json`)
-  with provenance per row, plus a small on-demand correction index built only
-  from the project's own vocabulary.
+  with provenance per row, plus an on-demand word list index built from the
+  LibreOffice Bengali word list, the project's own vocabulary and a curated list
+  of everyday Roman spellings (`content/common-words.json`).
 - Typing engine: own grapheme-cluster splitter, word-by-word comparison,
   word/keystroke/accuracy/consistency metrics and a pure session state machine.
-- Eighteen lessons with a 90% pass criterion: the twelve of the original path
-  plus six everyday lessons (everyday words, family and people, market and
-  numbers, time and dates, study and work, short paragraphs), with 23 new drills
-  — 52 drills in total; plus weak-key, mistake-notebook, adaptive and
-  daily-challenge drills.
+- Twenty-four lessons with a 90% pass criterion: the twelve of the original
+  path, six everyday lessons (everyday words, family and people, market and
+  numbers, time and dates, study and work, short paragraphs) and six advanced
+  lessons (punctuation and sentences, numbers and dates, conversation,
+  applications and notices, and two sets of long job-test passages) — 76 drills
+  in total; plus weak-key, mistake-notebook, adaptive and daily-challenge
+  drills. 35 practice texts in total.
 - Custom text library (up to 20 named passages) with digit repair, and
   shareable test links.
+- Results action **Practice missed words**: starts a short drill from the words the
+  finished run got wrong (not shown inside a lesson, which has its own drills).
+- Five-minute test chip (300 s) for job-test practice.
 - Typing game (`/game`) with three speeds, lives and reduced-motion list view.
 - Progress page: personal bests per test type, 21 badges, streaks, most-missed
   clusters, miss-rate heat grid, run detail view, JSON export/import/reset.
@@ -52,10 +59,13 @@ settings and pasted texts live in `localStorage`. The whole repository is MIT
 
 ### Changed
 
-- The third-party word list is removed. The phonetic correction index is
-  derived only from the words of the app's own practice texts and lesson drills,
-  so the repository is MIT/CC0 throughout; every other word is spelled by the
-  grammar's rules.
+- The phonetic word list now carries 11,896 spellings (385 KiB, fetched
+  only when built-in phonetic mode is used). The vendored LibreOffice `bn_BD`
+  dictionary is back beside the project's own words, and 697 of 1,149 curated
+  everyday spellings (`bazar` → বাজার, `bari` → বাড়ি, `amra` → আমরা, `korte` →
+  করতে, `shikkha` → শিক্ষা) win
+  over the rules so real typing gives the common word. An entry the rules already
+  spell right is skipped to keep the index small.
 
 ### Fixed
 

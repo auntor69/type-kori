@@ -995,4 +995,53 @@ with the reason. Newest last.
   dev server console and by a Playwright walkthrough of the home test, time
   mode, lessons, daily challenge, progress, English pages and built-in phonetic
   mode — no console errors, no failed requests.
+- 2026-12-23 — **The full word list is restored, and everyday spellings are
+  curated on top of it.** The owner's priority is the best Bangla typing site,
+  not the licence: the earlier removal of the GPL-2.0 LibreOffice `bn_BD`
+  dictionary is reversed. `content/dictionary/` is back (COPYING, NOTICE.md,
+  `bn_BD.dic`), and `scripts/build-dictionary.ts` builds the index from that
+  list plus `targetWords()` as before. That alone still left common phonetic
+  typing wrong, because the big list keys are formal inversions (`bajar`,
+  `amora`, `baRi`, `korote`), not what people type. A new original file,
+  `content/common-words.json` (CC0), lists 958 everyday Roman spellings with the
+  common Bangla word they mean. The build merges it ahead of the rules: every
+  mapping whose output differs from the rules' own answer ships with its word
+  first and wins (560 entries; 398 the rules already spell right are skipped).
+  A mapping that would take a spelling of one of the app's own targets is
+  skipped, and any other word whose own spelling is taken is dropped so nothing
+  listed becomes untypeable. The shipped index is 11,759 spellings, 381 KiB
+  raw, about 0.10 MiB gzip, still fetched only for built-in mode. Spot checks
+  that used to be wrong now give the common word: `sonar` → সোনার, `amra` →
+  আমরা, `bazar` → বাজার, `bari` → বাড়ি, `valobasha` → ভালোবাসা, `school` →
+  স্কুল, `korte` → করতে, `korbo` → করব, `jabo` → যাব, `dhonnobad` → ধন্যবাদ,
+  `shundor` → সুন্দর. The asset tests now check every curated mapping, keep the
+  older invariant that every listed word can be typed (by its own inverse or a
+  shipped spelling), and still check that no own target becomes impossible to
+  type. The 958 spellings are unreviewed and listed for the native speaker in
+  `docs/VERIFY.md` item 28; README, CHANGELOG, CONTRIBUTING and the PROGRESS
+  ledger are updated to match.
+- 2026-12-23 — **Depth pass: six advanced lessons, longer passages, a five-minute
+  chip and a missed-word drill.** The owner asked what still kept this from
+  being the best Bangla typing site. The gaps were depth of learning material
+  and exam-style practice, so the work adds lessons 19–24 — punctuation and
+  sentences, numbers and dates, conversation, applications and notices, and two
+  job-test passage sets (`drill-53`…`drill-76`, 24 drills) — plus nine practice
+  texts (35 in total, 15 easy / 11 medium / 9 hard). All new copy is original,
+  `reviewed: false`, and listed in `docs/VERIFY.md` item 2: 111 unreviewed items.
+  Every new word passes the existing guard that built-in mode can produce it
+  from its reference spelling. `lesson18` becomes `lesson24` (id, threshold and
+  labels together), the lessons copy says twenty-four, and `TIME_CHIPS` gains
+  300 s so a five-minute job-test run is one click away. A finished run outside
+  a lesson shows **Practice missed words** (`results.practiceMistakes`): it
+  builds a short untimed drill from the missed words and plays it like the
+  notebook drill. The curated common-spelling list grew from 958 to 1,149
+  entries (697 now change the answer; 452 the rules already spell right), so the
+  index is 11,896 spellings, 385 KiB raw, about 0.10 MiB gzip. The phone layout
+  is also tightened: below 640 px the typing size is capped at 24 px with a
+  1.85 line height and the home gap before the test is smaller, so the first
+  lines of a run fit above the fold beside the controls; the 390 px check shows
+  no sideways overflow on the home page or a lesson. Tests, README, CHANGELOG,
+  CONTRIBUTING, VERIFY and PROGRESS counts are updated to match. Native-speaker
+  review of the content and spellings remains the one gap the agent cannot
+  close.
 

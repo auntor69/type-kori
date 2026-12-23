@@ -18,10 +18,10 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COPY_FIELDS = ["title", "summary", "intro", "keys"] as const;
 
 describe("the lesson path", () => {
-  it("has the twelve lessons of Section 8 plus the six everyday lessons, in order", () => {
-    expect(lessons).toHaveLength(18);
+  it("has the twelve original lessons plus six everyday and six advanced lessons, in order", () => {
+    expect(lessons).toHaveLength(24);
     expect(lessons.map((lesson) => lesson.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
     ]);
   });
 

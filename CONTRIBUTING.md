@@ -13,8 +13,11 @@ the repository works so your first PR goes smoothly.
    listed in `docs/VERIFY.md` — never silently, never marked done.
 3. **Original work only.** Code is MIT; text in `content/` is CC0. The phonetic
    grammar is written from scratch (the well-known reference implementations are
-   GPL/MPL/unlicensed and cannot be copied). Do not paste code or text you do
-   not have the licence for.
+   GPL/MPL/unlicensed and cannot be copied). The one exception is the vendored
+   word list in `content/dictionary/`, which is GPL-2.0-only data with its
+   `COPYING` and `NOTICE.md` beside it — do not copy code from it or add files
+   there without a licence. Do not paste code or text you do not have the licence
+   for.
 4. **No attribution strings anywhere.** The repo enforces an authorship guard:
    commit messages and tracked files are scanned, and CI runs the same scan.
    Write your work, not your tooling.
@@ -42,7 +45,7 @@ bun run lint            # oxlint over src/ and scripts/
 bun run format:check    # Prettier check
 bun run test            # unit tests, Vitest
 bun run test:scripts    # attribution guard, OG generator, service worker
-bun run validate:text   # content validator (78 items awaiting review is normal)
+bun run validate:text   # content validator (111 items awaiting review is normal)
 bun run check:dictionary
 bun run check:attribution
 bun run build           # must produce a clean static build

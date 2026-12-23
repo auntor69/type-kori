@@ -295,7 +295,8 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   `bn_BD` dictionary is removed from `content/dictionary/` at the owner's request,
   and `scripts/build-dictionary.ts` now derives the correction index only from the
   app's own vocabulary (`targetWords()`): 350 words → 25 shipped corrections,
-  0.5 KiB. The whole repository is MIT/CC0; see `DECISIONS.md`.
+  0.5 KiB. The whole repository is MIT/CC0; see `DECISIONS.md`. (Reversed later the
+  same day: the word list is restored below.)
 - 2026-12-23 — six more lessons and 23 new drills at the owner's request: lessons
   13–18 (everyday words, family and people, market and numbers, time and dates,
   study and work, short paragraphs). 18 lessons and 52 drills in total, all new
@@ -307,3 +308,30 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   server-rendered fixed text and deferred hydration. `verify-layout.mjs` now
   asserts words on screen without interaction and different first text across two
   visits.
+- 2026-12-23 — the full word list is back, and built-in mode now knows how people
+  really type. At the owner's request the vendored LibreOffice `bn_BD` dictionary
+  returns to `content/dictionary/` (11,222 rescued spellings from it and the
+  app's targets), and a new original list, `content/common-words.json`, adds
+  everyday Roman spellings with the common word they mean. 560 of its 958
+  entries ship in the index (`amra` → আমরা, `bazar` → বাজার, `bari` → বাড়ি,
+  `korte` → করতে, `dhonnobad` → ধন্যবাদ); the rest the rules already spell right,
+  and a mapping that would shadow one of the app's own practice words is skipped.
+  The shipped index is 11,759 spellings, 381 KiB raw, about 0.10 MiB gzip. The word
+  list is GPL-2.0-only data again while the code stays MIT; README, CHANGELOG,
+  CONTRIBUTING, `VERIFY.md` item 28 and `DECISIONS.md` record the choice. The
+  958 curated spellings await a native speaker's review.
+- 2026-12-23 — the live home page no longer logs a hydration mismatch: the first
+  client render keeps the words area empty (matching the server) and a mount
+  effect draws the random run. Found in the dev server console and fixed in
+  `Practice.tsx`; see `DECISIONS.md`.
+- 2026-12-23 — depth pass for lessons, drills and speed tests. Six advanced
+  lessons (19–24) join the path: punctuation and sentences, numbers and dates,
+  conversation, applications and notices, and two sets of long job-test
+  passages. With 24 new drills (`drill-53`…`drill-76`) and nine new practice
+  texts the library is now 24 lessons, 76 drills and 35 practice texts — 111
+  unreviewed items, all still `reviewed: false` and listed in `docs/VERIFY.md`.
+  The all-lessons badge becomes `lesson24`, the lessons copy says twenty-four,
+  the time chips gain 300 s for job-test runs, and a finished run outside a
+  lesson offers **Practice missed words** to drill the words it got wrong. The
+  curated everyday spelling list grows to 1,149 entries (697 shipped); the
+  dictionary index is 11,896 spellings, 385 KiB.

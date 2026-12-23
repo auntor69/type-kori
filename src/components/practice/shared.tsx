@@ -9,7 +9,7 @@ import type { ClusterState, WordStatus } from "../../engine/compare";
 import type { CaretStyle } from "../../lib/settings";
 
 /** Time-mode chips in **seconds**, monkeytype-style. */
-export const TIME_CHIPS: readonly number[] = [15, 30, 60, 120];
+export const TIME_CHIPS: readonly number[] = [15, 30, 60, 120, 300];
 export const WORD_GOALS: readonly number[] = [10, 25, 50, 100];
 export const TEST_MODES = ["time", "words", "zen", "custom"] as const;
 export type TestMode = (typeof TEST_MODES)[number];

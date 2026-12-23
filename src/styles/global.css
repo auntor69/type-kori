@@ -158,6 +158,15 @@
   line-height: var(--typing-leading);
 }
 
+/* On phones the chosen size is capped and the leading tightened, so the first
+   lines of a run fit above the fold beside the controls. */
+@media (max-width: 640px) {
+  .typing-text {
+    font-size: min(var(--typing-size), 24px);
+    line-height: 1.85;
+  }
+}
+
 /* Live free practice draws its first words in the browser, so the server sends
    the words area empty. Hold the height of the first lines until the words
    arrive, so the page does not jump when they do. */
