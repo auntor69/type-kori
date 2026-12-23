@@ -210,10 +210,7 @@ export function loadErrorMap(storage: StorageAdapter = availableStorage()): Erro
   return readJson(ERROR_MAP_KEY, parseErrorMap, storage) ?? {};
 }
 
-export function saveErrorMap(
-  map: ErrorMap,
-  storage: StorageAdapter = availableStorage(),
-): boolean {
+export function saveErrorMap(map: ErrorMap, storage: StorageAdapter = availableStorage()): boolean {
   return writeJson(ERROR_MAP_KEY, map, storage);
 }
 
@@ -271,9 +268,7 @@ export function mostMissed(
   return Object.entries(map)
     .map(([cluster, stat]) => ({ cluster, missed: stat.missed, seen: stat.seen }))
     .filter((entry) => entry.missed > 0)
-    .sort(
-      (a, b) => b.missed - a.missed || b.seen - a.seen || a.cluster.localeCompare(b.cluster),
-    )
+    .sort((a, b) => b.missed - a.missed || b.seen - a.seen || a.cluster.localeCompare(b.cluster))
     .slice(0, limit);
 }
 
@@ -544,10 +539,7 @@ export function parseBackupText(text: string): Backup | null {
  * one-item library so importing a file from the previous version keeps the paste
  * instead of discarding it.
  */
-export function applyBackup(
-  backup: Backup,
-  storage: StorageAdapter = availableStorage(),
-): boolean {
+export function applyBackup(backup: Backup, storage: StorageAdapter = availableStorage()): boolean {
   const settingsStored = saveSettings(backup.settings, storage);
   const runsStored = saveRuns(backup.runs, storage);
   const mapStored = saveErrorMap(backup.errorMap, storage);

@@ -14,17 +14,71 @@
   },
 
   "vowels": [
-    { "latin": "o", "independent": "অ", "sign": "", "source": "reference", "nativeReviewed": false },
-    { "latin": "a", "independent": "আ", "sign": "া", "source": "masterplan", "nativeReviewed": false },
-    { "latin": "i", "independent": "ই", "sign": "ি", "source": "masterplan", "nativeReviewed": false },
-    { "latin": "I", "independent": "ঈ", "sign": "ী", "source": "reference", "nativeReviewed": false },
+    {
+      "latin": "o",
+      "independent": "অ",
+      "sign": "",
+      "source": "reference",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "a",
+      "independent": "আ",
+      "sign": "া",
+      "source": "masterplan",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "i",
+      "independent": "ই",
+      "sign": "ি",
+      "source": "masterplan",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "I",
+      "independent": "ঈ",
+      "sign": "ী",
+      "source": "reference",
+      "nativeReviewed": false
+    },
     { "latin": "u", "independent": "উ", "sign": "ু", "source": "guide", "nativeReviewed": false },
-    { "latin": "U", "independent": "ঊ", "sign": "ূ", "source": "reference", "nativeReviewed": false },
-    { "latin": "rri", "independent": "ঋ", "sign": "ৃ", "source": "reference", "nativeReviewed": false },
+    {
+      "latin": "U",
+      "independent": "ঊ",
+      "sign": "ূ",
+      "source": "reference",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "rri",
+      "independent": "ঋ",
+      "sign": "ৃ",
+      "source": "reference",
+      "nativeReviewed": false
+    },
     { "latin": "e", "independent": "এ", "sign": "ে", "source": "guide", "nativeReviewed": false },
-    { "latin": "OI", "independent": "ঐ", "sign": "ৈ", "source": "reference", "nativeReviewed": false },
-    { "latin": "O", "independent": "ও", "sign": "ো", "source": "reference", "nativeReviewed": false },
-    { "latin": "OU", "independent": "ঔ", "sign": "ৌ", "source": "reference", "nativeReviewed": false }
+    {
+      "latin": "OI",
+      "independent": "ঐ",
+      "sign": "ৈ",
+      "source": "reference",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "O",
+      "independent": "ও",
+      "sign": "ো",
+      "source": "reference",
+      "nativeReviewed": false
+    },
+    {
+      "latin": "OU",
+      "independent": "ঔ",
+      "sign": "ৌ",
+      "source": "reference",
+      "nativeReviewed": false
+    }
   ],
 
   "consonants": [
@@ -96,9 +150,7 @@
     { "latin": "9", "bangla": "৯", "source": "masterplan", "nativeReviewed": false }
   ],
 
-  "punctuation": [
-    { "latin": ".", "bangla": "।", "source": "unsourced", "nativeReviewed": false }
-  ],
+  "punctuation": [{ "latin": ".", "bangla": "।", "source": "unsourced", "nativeReviewed": false }],
 
   "dictionary": [
     { "latin": "gelo", "bangla": "গেলো", "source": "reference", "nativeReviewed": false },

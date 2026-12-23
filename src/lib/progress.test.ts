@@ -126,11 +126,13 @@ describe("run history", () => {
 
   it("returns an empty history when the key is absent or corrupt", () => {
     expect(loadRuns(createMemoryStorage())).toEqual([]);
-    expect(loadRuns({
-      getItem: () => "{oops",
-      setItem: () => undefined,
-      removeItem: () => undefined,
-    })).toEqual([]);
+    expect(
+      loadRuns({
+        getItem: () => "{oops",
+        setItem: () => undefined,
+        removeItem: () => undefined,
+      }),
+    ).toEqual([]);
   });
 
   it("adds a new run at the front and keeps the cap", () => {
@@ -153,8 +155,8 @@ describe("run history", () => {
 
     expect(loadRuns(storage).map((run) => run.id)).toEqual(["first"]);
     expect(loadErrorMap(storage)).toEqual({
-      "কা": { missed: 1, seen: 1 },
-      "জ": { missed: 0, seen: 1 },
+      কা: { missed: 1, seen: 1 },
+      জ: { missed: 0, seen: 1 },
     });
   });
 
@@ -171,24 +173,24 @@ describe("the error map", () => {
     ];
 
     expect(errorMapForRun(committed)).toEqual({
-      "কা": { missed: 1, seen: 2 },
-      "জ": { missed: 0, seen: 2 },
+      কা: { missed: 1, seen: 2 },
+      জ: { missed: 0, seen: 2 },
     });
   });
 
   it("only scores the target clusters, never a typed cluster past the end", () => {
     const committed: WordResult[] = [{ target: "কা", typed: "কাজ", correct: false }];
-    expect(errorMapForRun(committed)).toEqual({ "কা": { missed: 0, seen: 1 } });
+    expect(errorMapForRun(committed)).toEqual({ কা: { missed: 0, seen: 1 } });
   });
 
   it("merges without mutating either map", () => {
-    const base = { "কা": { missed: 1, seen: 2 }, "জ": { missed: 0, seen: 2 } };
-    const extra = { "কা": { missed: 2, seen: 3 }, "খ": { missed: 1, seen: 1 } };
+    const base = { কা: { missed: 1, seen: 2 }, জ: { missed: 0, seen: 2 } };
+    const extra = { কা: { missed: 2, seen: 3 }, খ: { missed: 1, seen: 1 } };
 
     expect(mergeErrorMap(base, extra)).toEqual({
-      "কা": { missed: 3, seen: 5 },
-      "জ": { missed: 0, seen: 2 },
-      "খ": { missed: 1, seen: 1 },
+      কা: { missed: 3, seen: 5 },
+      জ: { missed: 0, seen: 2 },
+      খ: { missed: 1, seen: 1 },
     });
     expect(base["কা"]).toEqual({ missed: 1, seen: 2 });
     expect(extra["কা"]).toEqual({ missed: 2, seen: 3 });
@@ -197,25 +199,25 @@ describe("the error map", () => {
   it("drops junk and clamps counts", () => {
     expect(parseErrorMap(null)).toEqual({});
     expect(parseErrorMap({ "": { missed: 1, seen: 1 } })).toEqual({});
-    expect(parseErrorMap({ "খ": "nope", "গ": { missed: "x", seen: 1 }, "ঘ": null })).toEqual({});
-    expect(parseErrorMap({ "ঙ": { missed: -3.4, seen: 2.6 } })).toEqual({
-      "ঙ": { missed: 0, seen: 3 },
+    expect(parseErrorMap({ খ: "nope", গ: { missed: "x", seen: 1 }, ঘ: null })).toEqual({});
+    expect(parseErrorMap({ ঙ: { missed: -3.4, seen: 2.6 } })).toEqual({
+      ঙ: { missed: 0, seen: 3 },
     });
   });
 
   it("round-trips through storage", () => {
     const storage = createMemoryStorage();
-    expect(saveErrorMap({ "কা": { missed: 1, seen: 2 } }, storage)).toBe(true);
-    expect(loadErrorMap(storage)).toEqual({ "কা": { missed: 1, seen: 2 } });
+    expect(saveErrorMap({ কা: { missed: 1, seen: 2 } }, storage)).toBe(true);
+    expect(loadErrorMap(storage)).toEqual({ কা: { missed: 1, seen: 2 } });
     expect(loadErrorMap(createMemoryStorage())).toEqual({});
   });
 
   it("lists the most missed clusters, worst first and never zero-miss ones", () => {
     const map = {
-      "কা": { missed: 2, seen: 3 },
-      "খ": { missed: 5, seen: 6 },
-      "জ": { missed: 0, seen: 4 },
-      "গ": { missed: 2, seen: 9 },
+      কা: { missed: 2, seen: 3 },
+      খ: { missed: 5, seen: 6 },
+      জ: { missed: 0, seen: 4 },
+      গ: { missed: 2, seen: 9 },
     };
 
     // Two clusters were missed twice; the one seen more often is listed first.
@@ -249,11 +251,7 @@ describe("lesson progress", () => {
   it("keeps the best numbers and stamps completion only once", () => {
     const storage = createMemoryStorage();
 
-    recordLessonResult(
-      "lesson-01",
-      { accuracy: 70, wpm: 9, passed: false, at: 100 },
-      storage,
-    );
+    recordLessonResult("lesson-01", { accuracy: 70, wpm: 9, passed: false, at: 100 }, storage);
     expect(loadLessonProgress(storage)["lesson-01"]).toEqual({
       bestAccuracy: 70,
       bestWpm: 9,
@@ -309,7 +307,7 @@ describe("the backup file", () => {
     const storage = createMemoryStorage();
     saveSettings({ ...defaultSettings, theme: "serika", fontSize: 34 }, storage);
     saveRuns([makeRun({ id: "kept" })], storage);
-    saveErrorMap({ "কা": { missed: 1, seen: 2 } }, storage);
+    saveErrorMap({ কা: { missed: 1, seen: 2 } }, storage);
     return storage;
   }
 
@@ -320,7 +318,7 @@ describe("the backup file", () => {
     expect(backup.version).toBe(BACKUP_VERSION);
     expect(backup.settings.theme).toBe("serika");
     expect(backup.runs.map((run) => run.id)).toEqual(["kept"]);
-    expect(backup.errorMap).toEqual({ "কা": { missed: 1, seen: 2 } });
+    expect(backup.errorMap).toEqual({ কা: { missed: 1, seen: 2 } });
   });
 
   it("round-trips through the file format", () => {
@@ -372,14 +370,14 @@ describe("the backup file", () => {
       exportedAt: 42,
       settings: { theme: "paper" },
       runs: [makeRun({ id: "imported" })],
-      errorMap: { "খ": { missed: 1, seen: 1 } },
+      errorMap: { খ: { missed: 1, seen: 1 } },
     });
 
     expect(backup).not.toBeNull();
     expect(applyBackup(backup as NonNullable<typeof backup>, target)).toBe(true);
     expect(loadSettings(target).theme).toBe("paper");
     expect(loadRuns(target).map((run) => run.id)).toEqual(["imported"]);
-    expect(loadErrorMap(target)).toEqual({ "খ": { missed: 1, seen: 1 } });
+    expect(loadErrorMap(target)).toEqual({ খ: { missed: 1, seen: 1 } });
   });
 
   it("names the file after the export date", () => {

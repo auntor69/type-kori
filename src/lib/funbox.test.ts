@@ -69,7 +69,10 @@ describe("funbox", () => {
     // never be completed. Sample many seeds to be sure no roll can produce one.
     for (let seed = 1; seed <= 200; seed += 1) {
       const out = applyFunbox(WORDS, "punctuation", createRng(seed));
-      expect(out.some((word) => word.includes("—")), `seed ${seed}`).toBe(false);
+      expect(
+        out.some((word) => word.includes("—")),
+        `seed ${seed}`,
+      ).toBe(false);
     }
   });
 

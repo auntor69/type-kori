@@ -56,18 +56,31 @@ const svg = `
 
   <!-- line 1: fully typed (light) -->
   ${wordLine(200, [
-    [3, TEXT], [1, TEXT], [2, TEXT], [1, TEXT], [2, TEXT],
+    [3, TEXT],
+    [1, TEXT],
+    [2, TEXT],
+    [1, TEXT],
+    [2, TEXT],
   ])}
 
   <!-- line 2: typed, then the active word, then the gliding caret -->
   ${wordLine(300, [
-    [1, TEXT], [3, TEXT], [4, MUTED], [2, MUTED], [1, MUTED],
+    [1, TEXT],
+    [3, TEXT],
+    [4, MUTED],
+    [2, MUTED],
+    [1, MUTED],
   ])}
   <rect x="${activeWordStart + 4 * 48 - 22}" y="292" width="4" height="50" rx="2" fill="${ACCENT}"/>
 
   <!-- line 3: pending -->
   ${wordLine(400, [
-    [2, MUTED], [1, MUTED], [3, MUTED], [1, MUTED], [2, MUTED], [1, MUTED],
+    [2, MUTED],
+    [1, MUTED],
+    [3, MUTED],
+    [1, MUTED],
+    [2, MUTED],
+    [1, MUTED],
   ])}
 </svg>
 `;

@@ -19,14 +19,17 @@ const grammar = loadGrammar();
 const compiled = compileRules(grammar);
 
 /** The app converts one word at a time; spaces never reach the engine. */
-const phrase = (text: string) => text.split(" ").map((word) => transliterate(word, { grammar, compiled })).join(" ");
+const phrase = (text: string) =>
+  text
+    .split(" ")
+    .map((word) => transliterate(word, { grammar, compiled }))
+    .join(" ");
 
 describe("the shipped word list", () => {
   // A stand-in for the real index, so the engine's use of it is tested without a
   // megabyte of data: `Da^Talo` is the kind of spelling the rules get wrong.
   const dictionary: WordDictionary = {
-    candidates: (roman) =>
-      roman === "Da^Talo" ? ["ডাঁটালো"] : roman === "kemon" ? ["কেমন"] : [],
+    candidates: (roman) => (roman === "Da^Talo" ? ["ডাঁটালো"] : roman === "kemon" ? ["কেমন"] : []),
     spellings: (word) => (word === "ডাঁটালো" ? ["Da^Talo"] : []),
     size: 2,
   };
@@ -204,7 +207,9 @@ describe("automatic hasanta", () => {
 
   it("can be turned off", () => {
     const withoutHasanta = { ...grammar, autoHasanta: false };
-    expect(transliterate("tt", { grammar: withoutHasanta, compiled: compileRules(withoutHasanta) })).toBe("তত");
+    expect(
+      transliterate("tt", { grammar: withoutHasanta, compiled: compileRules(withoutHasanta) }),
+    ).toBe("তত");
   });
 });
 
@@ -218,7 +223,9 @@ describe("digits", () => {
   it("can be configured to leave ASCII digits alone", () => {
     const withoutBengaliDigits = { ...grammar, digitsAreBengali: false };
     const withAscii = compileRules(withoutBengaliDigits);
-    expect(transliterate("2026", { grammar: withoutBengaliDigits, compiled: withAscii })).toBe("2026");
+    expect(transliterate("2026", { grammar: withoutBengaliDigits, compiled: withAscii })).toBe(
+      "2026",
+    );
   });
 });
 
@@ -254,11 +261,12 @@ describe("punctuation", () => {
 });
 
 describe("input the grammar does not know", () => {
-  it("passes unknown characters through instead of dropping them", () => {      expect(transliterate("k?", { grammar, compiled })).toBe("ক?");
-      // A period is deliberately *not* unknown any more: it types the danda (see
-      // the punctuation block above), which is why the unknown-character case
-      // uses punctuation the grammar really does not map.
-      expect(transliterate("@#", { grammar, compiled })).toBe("@#");
+  it("passes unknown characters through instead of dropping them", () => {
+    expect(transliterate("k?", { grammar, compiled })).toBe("ক?");
+    // A period is deliberately *not* unknown any more: it types the danda (see
+    // the punctuation block above), which is why the unknown-character case
+    // uses punctuation the grammar really does not map.
+    expect(transliterate("@#", { grammar, compiled })).toBe("@#");
     expect(transliterate("", { grammar, compiled })).toBe("");
   });
 });
@@ -279,12 +287,9 @@ describe("every grammar row", () => {
     },
   );
 
-  it.each(grammar.marks.map((row) => [row.latin, row.bangla]))(
-    "mark %s is %s",
-    (latin, bangla) => {
-      expect(transliterate(latin, { grammar, compiled })).toBe(bangla);
-    },
-  );
+  it.each(grammar.marks.map((row) => [row.latin, row.bangla]))("mark %s is %s", (latin, bangla) => {
+    expect(transliterate(latin, { grammar, compiled })).toBe(bangla);
+  });
 
   it.each(grammar.conjuncts.map((row) => [row.latin, row.bangla]))(
     "conjunct %s is %s",
@@ -438,17 +443,77 @@ describe("the reference scheme's key table", () => {
  * can be typed the way a real Avro typist types it.
  */
 const REFERENCE_KEYS: Record<string, string> = {
-  অ: "o", আ: "a", ই: "i", ঈ: "I", উ: "u", ঊ: "U", ঋ: "rri",
-  এ: "e", ঐ: "OI", ও: "O", ঔ: "OU",
-  "া": "a", "ি": "i", "ী": "I", "ু": "u", "ূ": "U", "ৃ": "rri",
-  "ে": "e", "ৈ": "OI", "ো": "O", "ৌ": "OU",
-  ক: "k", খ: "kh", গ: "g", ঘ: "gh", ঙ: "Ng", চ: "c", ছ: "ch",
-  জ: "j", ঝ: "jh", ঞ: "NG", ট: "T", ঠ: "Th", ড: "D", ঢ: "Dh",
-  ণ: "N", ত: "t", থ: "th", দ: "d", ধ: "dh", ন: "n", প: "p",
-  ফ: "ph", ব: "b", ভ: "bh", ম: "m", য: "z", য়: "Y", র: "r",
-  ল: "l", শ: "sh", ষ: "Sh", স: "s", হ: "h", ড়: "R", ঢ়: "Rh",
-  "ৎ": "t``", "ং": "ng", "ঁ": "^", "ঃ": ":", "।": ".",
-  "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+  অ: "o",
+  আ: "a",
+  ই: "i",
+  ঈ: "I",
+  উ: "u",
+  ঊ: "U",
+  ঋ: "rri",
+  এ: "e",
+  ঐ: "OI",
+  ও: "O",
+  ঔ: "OU",
+  "া": "a",
+  "ি": "i",
+  "ী": "I",
+  "ু": "u",
+  "ূ": "U",
+  "ৃ": "rri",
+  "ে": "e",
+  "ৈ": "OI",
+  "ো": "O",
+  "ৌ": "OU",
+  ক: "k",
+  খ: "kh",
+  গ: "g",
+  ঘ: "gh",
+  ঙ: "Ng",
+  চ: "c",
+  ছ: "ch",
+  জ: "j",
+  ঝ: "jh",
+  ঞ: "NG",
+  ট: "T",
+  ঠ: "Th",
+  ড: "D",
+  ঢ: "Dh",
+  ণ: "N",
+  ত: "t",
+  থ: "th",
+  দ: "d",
+  ধ: "dh",
+  ন: "n",
+  প: "p",
+  ফ: "ph",
+  ব: "b",
+  ভ: "bh",
+  ম: "m",
+  য: "z",
+  য়: "Y",
+  র: "r",
+  ল: "l",
+  শ: "sh",
+  ষ: "Sh",
+  স: "s",
+  হ: "h",
+  ড়: "R",
+  ঢ়: "Rh",
+  ৎ: "t``",
+  "ং": "ng",
+  "ঁ": "^",
+  "ঃ": ":",
+  "।": ".",
+  "০": "0",
+  "১": "1",
+  "২": "2",
+  "৩": "3",
+  "৪": "4",
+  "৫": "5",
+  "৬": "6",
+  "৭": "7",
+  "৮": "8",
+  "৯": "9",
 };
 
 const CONSONANT_LETTERS = new Set(

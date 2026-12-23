@@ -107,11 +107,7 @@ export function resultCardFilename(
  * Paint the card. Pure drawing: it never reads the network and never throws for
  * a missing optional method (older canvas implementations lack `roundRect`).
  */
-export function drawResultCard(
-  ctx: CardContext,
-  data: ResultCardData,
-  palette: CardPalette,
-): void {
+export function drawResultCard(ctx: CardContext, data: ResultCardData, palette: CardPalette): void {
   // Background, with a quiet accent bar down the left edge.
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);

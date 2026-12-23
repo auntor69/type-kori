@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 import { practiceTexts } from "../content/texts";
-import { collectMistakes, renderProgress, type ClusterState, type WordStatus } from "../engine/compare";
+import {
+  collectMistakes,
+  renderProgress,
+  type ClusterState,
+  type WordStatus,
+} from "../engine/compare";
 import { liveWordDictionary, loadWordDictionary } from "../engine/input/dictionarySource";
 import { createPhoneticEngine } from "../engine/input/phonetic";
 import { nextRomanKeys } from "../engine/input/phoneticHint";
@@ -151,7 +156,9 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 /** Count of usable weak keys, computed without allocating the ranked list twice. */
-function topWeakKeyCount(errorMap: Readonly<Record<string, { missed: number; seen: number }>>): number {
+function topWeakKeyCount(
+  errorMap: Readonly<Record<string, { missed: number; seen: number }>>,
+): number {
   return topWeakKeys(errorMap).length;
 }
 
@@ -641,7 +648,16 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
   /** One focused drill over the clusters this browser mistypes most. */
   const startWeakDrill = () => {
     const drill = buildWeakKeyText(loadErrorMap(), [
-      "কষ্ট", "জ্ঞান", "স্কুল", "ক্ষমা", "দ্বার", "নিশ্চয়", "উৎসব", "স্বর", "ঋণ", "যত্ন",
+      "কষ্ট",
+      "জ্ঞান",
+      "স্কুল",
+      "ক্ষমা",
+      "দ্বার",
+      "নিশ্চয়",
+      "উৎসব",
+      "স্বর",
+      "ঋণ",
+      "যত্ন",
     ]);
     if (drill === null) return;
 
@@ -654,10 +670,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     setDailyKey(null);
     setModel(
       createRun({
-      pool: [drill],
-      durationMs: null,
-      seed: Date.now() % 0x7fff_ffff,
-      stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
+        pool: [drill],
+        durationMs: null,
+        seed: Date.now() % 0x7fff_ffff,
+        stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
   };
@@ -1042,10 +1058,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           // Confidence mode: `on` refuses to walk back into a committed word,
           // `max` refuses to delete at all.
           if (
-            !allowsBackspace(
-              prefs.confidenceMode,
-              modelRef.current?.session.active.length ?? 0,
-            )
+            !allowsBackspace(prefs.confidenceMode, modelRef.current?.session.active.length ?? 0)
           ) {
             break;
           }
@@ -1118,7 +1131,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         }
       }
 
-      setModel((current) => ({ ...current, session: reduce(current.session, { type: "tick", at }) }));
+      setModel((current) => ({
+        ...current,
+        session: reduce(current.session, { type: "tick", at }),
+      }));
     }, 250);
 
     return () => window.clearInterval(id);
@@ -1212,7 +1228,9 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
 
   const keyboardHeat = useMemo(
     () =>
-      keyboard && mode !== "avro-phonetic" ? keyHeat(layoutById(keyboardLayout), loadErrorMap()) : {},
+      keyboard && mode !== "avro-phonetic"
+        ? keyHeat(layoutById(keyboardLayout), loadErrorMap())
+        : {},
     [keyboard, mode, keyboardLayout],
   );
   const keyboardPeak = useMemo(() => peakHeat(keyboardHeat), [keyboardHeat]);
@@ -1695,13 +1713,12 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           {/* The gliding bar caret: one element that slides between clusters
               (measured and moved by the effect below) instead of teleporting.
               The underline style keeps its own border on the letter. */}
-          {caretStyle === "bar" && (
-            <span ref={caretRef} class="tk-caret" aria-hidden="true" />
- )}
+          {caretStyle === "bar" && <span ref={caretRef} class="tk-caret" aria-hidden="true" />}
           {view.words.map((word, wordIndex) => {
-            const nextCluster = word.status === "active"
-              ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
-              : -1;
+            const nextCluster =
+              word.status === "active"
+                ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
+                : -1;
             const absoluteIndex = windowStart + wordIndex;
             // Memory mode: the word being typed and the one after it stay
             // visible, everything further ahead has to be held in the head.
@@ -1821,13 +1838,13 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           <span class="sr-only">{t("practice.composingLabel")}: </span>
           <span class="font-mono text-accent">{session.composing}</span>
           <span aria-hidden="true"> → </span>
-          <span lang="bn" class="font-bangla text-text">{session.active}</span>
+          <span lang="bn" class="font-bangla text-text">
+            {session.active}
+          </span>
         </p>
       )}
 
-      {session.state === "idle" && (
-        <p class="mt-3 text-sm text-muted">{t("practice.startHint")}</p>
-      )}
+      {session.state === "idle" && <p class="mt-3 text-sm text-muted">{t("practice.startHint")}</p>}
 
       {capsOn && capsLockWarning && session.state !== "finished" && (
         <p
@@ -1874,11 +1891,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         <Stat label={t("practice.wpm")} value={formatNumeral(stats.wpm, numerals)} />
         <Stat
           label={t("practice.accuracy")}
-          value={
-            stats.targetClusters > 0
-              ? `${formatNumeral(stats.accuracy, numerals)}%`
-              : "—"
-          }
+          value={stats.targetClusters > 0 ? `${formatNumeral(stats.accuracy, numerals)}%` : "—"}
         />
         <Stat
           label={t("practice.time")}
@@ -1888,10 +1901,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         <Stat label={t("practice.combo")} value={formatNumeral(combo, numerals)} />
         <Stat
           label={t("results.correct")}
-          value={formatNumeral(
-            `${stats.correctWords}/${session.committed.length}`,
-            numerals,
-          )}
+          value={formatNumeral(`${stats.correctWords}/${session.committed.length}`, numerals)}
         />
       </div>
 
@@ -1966,7 +1976,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
                 {t("results.wpm")}
               </div>
             </div>
-            <Stat label={t("results.accuracy")} value={`${formatNumeral(stats.accuracy, numerals)}%`} />
+            <Stat
+              label={t("results.accuracy")}
+              value={`${formatNumeral(stats.accuracy, numerals)}%`}
+            />
             <Stat
               label={t("results.time")}
               value={formatNumeral(formatDuration(stats.elapsedMs), numerals)}
@@ -2090,10 +2103,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         </section>
       )}
 
-      <p
-        data-tk-chrome
-        class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
-      >
+      <p data-tk-chrome class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {quickRestart !== "off" && (
           <span>
             <kbd class="keycap">

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { currentStreak, dayKey, earnedCount, endlessRuns, evaluateBadges, longestStreak, typingDays } from "./badges";
+import {
+  currentStreak,
+  dayKey,
+  earnedCount,
+  endlessRuns,
+  evaluateBadges,
+  longestStreak,
+  typingDays,
+} from "./badges";
 import type { LessonProgressMap, RunRecord } from "./progress";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -53,10 +61,7 @@ describe("typing days and streaks", () => {
   });
 
   it("keeps yesterday's streak alive before today's first run", () => {
-    const runs = [
-      makeRun({ ts: NOW - DAY }),
-      makeRun({ id: "b", ts: NOW - 2 * DAY }),
-    ];
+    const runs = [makeRun({ ts: NOW - DAY }), makeRun({ id: "b", ts: NOW - 2 * DAY })];
     expect(currentStreak(runs, NOW)).toBe(2);
   });
 

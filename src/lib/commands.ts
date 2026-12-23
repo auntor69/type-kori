@@ -107,7 +107,11 @@ function matches(token: string, candidate: string): boolean {
 
 function pick<T extends string>(token: string, options: readonly T[]): T | null {
   const value = token.toLowerCase();
-  return options.find((option) => option === value) ?? options.find((option) => matches(value, option)) ?? null;
+  return (
+    options.find((option) => option === value) ??
+    options.find((option) => matches(value, option)) ??
+    null
+  );
 }
 
 /**
@@ -163,7 +167,8 @@ export function parseCommand(input: string): Command | null {
       return { kind: "run", name: "custom" };
 
     case "theme": {
-      if (word === "system" || word === "auto") return { kind: "setting", name: "theme", theme: "system" };
+      if (word === "system" || word === "auto")
+        return { kind: "setting", name: "theme", theme: "system" };
       return isThemeId(argument) ? { kind: "setting", name: "theme", theme: argument } : null;
     }
 

@@ -64,7 +64,9 @@ async function reachFooter(target) {
       window.scrollTo(0, document.documentElement.scrollHeight);
     });
     const reached = await target.evaluate(
-      () => (document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity) < window.innerHeight,
+      () =>
+        (document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity) <
+        window.innerHeight,
     );
     if (reached) return true;
     await target.waitForTimeout(200);

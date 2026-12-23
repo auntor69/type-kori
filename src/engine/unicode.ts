@@ -105,7 +105,11 @@ export function classifyCodePoint(codePoint: number): CharClass {
   if (isBengaliDigit(codePoint)) return "bengali-digit";
   if (inRange(codePoint, 0x30, 0x39)) return "ascii-digit";
   if (codePoint === 0x20 || codePoint === 0x09 || codePoint === 0x0a) return "space";
-  if (inRange(codePoint, 0x21, 0x40) || inRange(codePoint, 0x5b, 0x60) || inRange(codePoint, 0x7b, 0x7e)) {
+  if (
+    inRange(codePoint, 0x21, 0x40) ||
+    inRange(codePoint, 0x5b, 0x60) ||
+    inRange(codePoint, 0x7b, 0x7e)
+  ) {
     return "punctuation";
   }
   // Danda and double danda are shared with Devanagari and are correct Bangla.

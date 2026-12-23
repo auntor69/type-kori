@@ -39,11 +39,12 @@ function bengaliNumber(rng: Rng, digits: number): string {
 }
 
 /**
- * The marks a Bangla sentence actually uses — and a keyboard can actually
+ * The quote marks a Bangla sentence actually uses — and a keyboard can actually
  * produce. The em dash was here once and is gone on purpose: no Bangla keyboard
- * layout offers it, so a stream that asked for it asked for the impossible.
+ * layout offers it, so a stream that asked for it asked for the impossible. The
+ * unquoted marks (danda, comma, exclamation) are written directly in the
+ * punctuation branch below.
  */
-const PUNCTUATION = ["।", "।", ",", "!"] as const;
 const OPENING = ["“", "‘"] as const;
 const CLOSING = ["”", "’"] as const;
 
@@ -52,11 +53,7 @@ const CLOSING = ["”", "’"] as const;
  * words untouched: it changes how much of the line is *shown*, which is a
  * rendering decision, not a text one.
  */
-export function applyFunbox(
-  words: readonly string[],
-  mode: FunboxMode,
-  rng: Rng,
-): string[] {
+export function applyFunbox(words: readonly string[], mode: FunboxMode, rng: Rng): string[] {
   switch (mode) {
     case "none":
     case "memory":

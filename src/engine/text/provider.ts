@@ -121,7 +121,10 @@ export function validateTextSet(entries: unknown): TextSetReport {
       errors.push(`${where}: text contains characters outside the Bengali block`);
     }
 
-    if (typeof text.difficulty !== "string" || !difficulties.includes(text.difficulty as Difficulty)) {
+    if (
+      typeof text.difficulty !== "string" ||
+      !difficulties.includes(text.difficulty as Difficulty)
+    ) {
       errors.push(`${where}: difficulty must be one of ${difficulties.join(", ")}`);
     }
 

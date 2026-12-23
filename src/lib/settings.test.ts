@@ -141,10 +141,9 @@ describe("parseSettings", () => {
   });
 
   it("keeps only known theme ids in the favourites list", () => {
-    expect(parseSettings({ themeFavourites: ["nord", "nope", "nord", "flag-bd"] }).themeFavourites).toEqual([
-      "nord",
-      "flag-bd",
-    ]);
+    expect(
+      parseSettings({ themeFavourites: ["nord", "nope", "nord", "flag-bd"] }).themeFavourites,
+    ).toEqual(["nord", "flag-bd"]);
     expect(parseSettings({ themeFavourites: "nord" }).themeFavourites).toEqual([]);
   });
 

@@ -9,7 +9,13 @@ import { describe, expect, it } from "vitest";
 
 import { cardTitle, pageSlug as scriptPageSlug } from "../../scripts/generate-og.mjs";
 import { localizePath, type Lang } from "../i18n";
-import { OG_CARD_DIRECTORY, SITE_SOCIAL_IMAGE, ogCardPath, ogCardSlug, socialCardTitle } from "./ogCard";
+import {
+  OG_CARD_DIRECTORY,
+  SITE_SOCIAL_IMAGE,
+  ogCardPath,
+  ogCardSlug,
+  socialCardTitle,
+} from "./ogCard";
 
 const PAGES = [
   "/",

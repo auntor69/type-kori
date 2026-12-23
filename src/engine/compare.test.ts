@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  collectMistakes,
-  compareWord,
-  renderProgress,
-  sameWord,
-  type WordResult,
-} from "./compare";
+import { collectMistakes, compareWord, renderProgress, sameWord, type WordResult } from "./compare";
 
 const states = (target: string, typed: string) =>
   compareWord(target, typed).clusters.map((cluster) => cluster.state);
@@ -75,14 +69,8 @@ describe("renderProgress", () => {
     const committed: WordResult[] = [{ target: "আমি", typed: "আমিক", correct: false }];
     const view = renderProgress(target, committed, "ভা");
 
-    expect(view.words[1].clusters.map((cluster) => cluster.state)).toEqual([
-      "correct",
-      "pending",
-    ]);
-    expect(view.words[2].clusters.map((cluster) => cluster.state)).toEqual([
-      "pending",
-      "pending",
-    ]);
+    expect(view.words[1].clusters.map((cluster) => cluster.state)).toEqual(["correct", "pending"]);
+    expect(view.words[2].clusters.map((cluster) => cluster.state)).toEqual(["pending", "pending"]);
   });
 });
 

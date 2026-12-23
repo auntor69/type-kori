@@ -13,10 +13,14 @@
     "check:dictionary": "bun scripts/build-dictionary.ts --check",
     "preview": "astro preview",
     "typecheck": "tsc -b --noEmit",
+    "lint": "oxlint src scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "test:a11y": "node scripts/axe-check.mjs",
+    "verify:layout": "node scripts/verify-layout.mjs",
     "check:attribution": "node scripts/check-attribution.mjs",
     "validate:text": "bun scripts/validate-text.ts"
   },
@@ -35,6 +39,10 @@
     "@resvg/resvg-js": "^2.6.2",
     "axe-core": "^4.14.0",
     "jsdom": "^30.1.2",
+    "oxlint": "^1.99.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^7.0.2",
     "vitest": "^5.0.2"
   }

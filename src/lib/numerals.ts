@@ -7,10 +7,7 @@
 const BENGALI_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
 /** Render a number (or digit string) in the requested numeral style. */
-export function formatNumeral(
-  value: number | string,
-  style: "latin" | "bengali",
-): string {
+export function formatNumeral(value: number | string, style: "latin" | "bengali"): string {
   const raw = String(value);
 
   if (style !== "bengali") return raw;

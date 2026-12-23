@@ -53,7 +53,11 @@ function stubContext(roundRect = true): { ctx: CardContext; calls: Call[] } {
     ...(roundRect
       ? {
           roundRect(x: number, y: number, width: number, height: number) {
-            calls.push({ kind: "rect", rect: [x, y, width, height], fillStyle: String(ctx.fillStyle) });
+            calls.push({
+              kind: "rect",
+              rect: [x, y, width, height],
+              fillStyle: String(ctx.fillStyle),
+            });
           },
         }
       : {}),
@@ -105,7 +109,11 @@ describe("drawResultCard", () => {
     const { ctx, calls } = stubContext();
     drawResultCard(ctx, data, palette);
 
-    expect(calls[0]).toEqual({ kind: "rect", rect: [0, 0, CARD_WIDTH, CARD_HEIGHT], fillStyle: palette.bg });
+    expect(calls[0]).toEqual({
+      kind: "rect",
+      rect: [0, 0, CARD_WIDTH, CARD_HEIGHT],
+      fillStyle: palette.bg,
+    });
     const texts = calls.filter((call) => call.kind === "text").map((call) => call.text ?? "");
     expect(texts).toContain("Type Kori");
     expect(texts).toContain("42");
@@ -125,9 +133,7 @@ describe("drawResultCard", () => {
   it("falls back to square chips when roundRect is missing", () => {
     const { calls } = drawAndCollect(data, false);
     // Four chips drawn with fillRect at the chip row, not the rounded path.
-    const chipRects = calls.filter(
-      (call) => call.kind === "rect" && call.rect?.[1] === 512,
-    );
+    const chipRects = calls.filter((call) => call.kind === "rect" && call.rect?.[1] === 512);
     expect(chipRects).toHaveLength(4);
     expect(calls.some((call) => call.kind === "fill")).toBe(false);
   });

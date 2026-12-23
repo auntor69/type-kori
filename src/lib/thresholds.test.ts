@@ -19,7 +19,9 @@ function stats(overrides: Partial<Stats> = {}): Stats {
 
 describe("minimumFailure", () => {
   it("does nothing when both minimums are off", () => {
-    expect(minimumFailure(stats({ wpm: 0, accuracy: 0 }), { minWpm: 0, minAccuracy: 0 })).toBeNull();
+    expect(
+      minimumFailure(stats({ wpm: 0, accuracy: 0 }), { minWpm: 0, minAccuracy: 0 }),
+    ).toBeNull();
   });
 
   it("holds a run to its minimum speed once it is past the grace period", () => {
@@ -34,17 +36,17 @@ describe("minimumFailure", () => {
   });
 
   it("holds a run to its minimum accuracy after enough clusters", () => {
-    expect(
-      minimumFailure(stats({ accuracy: 70 }), { minWpm: 0, minAccuracy: 90 }),
-    ).toBe("accuracy");
+    expect(minimumFailure(stats({ accuracy: 70 }), { minWpm: 0, minAccuracy: 90 })).toBe(
+      "accuracy",
+    );
     expect(
       minimumFailure(stats({ accuracy: 70, targetClusters: 5 }), { minWpm: 0, minAccuracy: 90 }),
     ).toBeNull();
   });
 
   it("reports speed before accuracy when both are failing", () => {
-    expect(
-      minimumFailure(stats({ wpm: 1, accuracy: 50 }), { minWpm: 40, minAccuracy: 90 }),
-    ).toBe("wpm");
+    expect(minimumFailure(stats({ wpm: 1, accuracy: 50 }), { minWpm: 40, minAccuracy: 90 })).toBe(
+      "wpm",
+    );
   });
 });

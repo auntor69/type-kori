@@ -76,18 +76,18 @@ describe("nextKeyHint", () => {
 describe("keyHeat", () => {
   it("charges a cluster to the key of its first code point", () => {
     const heat = keyHeat(nationalLayout, {
-      "ক": { missed: 3, seen: 10 },
-      "খ": { missed: 1, seen: 4 },
+      ক: { missed: 3, seen: 10 },
+      খ: { missed: 1, seen: 4 },
     });
     expect(heat.KeyJ).toBe(4);
   });
 
   it("ignores clusters that were never missed", () => {
-    expect(keyHeat(nationalLayout, { "ক": { missed: 0, seen: 9 } })).toEqual({});
+    expect(keyHeat(nationalLayout, { ক: { missed: 0, seen: 9 } })).toEqual({});
   });
 
   it("ignores a cluster with no key in this layout", () => {
-    expect(keyHeat(nationalLayout, { "ঐ": { missed: 2, seen: 2 } })).toEqual({});
+    expect(keyHeat(nationalLayout, { ঐ: { missed: 2, seen: 2 } })).toEqual({});
   });
 });
 

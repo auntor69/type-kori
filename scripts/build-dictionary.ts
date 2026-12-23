@@ -138,7 +138,8 @@ function firstDivergence(word: string, ruled: string): string {
 export function audit(source: string, limit = Infinity, format: SourceFormat = "plain"): Audit {
   const grammar = loadGrammar();
   const table = compileInverse(grammar);
-  const ruled = (roman: string) => transliterate(roman, { grammar: { ...grammar, dictionary: [] } });
+  const ruled = (roman: string) =>
+    transliterate(roman, { grammar: { ...grammar, dictionary: [] } });
 
   const raw = readWords(source, format).slice(0, limit);
 
@@ -148,7 +149,10 @@ export function audit(source: string, limit = Infinity, format: SourceFormat = "
   const targets = targetWords();
   const build = buildDictionary([...raw, ...targets], grammar);
 
-  const failureCounts = new Map<string, { cluster: string; roman: string; word: string; count: number }>();
+  const failureCounts = new Map<
+    string,
+    { cluster: string; roman: string; word: string; count: number }
+  >();
   for (const word of raw) {
     if (!isSpellableAlphabet(word)) continue;
     const roman = invertWord(word, table);
@@ -168,7 +172,9 @@ export function audit(source: string, limit = Infinity, format: SourceFormat = "
   // means the rules produced something real and the list has no business
   // overriding it.
   const known = new Set(build.words);
-  const missingTargets = [...targets].filter((word) => !known.has(word) && isTypeable(word, table, grammar));
+  const missingTargets = [...targets].filter(
+    (word) => !known.has(word) && isTypeable(word, table, grammar),
+  );
   const collisions = build.entries
     .filter((entry) => entry.words.length > 1)
     .sort((a, b) => b.words.length - a.words.length);
@@ -201,7 +207,9 @@ function report(result: Audit, source: string, format: SourceFormat): void {
   const { build } = result;
 
   console.log(`source            ${source} (${format})`);
-  console.log(`words read        ${build.stats.input}   (the source list plus the app's own targets)`);
+  console.log(
+    `words read        ${build.stats.input}   (the source list plus the app's own targets)`,
+  );
   console.log(`  kept            ${build.stats.kept}`);
   console.log(`  not spellable   ${build.stats.rejectedAlphabet}`);
   console.log(`  not typeable    ${build.stats.rejectedUntypeable}`);
@@ -216,7 +224,9 @@ function report(result: Audit, source: string, format: SourceFormat): void {
 
   console.log(`\nof those spellings:`);
   console.log(`  a correction    ${result.rescued.length}   ${sizes(result.rescued)}`);
-  console.log(`  a preference    ${result.resolved.length}   (rules already spell a real word; not shipped)`);
+  console.log(
+    `  a preference    ${result.resolved.length}   (rules already spell a real word; not shipped)`,
+  );
 
   if (result.collisions.length > 0) {
     console.log("\nTwo words, one spelling — what the list can see and a rule table cannot:");
@@ -236,7 +246,9 @@ function report(result: Audit, source: string, format: SourceFormat): void {
   if (result.failures.length > 0) {
     console.log("\nWords the grammar cannot spell, by the cluster that diverges:");
     for (const failure of result.failures.slice(0, 12)) {
-      console.log(`  ${String(failure.count).padStart(6)}  ${failure.cluster}  ${failure.word} (${failure.roman})`);
+      console.log(
+        `  ${String(failure.count).padStart(6)}  ${failure.cluster}  ${failure.word} (${failure.roman})`,
+      );
     }
   }
 }

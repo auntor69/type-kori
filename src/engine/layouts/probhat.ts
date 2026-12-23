@@ -17,7 +17,13 @@ const key = (
   finger: LayoutKey["finger"],
   shift?: string,
   width?: number,
-): LayoutKey => ({ code, base, finger, ...(shift === undefined ? {} : { shift }), ...(width === undefined ? {} : { width }) });
+): LayoutKey => ({
+  code,
+  base,
+  finger,
+  ...(shift === undefined ? {} : { shift }),
+  ...(width === undefined ? {} : { width }),
+});
 
 export const probhatLayout: KeyboardLayout = {
   id: "probhat",

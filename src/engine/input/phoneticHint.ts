@@ -151,7 +151,9 @@ export function spellingsFor(word: string, options: TransliterateOptions = {}): 
   const canonical = invertWord(word, inverseFor(grammar));
   if (canonical !== null) {
     for (const spelling of [canonical, canonical.replace(/O/g, "o")]) {
-      if (transliterate(spelling, { ...options, grammar, compiled: compiledFor(grammar) }) === word) {
+      if (
+        transliterate(spelling, { ...options, grammar, compiled: compiledFor(grammar) }) === word
+      ) {
         known.add(spelling);
       }
     }

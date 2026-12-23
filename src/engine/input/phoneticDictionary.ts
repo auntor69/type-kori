@@ -230,11 +230,7 @@ export function romanKeys(word: string, table: InverseTable): string[] {
  * can never be typed in built-in mode, so listing it would promise something the
  * engine cannot deliver.
  */
-export function isTypeable(
-  word: string,
-  table: InverseTable,
-  grammar: PhoneticGrammar,
-): boolean {
+export function isTypeable(word: string, table: InverseTable, grammar: PhoneticGrammar): boolean {
   const roman = invertWord(word, table);
   if (roman === null) return false;
   return rulesOnly(roman, grammar) === word;
@@ -312,7 +308,10 @@ export function buildDictionary(
   }
 
   const entries = [...byRoman.entries()]
-    .map(([roman, list]) => ({ roman, words: orderCandidates(roman, list.sort(compareWords), owners) }))
+    .map(([roman, list]) => ({
+      roman,
+      words: orderCandidates(roman, list.sort(compareWords), owners),
+    }))
     .sort((a, b) => (a.roman < b.roman ? -1 : a.roman > b.roman ? 1 : 0));
 
   return {
@@ -366,9 +365,7 @@ function compareWords(a: string, b: string): number {
 
 /** The asset's on-disk shape: one line per spelling, words separated by spaces. */
 export function serializeDictionary(entries: DictionaryEntry[]): string {
-  return `${entries
-    .map((entry) => [entry.roman, ...entry.words].join(" "))
-    .join("\n")}\n`;
+  return `${entries.map((entry) => [entry.roman, ...entry.words].join(" ")).join("\n")}\n`;
 }
 
 /** Read the asset back. A malformed line is dropped rather than thrown over. */

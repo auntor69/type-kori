@@ -50,14 +50,12 @@ const pageSchema = {
     <section>
       <h2 class="text-xl font-semibold text-text">{t("game.page.how.title")}</h2>
       <ul class="mt-4 space-y-3">
-        {
-          notes.map((note) => (
-            <li class="flex gap-2 text-base leading-relaxed text-muted">
-              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <span>{t(`game.page.how.${note}`)}</span>
-            </li>
-          ))
-        }
+        {notes.map((note) => (
+          <li class="flex gap-2 text-base leading-relaxed text-muted">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span>{t(`game.page.how.${note}`)}</span>
+          </li>
+        ))}
       </ul>
 
       <p class="mt-4 text-sm leading-relaxed text-muted">{t("game.page.privacy")}</p>

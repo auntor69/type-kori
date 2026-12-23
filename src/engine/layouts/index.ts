@@ -73,7 +73,10 @@ export function nextKeyHint(
  * and second consonant are not charged separately, because the user's own error
  * map counts the whole cluster as one miss.
  */
-export function keyHeat(layout: KeyboardLayout, errorMap: Readonly<ErrorMap>): Record<string, number> {
+export function keyHeat(
+  layout: KeyboardLayout,
+  errorMap: Readonly<ErrorMap>,
+): Record<string, number> {
   const heat: Record<string, number> = {};
 
   for (const [cluster, stat] of Object.entries(errorMap)) {

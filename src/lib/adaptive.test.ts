@@ -46,7 +46,7 @@ describe("adaptivePlan", () => {
   });
 
   it("picks real vocabulary words that carry the weakest clusters", () => {
-    const map: ErrorMap = { "ক্ষ": { missed: 6, seen: 8 } };
+    const map: ErrorMap = { ক্ষ: { missed: 6, seen: 8 } };
     const plan = adaptivePlan(map, [], vocabulary);
 
     expect(plan.words).toContain("ক্ষমা");
@@ -54,7 +54,7 @@ describe("adaptivePlan", () => {
   });
 
   it("only counts a carrier word once, even for two weak clusters", () => {
-    const map: ErrorMap = { "ক": { missed: 5, seen: 6 }, "ষ": { missed: 4, seen: 5 } };
+    const map: ErrorMap = { ক: { missed: 5, seen: 6 }, ষ: { missed: 4, seen: 5 } };
     const plan = adaptivePlan(map, [], vocabulary);
     // কষ্ট carries both ক and ষ but must not be weighed twice.
     expect(plan.words.filter((word) => word === "কষ্ট").length).toBe(1);
@@ -68,7 +68,7 @@ describe("adaptivePlan", () => {
   });
 
   it("never puts the same word next to itself", () => {
-    const map: ErrorMap = { "ক": { missed: 20, seen: 20 } };
+    const map: ErrorMap = { ক: { missed: 20, seen: 20 } };
     const plan = adaptivePlan(map, [], vocabulary, { entryLimit: 6 });
     for (let index = 1; index < plan.words.length; index += 1) {
       expect(plan.words[index]).not.toBe(plan.words[index - 1]);
@@ -76,7 +76,7 @@ describe("adaptivePlan", () => {
   });
 
   it("is deterministic for a seed", () => {
-    const map: ErrorMap = { "ক": { missed: 3, seen: 4 } };
+    const map: ErrorMap = { ক: { missed: 3, seen: 4 } };
     const first = adaptivePlan(map, [], vocabulary, { seed: 7 });
     const second = adaptivePlan(map, [], vocabulary, { seed: 7 });
     expect(first.words).toEqual(second.words);
@@ -95,7 +95,9 @@ describe("buildAdaptiveText", () => {
   });
 
   it("builds a reviewed drill text from the plan", () => {
-    const text = buildAdaptiveText({ "ক্ষ": { missed: 4, seen: 5 } }, [], vocabulary, { entryLimit: 4 });
+    const text = buildAdaptiveText({ ক্ষ: { missed: 4, seen: 5 } }, [], vocabulary, {
+      entryLimit: 4,
+    });
     expect(text).not.toBeNull();
     expect(text?.id).toBe("adaptive");
     expect(text?.topic).toBe("adaptive");

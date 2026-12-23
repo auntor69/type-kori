@@ -29,7 +29,8 @@ interface Props {
 /** How often the game's own clock runs. The fall is CSS; this only spawns. */
 const TICK_MS = 100;
 
-const CHIP_BASE = "rounded-pill px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out";
+const CHIP_BASE =
+  "rounded-pill px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out";
 const CHIP_ON = `${CHIP_BASE} bg-accent text-on-accent`;
 const CHIP_OFF = `${CHIP_BASE} text-muted hover:text-text`;
 const BUTTON_BASE = "rounded-control px-4 py-2 text-sm transition-colors duration-150 ease-out";
@@ -178,7 +179,11 @@ export default function Game({ lang }: Props) {
       setRoman(next);
       const at = Date.now();
       setGame((current) =>
-        current === null ? current : setTyped(current, transliterate(next, { dictionary: liveWordDictionary }), at, { forgiving: true }),
+        current === null
+          ? current
+          : setTyped(current, transliterate(next, { dictionary: liveWordDictionary }), at, {
+              forgiving: true,
+            }),
       );
       return;
     }
@@ -196,7 +201,11 @@ export default function Game({ lang }: Props) {
       setRoman(next);
       const at = Date.now();
       setGame((current) =>
-        current === null ? current : setTyped(current, transliterate(next, { dictionary: liveWordDictionary }), at, { forgiving: true }),
+        current === null
+          ? current
+          : setTyped(current, transliterate(next, { dictionary: liveWordDictionary }), at, {
+              forgiving: true,
+            }),
       );
     }
   };
@@ -287,10 +296,16 @@ export default function Game({ lang }: Props) {
               { id: "hits", label: t("game.hits"), value: `${game.hits}` },
               { id: "escapes", label: t("game.escapes"), value: `${game.escapes}` },
               { id: "misses", label: t("game.misses"), value: `${game.misses}` },
-              { id: "accuracy", label: t("game.accuracy"), value: `${gameSummary(game, now).accuracy}%` },
+              {
+                id: "accuracy",
+                label: t("game.accuracy"),
+                value: `${gameSummary(game, now).accuracy}%`,
+              },
             ].map((entry) => (
               <div key={entry.id}>
-                <dt class="text-xs font-medium uppercase tracking-wide text-muted">{entry.label}</dt>
+                <dt class="text-xs font-medium uppercase tracking-wide text-muted">
+                  {entry.label}
+                </dt>
                 <dd class="mt-0.5 tabular-nums text-text">{entry.value}</dd>
               </div>
             ))}
@@ -300,7 +315,10 @@ export default function Game({ lang }: Props) {
             <button type="button" onClick={start} class={PRIMARY_BUTTON}>
               {t("game.over.again")}
             </button>
-            <a href={localizePath("/", lang)} class="self-center font-medium text-accent hover:opacity-80">
+            <a
+              href={localizePath("/", lang)}
+              class="self-center font-medium text-accent hover:opacity-80"
+            >
               {t("game.over.practice")}
             </a>
           </p>

@@ -26,7 +26,10 @@ export function resolveTheme(theme: ThemeChoice): ResolvedTheme {
   return getTheme(theme).dark ? "dark" : "light";
 }
 
-export function applySettings(settings: Settings, root: HTMLElement = document.documentElement): void {
+export function applySettings(
+  settings: Settings,
+  root: HTMLElement = document.documentElement,
+): void {
   // A concrete theme overrides the token palette outright; "system" falls back
   // to the built-in light/dark pair from tokens.css.
   if (settings.theme === "system") {

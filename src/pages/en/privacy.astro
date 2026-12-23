@@ -16,7 +16,12 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: t("nav.home"), item: absolute("/") },
-    { "@type": "ListItem", position: 2, name: copy.title.split("|")[0].trim(), item: absolute("/privacy") },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: copy.title.split("|")[0].trim(),
+      item: absolute("/privacy"),
+    },
   ],
 };
 ---
@@ -27,14 +32,12 @@ const breadcrumbSchema = {
     <p class="mt-4 text-base leading-relaxed text-muted">{copy.intro}</p>
 
     <div class="mt-10 grid gap-4">
-      {
-        copy.sections.map((section) => (
-          <section class="rounded-card border border-border bg-surface p-5">
-            <h2 class="text-base font-semibold text-text">{section.title}</h2>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{section.body}</p>
-          </section>
-        ))
-      }
+      {copy.sections.map((section) => (
+        <section class="rounded-card border border-border bg-surface p-5">
+          <h2 class="text-base font-semibold text-text">{section.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{section.body}</p>
+        </section>
+      ))}
     </div>
   </article>
 

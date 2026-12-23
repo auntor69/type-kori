@@ -91,7 +91,8 @@ const lessonSchema = {
     </nav>
 
     <p class="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-      {t("nav.lessons")} {localizedDigits(lesson.order, lang)} / {localizedDigits(lessons.length, lang)}
+      {t("nav.lessons")} {localizedDigits(lesson.order, lang)} /{" "}
+      {localizedDigits(lessons.length, lang)}
     </p>
 
     <h1 class="mt-2 text-3xl font-semibold text-text">{lesson.title[lang]}</h1>
@@ -110,7 +111,9 @@ const lessonSchema = {
     <dl class="mt-6 grid gap-3 sm:grid-cols-2">
       <div class="rounded-card border border-border bg-surface p-4">
         <dt class="text-xs font-medium uppercase tracking-wide text-muted">{copy.keysLabel}</dt>
-        <dd lang="bn" class="font-bangla mt-1 text-lg text-text">{lesson.keys[lang]}</dd>
+        <dd lang="bn" class="font-bangla mt-1 text-lg text-text">
+          {lesson.keys[lang]}
+        </dd>
       </div>
       <div class="rounded-card border border-border bg-surface p-4">
         <dt class="text-xs font-medium uppercase tracking-wide text-muted">

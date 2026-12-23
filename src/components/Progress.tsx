@@ -101,7 +101,9 @@ function TrendChart({ points, label, note }: { points: number[]; label: string; 
         class="h-24 w-full"
       >
         <polyline
-          points={coordinates.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ")}
+          points={coordinates
+            .map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`)
+            .join(" ")}
           fill="none"
           stroke="var(--accent)"
           stroke-width="2"
@@ -251,14 +253,8 @@ export default function Progress({ lang }: Props) {
           value={hasSamples ? `${averageConsistency(runs)}%` : "—"}
         />
         <StatTile label={t("progress.totalTime")} value={formatTotal(totalTypingMs(runs))} />
-        <StatTile
-          label={t("progress.streak")}
-          value={`${streak} · ${bestStreak}`}
-        />
-        <StatTile
-          label={t("progress.badges")}
-          value={`${earnedCount(badges)}/${badges.length}`}
-        />
+        <StatTile label={t("progress.streak")} value={`${streak} · ${bestStreak}`} />
+        <StatTile label={t("progress.badges")} value={`${earnedCount(badges)}/${badges.length}`} />
       </div>
 
       {notebook.length > 0 && (
@@ -295,7 +291,10 @@ export default function Progress({ lang }: Props) {
       {runs.length === 0 ? (
         <div class="rounded-card border border-border bg-surface p-6 text-center">
           <p class="text-sm leading-relaxed text-muted">{t("progress.empty")}</p>
-          <a href={`${localizePath("/", lang)}#practice`} class={`mt-4 inline-block ${PRIMARY_BUTTON}`}>
+          <a
+            href={`${localizePath("/", lang)}#practice`}
+            class={`mt-4 inline-block ${PRIMARY_BUTTON}`}
+          >
             {t("progress.emptyCta")}
           </a>
         </div>
@@ -400,16 +399,12 @@ export default function Progress({ lang }: Props) {
                 <li
                   key={badge.id}
                   class={`rounded-control border px-3 py-2 ${
-                    badge.earned
-                      ? "border-accent/50 bg-accent-soft"
-                      : "border-border bg-surface-2"
+                    badge.earned ? "border-accent/50 bg-accent-soft" : "border-border bg-surface-2"
                   }`}
                 >
                   <div class="flex items-center justify-between gap-2">
                     <span
-                      class={`text-sm font-medium ${
-                        badge.earned ? "text-text" : "text-muted"
-                      }`}
+                      class={`text-sm font-medium ${badge.earned ? "text-text" : "text-muted"}`}
                     >
                       {t(`badge.${badge.id}`)}
                     </span>
@@ -478,10 +473,7 @@ export default function Progress({ lang }: Props) {
             aria-labelledby="progress-heat"
             class="rounded-card border border-border bg-surface p-5"
           >
-            <h2
-              id="progress-heat"
-              class="text-xs font-semibold uppercase tracking-wide text-muted"
-            >
+            <h2 id="progress-heat" class="text-xs font-semibold uppercase tracking-wide text-muted">
               {t("progress.heat")}
             </h2>
             <p class="mt-2 text-xs leading-relaxed text-muted">{t("progress.heatNote")}</p>
@@ -610,14 +602,8 @@ export default function Progress({ lang }: Props) {
                               <div class="mt-4 grid gap-6 lg:grid-cols-2">
                                 <div>
                                   <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
-                                    <DetailStat
-                                      label={t("practice.wpm")}
-                                      value={String(run.wpm)}
-                                    />
-                                    <DetailStat
-                                      label={t("practice.kpm")}
-                                      value={String(run.kpm)}
-                                    />
+                                    <DetailStat label={t("practice.wpm")} value={String(run.wpm)} />
+                                    <DetailStat label={t("practice.kpm")} value={String(run.kpm)} />
                                     <DetailStat
                                       label={t("practice.accuracy")}
                                       value={`${run.accuracy}%`}
@@ -655,9 +641,15 @@ export default function Progress({ lang }: Props) {
                                   </dl>
 
                                   {repeat !== null && (
-                                    <a href={repeat} class={`mt-5 inline-block ${SECONDARY_BUTTON}`}>
+                                    <a
+                                      href={repeat}
+                                      class={`mt-5 inline-block ${SECONDARY_BUTTON}`}
+                                    >
                                       {t("progress.detail.retry")}
-                                      <span class="sr-only"> — {t("progress.detail.retryHint")}</span>
+                                      <span class="sr-only">
+                                        {" "}
+                                        — {t("progress.detail.retryHint")}
+                                      </span>
                                     </a>
                                   )}
                                 </div>
@@ -702,7 +694,8 @@ export default function Progress({ lang }: Props) {
                                         {error.typed}
                                       </span>
                                       <span class="sr-only">
-                                        {t("progress.detail.expected")} {error.expected}{", "}
+                                        {t("progress.detail.expected")} {error.expected}
+                                        {", "}
                                         {t("progress.detail.typed")} {error.typed}
                                       </span>
                                     </li>
@@ -730,11 +723,11 @@ export default function Progress({ lang }: Props) {
         </>
       )}
 
-      <section aria-labelledby="progress-data" class="rounded-card border border-border bg-surface p-5">
-        <h2
-          id="progress-data"
-          class="text-xs font-semibold uppercase tracking-wide text-muted"
-        >
+      <section
+        aria-labelledby="progress-data"
+        class="rounded-card border border-border bg-surface p-5"
+      >
+        <h2 id="progress-data" class="text-xs font-semibold uppercase tracking-wide text-muted">
           {t("settings.data")}
         </h2>
 

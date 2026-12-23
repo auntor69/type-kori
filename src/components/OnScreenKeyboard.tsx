@@ -48,7 +48,11 @@ const FINGER_HUE: Record<Finger, number> = {
   "r-pinky": 355,
 };
 
-function keyStyle(finger: Finger, heatRatio: number, fingerColors: boolean): Record<string, string> {
+function keyStyle(
+  finger: Finger,
+  heatRatio: number,
+  fingerColors: boolean,
+): Record<string, string> {
   // Heat is the one thing that always tints: it is the learner's own data. The
   // finger tint is a preference, and off means a plain key cap.
   if (heatRatio <= 0 && !fingerColors) return {};
@@ -119,7 +123,10 @@ function FixedKey({
   return (
     <span
       class={`${KEY_CLASS} ${highlighted ? HIGHLIGHT_CLASS : ""}`}
-      style={{ ...keyStyle(item.finger, heatRatio, fingerColors), width: `${(item.width ?? 1) * 2.25}rem` }}
+      style={{
+        ...keyStyle(item.finger, heatRatio, fingerColors),
+        width: `${(item.width ?? 1) * 2.25}rem`,
+      }}
       data-state={highlighted ? "next" : undefined}
     >
       {main !== "" ? (

@@ -156,11 +156,11 @@ describe("committing words", () => {
   });
 
   it("refuses an overshoot in letter mode: extra letters never appear", () => {
-    let state = type(createSession({ targetWords: target, stopOnLetter: true }), [
-      "আ",
-      "মি",
-      "ক",
-    ], 1_000);
+    let state = type(
+      createSession({ targetWords: target, stopOnLetter: true }),
+      ["আ", "মি", "ক"],
+      1_000,
+    );
 
     expect(state.active).toBe("আমি");
     expect(state.keystrokes).toBe(2);
@@ -186,10 +186,11 @@ describe("committing words", () => {
   });
 
   it("ignores input once the run is finished", () => {
-    const finished = type(createSession({ targetWords: ["আমি"], endAfterWords: 1 }), [
-      "আ",
-      "মি",
-    ], 1_000);
+    const finished = type(
+      createSession({ targetWords: ["আমি"], endAfterWords: 1 }),
+      ["আ", "মি"],
+      1_000,
+    );
     const after = type(finished, ["ক"], 2_000);
 
     expect(after).toBe(finished);
@@ -278,7 +279,11 @@ describe("timed runs", () => {
   });
 
   it("commits the word in progress when the timer runs out", () => {
-    let state = type(createSession({ targetWords: target, durationMs: 60_000 }), ["আ", "মি"], 1_000);
+    let state = type(
+      createSession({ targetWords: target, durationMs: 60_000 }),
+      ["আ", "মি"],
+      1_000,
+    );
     state = press(state, "commit", 2_000);
     state = type(state, ["ভা"], 3_000);
     state = reduce(state, { type: "tick", at: 61_000 });
@@ -340,7 +345,12 @@ describe("built-in phonetic mode", () => {
   });
 
   it("commits the last word and keeps an infinite run going", () => {
-    const state = compose(createSession({ targetWords: ["আমি"], infinite: true }), "আমি", "ami", 1_000);
+    const state = compose(
+      createSession({ targetWords: ["আমি"], infinite: true }),
+      "আমি",
+      "ami",
+      1_000,
+    );
 
     expect(state.state).toBe("running");
     expect(sessionStats(state, 1_000).correctWords).toBe(1);

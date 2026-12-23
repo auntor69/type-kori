@@ -58,7 +58,10 @@ export const progressCopy: Record<Lang, ProgressCopy> = {
     formulas: [
       { term: "WPM", body: "Correct words ÷ elapsed minutes. Only committed words count." },
       { term: "Accuracy", body: "Correct clusters ÷ total target clusters in committed words." },
-      { term: "Most missed", body: "How often a target cluster was mistyped ÷ how often it appeared." },
+      {
+        term: "Most missed",
+        body: "How often a target cluster was mistyped ÷ how often it appeared.",
+      },
     ],
     dataTitle: "Export, import, reset",
     dataBody:

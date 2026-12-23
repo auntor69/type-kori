@@ -263,7 +263,7 @@ function handleCompose(
   return afterWordChange(next, at);
 }
 
-function handleBackspace(state: SessionState, at: number): SessionState {
+function handleBackspace(state: SessionState, _at: number): SessionState {
   if (state.state === "finished") return state;
 
   if (state.active.length > 0) {

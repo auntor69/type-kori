@@ -119,7 +119,10 @@ describe("every row is usable Bangla", () => {
 describe("the sheet agrees with the engine", () => {
   it("shows what the engine actually produces for every row", () => {
     for (const row of rows) {
-      expect(guideRowMatchesEngine(row, (roman) => transliterate(roman)), row.latin).toBe(true);
+      expect(
+        guideRowMatchesEngine(row, (roman) => transliterate(roman)),
+        row.latin,
+      ).toBe(true);
     }
   });
 
