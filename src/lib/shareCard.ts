@@ -10,6 +10,7 @@
 
 import { formatDuration } from "../engine/metrics";
 import type { Lang } from "../i18n";
+import { formatNumeral } from "./numerals";
 
 /** The subset of `CanvasRenderingContext2D` the card uses. */
 export interface CardContext {
@@ -69,9 +70,9 @@ const LABELS = {
   },
 } as const;
 
-/** The big number on the card. */
+/** The big number on the card, in the reader's numeral style. */
 export function cardHeadline(data: ResultCardData): string {
-  return `${data.wpm}`;
+  return formatNumeral(data.wpm, data.numerals);
 }
 
 export function cardHeadlineLabel(data: ResultCardData): string {
@@ -80,17 +81,18 @@ export function cardHeadlineLabel(data: ResultCardData): string {
 
 /** The line under the headline: accuracy and the test type. */
 export function cardSubtitle(data: ResultCardData): string {
-  const accuracy = `${data.accuracy}%`;
+  const accuracy = `${formatNumeral(data.accuracy, data.numerals)}%`;
   return `${LABELS.accuracy[data.lang]} ${accuracy} · ${data.testType}`;
 }
 
 /** The stat strip along the bottom of the card. */
 export function cardStats(data: ResultCardData): { label: string; value: string }[] {
+  const numeral = (value: number | string) => formatNumeral(value, data.numerals);
   return [
-    { label: LABELS.accuracy[data.lang], value: `${data.accuracy}%` },
-    { label: LABELS.time[data.lang], value: formatDuration(data.elapsedMs) },
-    { label: LABELS.consistency[data.lang], value: `${data.consistency}%` },
-    { label: LABELS.combo[data.lang], value: `${data.kpm}` },
+    { label: LABELS.accuracy[data.lang], value: `${numeral(data.accuracy)}%` },
+    { label: LABELS.time[data.lang], value: numeral(formatDuration(data.elapsedMs)) },
+    { label: LABELS.consistency[data.lang], value: `${numeral(data.consistency)}%` },
+    { label: LABELS.combo[data.lang], value: numeral(data.kpm) },
   ];
 }
 
@@ -166,7 +168,11 @@ export function drawResultCard(ctx: CardContext, data: ResultCardData, palette: 
     ctx.textAlign = "right";
     ctx.fillStyle = palette.wrong;
     ctx.font = "600 26px 'Noto Sans Bengali Variable', system-ui, sans-serif";
-    ctx.fillText(`${data.mistakes.length} ${LABELS.mistakes[data.lang]}`, CARD_WIDTH - 72, 156);
+    ctx.fillText(
+      `${formatNumeral(data.mistakes.length, data.numerals)} ${LABELS.mistakes[data.lang]}`,
+      CARD_WIDTH - 72,
+      156,
+    );
     ctx.textAlign = "left";
   }
 }
