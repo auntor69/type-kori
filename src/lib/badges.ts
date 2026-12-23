@@ -156,7 +156,7 @@ export function evaluateBadges(input: BadgeInput): Badge[] {
 
     make("lesson1", "lessons", 1, passed),
     make("lesson6", "lessons", 6, passed),
-    make("lesson12", "lessons", 12, passed),
+    make("lesson18", "lessons", 18, passed),
   ];
 }
 

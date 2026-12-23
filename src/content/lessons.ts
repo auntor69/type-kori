@@ -1,9 +1,12 @@
 import { localizePath, type Lang } from "../i18n";
 
 /**
- * The lesson path from Section 8 of docs/MASTERPLAN.md: twelve short lessons from
- * the vowels to conjuncts, numbers and real-world text. A lesson is a fixed set of
- * drill texts plus a pass criterion, not a new kind of run.
+ * The lesson path: the twelve short lessons of Section 8 of docs/MASTERPLAN.md,
+ * from the vowels to conjuncts, numbers and real-world text, plus six more
+ * everyday lessons (13–18) added at the owner's request: everyday words,
+ * family, market numbers, time and dates, study and work, and short paragraphs.
+ * A lesson is a fixed set of drill texts plus a pass criterion, not a new kind
+ * of run.
  *
  * All Bangla copy here is a first draft for a native speaker to review
  * (`docs/VERIFY.md`), and every drill text is `reviewed: false`.
@@ -224,6 +227,102 @@ export const lessons: readonly Lesson[] = [
     keys: { bn: "মিশ্র বাক্য", en: "Mixed sentences" },
     drillIds: ["medium-04", "medium-08", "hard-01", "hard-05"],
   },
+  {
+    id: "lesson-13",
+    slug: "everyday-words",
+    order: 13,
+    title: { bn: "দৈনন্দিন শব্দ", en: "Everyday words" },
+    summary: {
+      bn: "রোজকার কাজের সহজ শব্দ আর ছোট বাক্য।",
+      en: "Common words for daily life, then short sentences.",
+    },
+    intro: {
+      bn: "এখন পর্যন্ত শেখা অক্ষর দিয়ে এবার রোজকার শব্দ লিখুন। শব্দগুলো চেনা, তাই আঙুল দ্রুত চলবে — তবু নির্ভুলতাই আগে।",
+      en: "Use the letters learned so far in words you say every day. The words are familiar, so your fingers will move faster — but accuracy still comes first.",
+    },
+    keys: { bn: "দৈনন্দিন শব্দ", en: "Everyday words" },
+    drillIds: ["drill-30", "drill-31", "drill-32", "drill-33"],
+  },
+  {
+    id: "lesson-14",
+    slug: "family-people",
+    order: 14,
+    title: { bn: "পরিবার ও মানুষ", en: "Family and people" },
+    summary: {
+      bn: "আত্মীয়, বন্ধু আর পেশার নাম।",
+      en: "Family members, friends and the names of jobs.",
+    },
+    intro: {
+      bn: "পরিবারের সদস্য আর চারপাশের মানুষের নাম দিয়ে ছোট ছোট বাক্য তৈরি করুন।",
+      en: "Build short sentences with the names of family members and the people around you.",
+    },
+    keys: { bn: "পরিবার ও পেশা", en: "Family and jobs" },
+    drillIds: ["drill-34", "drill-35", "drill-36", "drill-37"],
+  },
+  {
+    id: "lesson-15",
+    slug: "market-numbers",
+    order: 15,
+    title: { bn: "বাজার ও হিসাব", en: "Market and numbers" },
+    summary: {
+      bn: "দাম, ওজন আর কেনাকাটার বাক্যে বাংলা সংখ্যা।",
+      en: "Prices, weights and shopping sentences with Bengali digits.",
+    },
+    intro: {
+      bn: "বাজারের বাক্যে সংখ্যা আর টাকার হিসাব আসে। সংখ্যাগুলো বাংলা অঙ্কেই লিখুন।",
+      en: "Market sentences bring numbers and prices. Type the digits as Bengali numerals.",
+    },
+    keys: { bn: "সংখ্যা ও টাকা", en: "Numbers and money" },
+    drillIds: ["drill-38", "drill-39", "drill-40", "drill-41"],
+  },
+  {
+    id: "lesson-16",
+    slug: "time-dates",
+    order: 16,
+    title: { bn: "সময় ও তারিখ", en: "Time and dates" },
+    summary: {
+      bn: "সময়, বার আর মাসের নাম।",
+      en: "Times of day, days of the week and months.",
+    },
+    intro: {
+      bn: "ঘড়ির সময়, সপ্তাহের দিন আর বছরের মাস — সবই টাইপের চর্চায় আনুন।",
+      en: "Clock times, days of the week and months of the year, all in typing practice.",
+    },
+    keys: { bn: "সময়, বার ও মাস", en: "Times, days and months" },
+    drillIds: ["drill-42", "drill-43", "drill-44", "drill-45"],
+  },
+  {
+    id: "lesson-17",
+    slug: "study-work",
+    order: 17,
+    title: { bn: "পড়াশোনা ও অফিস", en: "Study and work" },
+    summary: {
+      bn: "স্কুল, পড়া আর অফিসের কাজের বাক্য।",
+      en: "Sentences about school, study and office work.",
+    },
+    intro: {
+      bn: "পড়াশোনা আর অফিসের পরিচিত বাক্যগুলো টাইপ করুন। লম্বা শব্দে থামবেন না, ছন্দ ধরে রাখুন।",
+      en: "Type familiar sentences from study and office life. Do not stop at long words; keep a steady rhythm.",
+    },
+    keys: { bn: "মিশ্র শব্দ", en: "Mixed words" },
+    drillIds: ["drill-46", "drill-47", "drill-48", "drill-49"],
+  },
+  {
+    id: "lesson-18",
+    slug: "short-paragraphs",
+    order: 18,
+    title: { bn: "ছোট অনুচ্ছেদ", en: "Short paragraphs" },
+    summary: {
+      bn: "দুই-তিন বাক্যের ছোট অনুচ্ছেদ একটানা টাইপ করুন।",
+      en: "Short paragraphs of two or three sentences typed without a break.",
+    },
+    intro: {
+      bn: "শেষ ধাপ: কয়েকটি বাক্য একসাথে টাইপ করা। প্রতিটি বাক্যের শেষে থামুন, শ্বাস নিন, তারপর পরের বাক্যে যান।",
+      en: "The last step: several sentences in one go. Pause at the end of each sentence, take a breath, then move to the next.",
+    },
+    keys: { bn: "পূর্ণ বাক্য", en: "Full sentences" },
+    drillIds: ["drill-50", "drill-51", "drill-52"],
+  },
 ];
 
 export function lessonBySlug(slug: string): Lesson | undefined {
@@ -258,9 +357,9 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
   bn: {
     title: "পাঠ | Type Kori",
     description:
-      "ধাপে ধাপে বাংলা টাইপিং শেখার বারোটি পাঠ: স্বরবর্ণ থেকে যুক্তাক্ষর আর পুরো বাক্য পর্যন্ত, প্রতিটিতে ৯০% নির্ভুলতার শর্ত।",
+      "ধাপে ধাপে বাংলা টাইপিং শেখার আঠারোটি পাঠ: স্বরবর্ণ থেকে যুক্তাক্ষর, দৈনন্দিন শব্দ আর পুরো অনুচ্ছেদ পর্যন্ত, প্রতিটিতে ৯০% নির্ভুলতার শর্ত।",
     h1: "পাঠগুলো",
-    lead: "বারোটি ছোট পাঠে সাজানো একটি পথ। প্রতিটি পাঠে অল্প লেখা টাইপ করতে হয়, আর ৯০% নির্ভুলতা পেলেই পাঠ পাস। কোনো পাঠ লক করা নেই — যেকোনো পাঠ থেকেই শুরু করতে পারেন।",
+    lead: "আঠারোটি ছোট পাঠে সাজানো একটি পথ। প্রতিটি পাঠে অল্প লেখা টাইপ করতে হয়, আর ৯০% নির্ভুলতা পেলেই পাঠ পাস। কোনো পাঠ লক করা নেই — যেকোনো পাঠ থেকেই শুরু করতে পারেন।",
     criterion: "পাসের শর্ত: ৯০% নির্ভুলতা",
     keysLabel: "এই পাঠের অক্ষর",
     startLabel: "পাঠ শুরু করুন",
@@ -268,9 +367,9 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
   en: {
     title: "Lessons | Type Kori",
     description:
-      "Twelve short Bangla typing lessons, from the vowels to conjuncts and full sentences, each passed at 90% accuracy.",
+      "Eighteen short Bangla typing lessons, from the vowels to conjuncts, everyday words and full paragraphs, each passed at 90% accuracy.",
     h1: "Lessons",
-    lead: "A path of twelve short lessons. Each one is a brief drill, and you pass it at 90% accuracy or better. Nothing is locked, so you can start wherever you like.",
+    lead: "A path of eighteen short lessons. Each one is a brief drill, and you pass it at 90% accuracy or better. Nothing is locked, so you can start wherever you like.",
     criterion: "Pass at 90% accuracy",
     keysLabel: "Letters in this lesson",
     startLabel: "Start lesson",

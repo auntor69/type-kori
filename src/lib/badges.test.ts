@@ -109,7 +109,7 @@ describe("evaluateBadges", () => {
     expect(earned.has("minutes10")).toBe(true);
     expect(earned.has("hours1")).toBe(false);
     expect(earned.has("lesson1")).toBe(true);
-    expect(earned.has("lesson12")).toBe(false);
+    expect(earned.has("lesson18")).toBe(false);
     expect(earned.has("streak3")).toBe(false);
   });
 

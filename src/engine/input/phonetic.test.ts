@@ -568,7 +568,8 @@ describe("every word the app ships can be typed in built-in mode", () => {
   }[];
 
   it("covers the practice texts and the lesson drills", () => {
-    expect(shipped).toHaveLength(55);
+    // 26 practice texts + 52 lesson drills.
+    expect(shipped).toHaveLength(78);
   });
 
   it("produces every shipped word from its reference spelling", () => {
