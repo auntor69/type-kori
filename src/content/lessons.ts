@@ -2,11 +2,12 @@ import { localizePath, type Lang } from "../i18n";
 
 /**
  * The lesson path: the twelve short lessons of Section 8 of docs/MASTERPLAN.md,
- * from the vowels to conjuncts, numbers and real-world text, plus six more
- * everyday lessons (13–18) added at the owner's request: everyday words,
- * family, market numbers, time and dates, study and work, and short paragraphs.
- * A lesson is a fixed set of drill texts plus a pass criterion, not a new kind
- * of run.
+ * from the vowels to conjuncts, numbers and real-world text, plus six everyday
+ * lessons (13–18): everyday words, family, market numbers, time and dates,
+ * study and work, and short paragraphs, plus six advanced lessons (19–24):
+ * punctuation, numbers and dates, conversation, formal writing and two long
+ * job-exam passage sets. A lesson is a fixed set of drill texts plus a pass
+ * criterion, not a new kind of run.
  *
  * All Bangla copy here is a first draft for a native speaker to review
  * (`docs/VERIFY.md`), and every drill text is `reviewed: false`.
@@ -323,6 +324,102 @@ export const lessons: readonly Lesson[] = [
     keys: { bn: "পূর্ণ বাক্য", en: "Full sentences" },
     drillIds: ["drill-50", "drill-51", "drill-52"],
   },
+  {
+    id: "lesson-19",
+    slug: "punctuation-sentences",
+    order: 19,
+    title: { bn: "যতিচিহ্ন ও বাক্য", en: "Punctuation and sentences" },
+    summary: {
+      bn: "দাঁড়ি, কমা, প্রশ্নচিহ্ন আর আশ্চর্যসূচক চিহ্ন দিয়ে বাক্য লিখুন।",
+      en: "Write sentences with the danda, comma, question mark and exclamation mark.",
+    },
+    intro: {
+      bn: "বাক্যের শেষে দাঁড়ি (।) বসে, আর মাঝে মাঝে কমা, প্রশ্নচিহ্ন বা আশ্চর্যের চিহ্ন লাগে। যতিচিহ্নগুলোও লেখার অংশ — বাক্যের সাথে সেগুলোও টাইপ করুন।",
+      en: "A Bangla sentence ends with a danda (।), and commas, question marks and exclamation marks appear inside. Punctuation is part of the text: type it with the sentence.",
+    },
+    keys: { bn: "। , ? !", en: "। , ? !" },
+    drillIds: ["drill-53", "drill-54", "drill-55", "drill-56"],
+  },
+  {
+    id: "lesson-20",
+    slug: "numbers-dates",
+    order: 20,
+    title: { bn: "সংখ্যা, তারিখ ও সময়", en: "Numbers, dates and time" },
+    summary: {
+      bn: "তারিখ, ফোন নম্বর, নম্বর আর সময়ের সংখ্যা বাংলা অঙ্কে।",
+      en: "Dates, phone numbers, marks and clock times in Bengali digits.",
+    },
+    intro: {
+      bn: "প্রতিদিনের লেখায় তারিখ, টাকার হিসাব, ফোন নম্বর আর সময় আসে। বাংলা অঙ্কগুলো কীবোর্ডের ইংরেজি সংখ্যার চাবি থেকেই টাইপ করুন।",
+      en: "Dates, prices, phone numbers and times turn up in everyday writing. Type the Bengali digits from the same number keys.",
+    },
+    keys: { bn: "০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯", en: "০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯ — Bengali digits" },
+    drillIds: ["drill-57", "drill-58", "drill-59", "drill-60"],
+  },
+  {
+    id: "lesson-21",
+    slug: "conversation",
+    order: 21,
+    title: { bn: "কথোপকথন", en: "Everyday conversation" },
+    summary: {
+      bn: "প্রশ্ন আর উত্তরের ছোট বাক্য, যেন কথা বলার মতো।",
+      en: "Short question-and-answer sentences, the way people talk.",
+    },
+    intro: {
+      bn: "এবার একটু লম্বা বাক্য, কিন্তু চেনা কথা। প্রশ্নচিহ্ন আর দাঁড়ি মনে রাখুন, আর প্রতিটি বাক্যে ছন্দ ধরে রাখুন।",
+      en: "Now a little longer, but still familiar talk. Remember the question mark and the danda, and keep a steady rhythm in every sentence.",
+    },
+    keys: { bn: "প্রশ্ন ও উত্তর", en: "Questions and answers" },
+    drillIds: ["drill-61", "drill-62", "drill-63", "drill-64"],
+  },
+  {
+    id: "lesson-22",
+    slug: "formal-writing",
+    order: 22,
+    title: { bn: "আবেদন ও নোটিশ", en: "Applications and notices" },
+    summary: {
+      bn: "বিদ্যালয়, অফিস আর পরীক্ষার আনুষ্ঠানিক বাক্য।",
+      en: "Formal sentences for school, office and exams.",
+    },
+    intro: {
+      bn: "আবেদন, নোটিশ আর চিঠিতে আনুষ্ঠানিক ভাষা লাগে। শব্দগুলো একটু লম্বা, তাই তাড়াহুড়ো না করে প্রতিটি শব্দ শেষ করুন।",
+      en: "Applications, notices and letters use formal language. The words are longer, so finish each one without rushing.",
+    },
+    keys: { bn: "আনুষ্ঠানিক বাক্য", en: "Formal sentences" },
+    drillIds: ["drill-65", "drill-66", "drill-67", "drill-68"],
+  },
+  {
+    id: "lesson-23",
+    slug: "exam-passage-1",
+    order: 23,
+    title: { bn: "চাকরির পরীক্ষা: অনুচ্ছেদ ১", en: "Job test passages 1" },
+    summary: {
+      bn: "শিক্ষা, যানজট, পরিবেশ আর স্বাস্থ্য নিয়ে চারটি লম্বা অনুচ্ছেদ।",
+      en: "Four long passages on education, traffic, environment and health.",
+    },
+    intro: {
+      bn: "চাকরির টাইপিং পরীক্ষায় অনেক সময় লম্বা অনুচ্ছেদ টাইপ করতে হয়। প্রতিটি অনুচ্ছেদ পড়ে তারপর শুরু করুন, আর ভুল হলে থেমে না গিয়ে সামনে এগোন।",
+      en: "Job typing tests often ask for a long passage. Read each one, then begin, and keep going instead of stopping at a mistake.",
+    },
+    keys: { bn: "লম্বা অনুচ্ছেদ", en: "Long passages" },
+    drillIds: ["drill-69", "drill-70", "drill-71", "drill-72"],
+  },
+  {
+    id: "lesson-24",
+    slug: "exam-passage-2",
+    order: 24,
+    title: { bn: "চাকরির পরীক্ষা: অনুচ্ছেদ ২", en: "Job test passages 2" },
+    summary: {
+      bn: "ভাষা, কৃষি, প্রযুক্তি আর পরীক্ষার প্রস্তুতি নিয়ে চারটি অনুচ্ছেদ।",
+      en: "Four passages on language, farming, technology and exam preparation.",
+    },
+    intro: {
+      bn: "শেষ চারটি অনুচ্ছেদ আরও বড়। একটানা টাইপ করে নিজের গতি আর ধৈর্য দুটোই মাপুন। শেষ না হওয়া পর্যন্ত থামবেন না।",
+      en: "The last four passages are longer still. Type one in one go to test both your speed and your patience. Do not stop until the end.",
+    },
+    keys: { bn: "পরীক্ষার প্রস্তুতি", en: "Exam practice" },
+    drillIds: ["drill-73", "drill-74", "drill-75", "drill-76"],
+  },
 ];
 
 export function lessonBySlug(slug: string): Lesson | undefined {
@@ -357,9 +454,9 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
   bn: {
     title: "পাঠ | Type Kori",
     description:
-      "ধাপে ধাপে বাংলা টাইপিং শেখার আঠারোটি পাঠ: স্বরবর্ণ থেকে যুক্তাক্ষর, দৈনন্দিন শব্দ আর পুরো অনুচ্ছেদ পর্যন্ত, প্রতিটিতে ৯০% নির্ভুলতার শর্ত।",
+      "ধাপে ধাপে বাংলা টাইপিং শেখার চব্বিশটি পাঠ: স্বরবর্ণ থেকে যুক্তাক্ষর, দৈনন্দিন শব্দ, যতিচিহ্ন আর চাকরির পরীক্ষার অনুচ্ছেদ পর্যন্ত, প্রতিটিতে ৯০% নির্ভুলতার শর্ত।",
     h1: "পাঠগুলো",
-    lead: "আঠারোটি ছোট পাঠে সাজানো একটি পথ। প্রতিটি পাঠে অল্প লেখা টাইপ করতে হয়, আর ৯০% নির্ভুলতা পেলেই পাঠ পাস। কোনো পাঠ লক করা নেই — যেকোনো পাঠ থেকেই শুরু করতে পারেন।",
+    lead: "চব্বিশটি ছোট পাঠে সাজানো একটি পথ — শুরুতে বর্ণ, শেষে যতিচিহ্ন আর চাকরির পরীক্ষার লম্বা অনুচ্ছেদ। প্রতিটি পাঠে অল্প লেখা টাইপ করতে হয়, আর ৯০% নির্ভুলতা পেলেই পাঠ পাস। কোনো পাঠ লক করা নেই — যেকোনো পাঠ থেকেই শুরু করতে পারেন।",
     criterion: "পাসের শর্ত: ৯০% নির্ভুলতা",
     keysLabel: "এই পাঠের অক্ষর",
     startLabel: "পাঠ শুরু করুন",
@@ -367,9 +464,9 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
   en: {
     title: "Lessons | Type Kori",
     description:
-      "Eighteen short Bangla typing lessons, from the vowels to conjuncts, everyday words and full paragraphs, each passed at 90% accuracy.",
+      "Twenty-four Bangla typing lessons, from the vowels to conjuncts, everyday words, punctuation and long job-test passages, each passed at 90% accuracy.",
     h1: "Lessons",
-    lead: "A path of eighteen short lessons. Each one is a brief drill, and you pass it at 90% accuracy or better. Nothing is locked, so you can start wherever you like.",
+    lead: "A path of twenty-four short lessons, from the first letters to punctuation and long job-test passages. Each one is a brief drill, and you pass it at 90% accuracy or better. Nothing is locked, so you can start wherever you like.",
     criterion: "Pass at 90% accuracy",
     keysLabel: "Letters in this lesson",
     startLabel: "Start lesson",

@@ -1020,4 +1020,28 @@ with the reason. Newest last.
   type. The 958 spellings are unreviewed and listed for the native speaker in
   `docs/VERIFY.md` item 28; README, CHANGELOG, CONTRIBUTING and the PROGRESS
   ledger are updated to match.
+- 2026-12-23 — **Depth pass: six advanced lessons, longer passages, a five-minute
+  chip and a missed-word drill.** The owner asked what still kept this from
+  being the best Bangla typing site. The gaps were depth of learning material
+  and exam-style practice, so the work adds lessons 19–24 — punctuation and
+  sentences, numbers and dates, conversation, applications and notices, and two
+  job-test passage sets (`drill-53`…`drill-76`, 24 drills) — plus nine practice
+  texts (35 in total, 15 easy / 11 medium / 9 hard). All new copy is original,
+  `reviewed: false`, and listed in `docs/VERIFY.md` item 2: 111 unreviewed items.
+  Every new word passes the existing guard that built-in mode can produce it
+  from its reference spelling. `lesson18` becomes `lesson24` (id, threshold and
+  labels together), the lessons copy says twenty-four, and `TIME_CHIPS` gains
+  300 s so a five-minute job-test run is one click away. A finished run outside
+  a lesson shows **Practice missed words** (`results.practiceMistakes`): it
+  builds a short untimed drill from the missed words and plays it like the
+  notebook drill. The curated common-spelling list grew from 958 to 1,149
+  entries (697 now change the answer; 452 the rules already spell right), so the
+  index is 11,896 spellings, 385 KiB raw, about 0.10 MiB gzip. The phone layout
+  is also tightened: below 640 px the typing size is capped at 24 px with a
+  1.85 line height and the home gap before the test is smaller, so the first
+  lines of a run fit above the fold beside the controls; the 390 px check shows
+  no sideways overflow on the home page or a lesson. Tests, README, CHANGELOG,
+  CONTRIBUTING, VERIFY and PROGRESS counts are updated to match. Native-speaker
+  review of the content and spellings remains the one gap the agent cannot
+  close.
 

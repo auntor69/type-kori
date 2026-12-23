@@ -1238,6 +1238,43 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
     session.active,
   );
   const mistakes = finished ? collectMistakes(session.committed, session.target) : [];
+
+  /**
+   * A short follow-up drill made from the words this run got wrong, so a
+   * learner can go straight from the result to another try at them. Only
+   * offered outside a lesson, where the pool is fixed to that lesson's drills.
+   */
+  const practiceMistakes = () => {
+    const words = [
+      ...new Set(mistakes.map((mistake) => mistake.target).filter((word) => word.length > 0)),
+    ];
+    if (words.length === 0) return;
+    const text = [...words, ...words.slice(0, 6)].join(" ");
+    const drill: PracticeText = {
+      id: "mistakes-run",
+      text,
+      difficulty: "hard",
+      topic: "mistakes",
+      source: "original",
+      reviewed: true,
+    };
+    engineRef.current.reset();
+    setOsKeyboard(false);
+    setFailReason(null);
+    setWordGoal(null);
+    setDailyKey(null);
+    setCustomRun(null);
+    setCustomPanelOpen(false);
+    setWeakDrill(drill);
+    setModel(
+      createRun({
+        pool: [drill],
+        durationMs: null,
+        seed: randomSeed(),
+        stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
+      }),
+    );
+  };
   const timed = model.durationMs !== null;
   const countdown = timed ? Math.max(0, (model.durationMs ?? 0) - stats.elapsedMs) : 0;
 
@@ -1936,6 +1973,7 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
           onRestart={restart}
           onNext={nextText}
           onUseBuiltin={useBuiltinTexts}
+          onPracticeMistakes={lesson === undefined && mistakes.length > 0 ? practiceMistakes : null}
         />
       )}
 

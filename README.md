@@ -8,7 +8,7 @@ Learn and practice typing Bangla on a PC keyboard — structured lessons, endles
 speed tests and honest progress tracking, **free, no sign-up, no ads**, and no
 data leaves your device.
 
-*structured lessons · endless stream · 18 lessons · 261 themes · 21 badges ·
+*structured lessons · endless stream · 24 lessons · 261 themes · 21 badges ·
 custom text · weak-key drills · a typing game · generated keyboard guide —
 instantly, in the browser, in English or বাংলা*
 
@@ -57,8 +57,8 @@ them as one JSON file.
 |---|---|
 | **Endless stream** | Untimed runs never run out — a fresh line of words is generated whenever the caret gets near the end, keeping up with 100+ WPM typists without a single visual jump. |
 | **Live random text** | Every visit draws its own first run in the browser, so no two visitors start on the same words. Every new test takes a fresh random seed; only a lesson drill, a daily challenge or a shared link is fixed. |
-| **Time / words / zen** | 15/30/60/120-second runs, 10/25/50/100-word goals that end exactly at the goal, or the endless zen stream (`Tab` ends it). |
-| **18 lessons** | A path from the vowels to conjuncts, numbers, everyday words and short paragraphs — fixed drills, untimed, passed at 90% accuracy. |
+| **Time / words / zen** | 15/30/60/120/300-second runs (five minutes for a job-test run), 10/25/50/100-word goals that end exactly at the goal, or the endless zen stream (`Tab` ends it). |
+| **24 lessons** | A path from the vowels to conjuncts, numbers, everyday words, punctuation, formal writing and long job-test passages — fixed drills, untimed, passed at 90% accuracy. |
 | **Your own text** | A small named library of your own Bangla passages (12–1200 characters, ASCII or Bengali numerals — the other set can be repaired in with one click). Stored on your device, never uploaded. |
 | **Typing game** | `/game`: words fall, you type them before they land. Three speeds, one point per cluster, three lives. Same vocabulary as the endless stream. |
 | **Share a result** | A finished run becomes a 1200x630 PNG card, painted in the browser. No upload, no service — the file is yours. |
@@ -69,18 +69,20 @@ them as one JSON file.
 | **Command bar** | `Ctrl+K` palette and `Ctrl+/` command line share one grammar: `theme dracula · time 60 · words 25 · funbox numbers · goto progress`. |
 | **Honest progress** | Personal bests per test type, streaks, 21 badges, a miss-rate heat grid and the speed trend. |
 | **Weak-key drills** | One focused drill over the clusters you mistype most. |
+| **Practice missed words** | The results screen offers a short drill built from the words this run got wrong, so a mistake leads straight to practice. |
 | **Offline PWA** | Install it and it works with no network at all. Nothing is fetched from a third-party server at runtime. |
 
 ## Lessons
 
-`/lessons` is a path of eighteen short lessons, from the vowels to conjuncts,
-numbers, everyday words and short paragraphs. Each lesson is a fixed drill set
-with no timer, passed at 90% accuracy. The curriculum and its copy are in
+`/lessons` is a path of twenty-four short lessons, from the vowels to conjuncts,
+numbers, everyday words, punctuation, formal writing and long job-test passages.
+Each lesson is a fixed drill set with no timer, passed at 90% accuracy. The
+curriculum and its copy are in
 `src/content/lessons.ts`, the drill texts in `content/lessons/drills.json`, and
 every drill carries the same `reviewed` flag as a practice text.
 
 <p align="center">
-  <img src="docs/assets/lessons.png" alt="The lesson path: eighteen lessons from vowels to short paragraphs" width="100%" />
+  <img src="docs/assets/lessons.png" alt="The lesson path: twenty-four lessons from vowels to job-test passages" width="100%" />
 </p>
 
 ## Your own text
@@ -209,7 +211,7 @@ Other scripts:
 | `bun run build:dictionary` | Rebuild the correction index built-in mode consults (`public/dictionary/bn.txt`) |
 | `bun run check:dictionary` | Fail when that file is out of date against the app's vocabulary (CI runs it) |
 
-Pages: `/` (practice), `/lessons` (the eighteen-lesson path, one page per lesson),
+Pages: `/` (practice), `/lessons` (the twenty-four-lesson path, one page per lesson),
 `/game` (the arcade mode), `/progress` (history and data), `/keyboard` (input
 modes and the cheat sheet), `/guides` and `/guide/<slug>`, `/faq`, `/about`,
 `/privacy`. Every page has an English mirror under `/en/`, and every built page
@@ -284,7 +286,7 @@ thing the reference implementation's own ~150,000-word dictionary does better. S
 built-in mode has a word list too: `content/dictionary/bn_BD.dic` is the
 LibreOffice Bengali spell-check dictionary, vendored verbatim at a pinned revision
 with its licence, and `bun run build:dictionary` derives the index the engine
-reads (about 11,200 spellings, 381 KiB, fetched only when built-in mode is first
+reads (about 11,900 spellings, 385 KiB, fetched only when built-in mode is first
 used). Only *corrections* from that list ship: a spelling whose rule output is
 already a real word is left alone, because preferring the other word would be a
 guess with no frequency data behind it. The app's own lesson and practice words
@@ -292,11 +294,11 @@ are folded in as words at build time, so a correction can never make a target
 impossible to type.
 
 On top of that sits `content/common-words.json`, an original CC0 curation of
-everyday Roman spellings people really type (`amra` → আমরা, `bazar` → বাজার,
-`bari` → বাড়ি, `korte` → করতে, `dhonnobad` → ধন্যবাদ) with the common word they
-mean. These entries always win, even when the rules already produce some other
-real word; the build skips any mapping that would shadow one of the app's own
-practice words.
+1,149 everyday Roman spellings people really type (`amra` → আমরা, `bazar` → বাজার,
+`bari` → বাড়ি, `korte` → করতে, `shikkha` → শিক্ষা, `dhonnobad` → ধন্যবাদ) with
+the common word they mean. 697 of them change the rules' answer and always win,
+even when the rules already produce some other real word; the build skips any
+mapping that would shadow one of the app's own practice words.
 
 The list is fetched on demand and cached by the service worker, so built-in mode
 works offline after one visit and system-keyboard users never download it.

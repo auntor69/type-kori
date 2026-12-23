@@ -672,6 +672,7 @@ aaj আজ
 aam আম
 aat আট
 abekoosor আবেকওসর
+abhinondon অভিনন্দন
 abohaoYa আবহাওয়া
 abohaoYabid আবহাওয়াবিদ
 abohaoYagot আবহাওয়াগত
@@ -793,8 +794,10 @@ alokostomv আলোকস্তম্ভ
 alol আলোল
 aloto আলতো
 alotovabe আলতোভাবে
+alpo অল্প
 alubokhara আলুবোখারা
 alvida আলভিদা
+america আমেরিকা
 ameroga^o আমেরগাঁও
 amiShololup আমিষলোলুপ
 amiroomora আমিরওমরা
@@ -857,6 +860,7 @@ anoo`zaoYer আনঅ্যাওয়ের
 answer উত্তর
 antonio আন্তোনিও
 anulomik আনুলোমিক
+anushthito অনুষ্ঠিত
 anutoShik আনুতোষিক
 aoYaj আওয়াজ
 aoYal আওয়াল
@@ -896,7 +900,9 @@ apooYarDos আপওয়ার্ডস
 apooYark আপওয়ার্ক
 aporor আপরোর
 aposos আপসোস
+app অ্যাপ
 apple আপেল
+april এপ্রিল
 arTooYark আর্টওয়ার্ক
 ariSola আরিশোলা
 arijona আরিজোনা
@@ -935,6 +941,7 @@ ashche আসছে
 ashchi আসছি
 ashi আসি
 asho আসো
+ashole আসলে
 ashte আসতে
 ashun আসুন
 asifodoUllah আসিফদৌল্লাহ
@@ -943,6 +950,7 @@ asoYar আসোয়ার
 astaga^o আস্তাগাঁও
 atharo আঠারো
 athash আঠাশ
+atke আটকে
 atmIYojonocit আত্মীয়জনোচিত
 atmoSodhon আত্মশোধন
 atmoSongSodhon আত্মশংশোধন
@@ -983,6 +991,7 @@ auTooYarD আউটওয়ার্ড
 auToposT আউটপোস্ট
 auTosors আউটসোর্স
 auTosorsing আউটসোর্সিং
+august আগস্ট
 aulano আউলানো
 avog আভোগ
 bIjokoSh বীজকোষ
@@ -1064,6 +1073,7 @@ bajano বাজানো
 bajirao বাজিরাও
 bajoboIri বাজবৈরি
 bajonaoYala বাজনাওয়ালা
+bakko বাক্য
 balapoS বালাপোশ
 baliga^o বালিগাঁও
 baloboIdhobz বালবৈধব্য
@@ -1125,6 +1135,7 @@ batandolit বাতান্দোলিত
 batano বাতানো
 batash বাতাস
 batolano বাতলানো
+battery ব্যাটারি
 bazar বাজার
 beDoUl বেডৌল
 beDoforD বেডফোর্ড
@@ -1136,6 +1147,8 @@ be^TekhaTo বেঁটেখাটো
 be^Yo বেঁয়ো
 be^dhano বেঁধানো
 bebondobost বেবন্দোবস্ত
+bebosai ব্যবসায়ী
+bebosha ব্যবসা
 becano বেচানো
 becha বেচা
 bechbo বেচব
@@ -1173,11 +1186,13 @@ beoton বেওতন
 beporoYa বেপরোয়া
 berono বেরোনো
 beruno বেরুনো
+beshirbhag বেশিরভাগ
 betano বেতানো
 betho বেথো
 betonoboIShomz বেতনবৈষম্য
 betonokaThamo বেতনকাঠামো
 betonovogI বেতনভোগী
+bhajapora ভাজাপোড়া
 bhalobasa ভালোবাসা
 bhalobasha ভালোবাসা
 bhalobashbo ভালোবাসব
@@ -1189,6 +1204,7 @@ bhalobaste ভালোবাসতে
 bhalobese ভালোবেসে
 bhalobesechi ভালোবেসেছি
 bhasha ভাষা
+bhugol ভূগোল
 biDioesoen বিডিওএসএন
 biNggo বিঙ্গো
 biSbasozogz বিশ্বাসযোগ্য
@@ -1260,6 +1276,7 @@ bidzut``okoSh বিদ্যুৎকোষ
 bifolomonoroth বিফলমনোরথ
 bifor বিফোর
 bigelo বিগেলো
+biggan বিজ্ঞান
 bighoShit বিঘোষিত
 bighoShoN বিঘোষণ
 bighor বিঘোর
@@ -1316,6 +1333,7 @@ biniYogokarI বিনিয়োগকারী
 biniYogokrrit বিনিয়োগকৃত
 biniYogonIti বিনিয়োগনীতি
 biniYojit বিনিয়োজিত
+binit বিনীত
 binnoga^o বিন্নগাঁও
 binod বিনোদ
 binodI বিনোদী
@@ -1342,6 +1360,7 @@ birodhit বিরোধিত
 birodhita বিরোধিতা
 birodhitakarI বিরোধিতাকারী
 birodhojonit বিরোধজনিত
+biryani বিরিয়ানি
 bisTro বিস্ট্রো
 bisfoT বিস্ফোট
 bisfoTit বিস্ফোটিত
@@ -1608,6 +1627,7 @@ bogas বোগাস
 bogodad বোগদাদ
 bogoj বোগজ
 bogota বোগোতা
+bogura বগুড়া
 bohail বোহাইল
 bohano বহানো
 bohbasfoT বহ্বাস্ফোট
@@ -1778,6 +1798,7 @@ brakxoNoga^o ব্রাক্ষণগাঁও
 bravo ব্রাভো
 bresooYel ব্রেসওয়েল
 brihoshpotibar বৃহস্পতিবার
+brihospotibar বৃহস্পতিবার
 brishti বৃষ্টি
 broDooYe ব্রডওয়ে
 broNGj ব্রোঞ্জ
@@ -1838,6 +1859,7 @@ buroSoY বুরশোয়
 burokrzaT বুরোক্র্যাট
 bus বাস
 byatha ব্যথা
+byayam ব্যায়াম
 bzURhorosk ব্যূঢ়োরস্ক
 bzaNggalor ব্যাঙ্গালোর
 bzajokti ব্যাজোক্তি
@@ -1883,6 +1905,7 @@ cakologa^o চাকলগাঁও
 caloculo চালচুলো
 caloculohIn চালচুলোহীন
 calokumoRo চালকুমড়ো
+camera ক্যামেরা
 candaikona চান্দাইকোনা
 candoga^o চান্দগাঁও
 canoga^o চানগাঁও
@@ -1930,6 +1953,8 @@ chaichhi চাচ্ছি
 chailam চাইলাম
 chair চেয়ার
 chaite চাইতে
+chakri চাকরি
+chakuri চাকরি
 chalooYa ছালওয়া
 chamra ত্বক
 chan চান
@@ -1943,7 +1968,9 @@ chaoYano ছাওয়ানো
 chaoYar ছাওয়ার
 chapano ছাপানো
 char চার
+charger চার্জার
 charopoka ছারপোকা
+chashma চশমা
 chatorano ছাতরানো
 chatrojoT ছাত্রজোট
 chattogram চট্টগ্রাম
@@ -1964,6 +1991,8 @@ chhata ছাতা
 chhatri ছাত্রী
 chhatro ছাত্র
 chhaya ছায়া
+chhuti ছুটি
+chhutir ছুটির
 chiTabona ছিটাবোনা
 chiTafo^Ta ছিটাফোঁটা
 chiTano ছিটানো
@@ -1972,6 +2001,7 @@ chiTokano ছিটকানো
 chi^Rakho^Ra ছিঁড়াখোঁড়া
 chi^Rano ছিঁড়ানো
 child শিশু
+china চীন
 chinano ছিনানো
 chini চিনি
 chinnodboIdh ছিন্নদ্বৈধ
@@ -2030,9 +2060,13 @@ chokhaot ছখাওত
 chokora ছোকরা
 cholano ছোলানো
 cholapaRa ছোলাপাড়া
+cholche চলছে
 chollish চল্লিশ
+chollo চললো
 choloNgg ছোলঙ্গ
 cholobolano ছলবলানো
+cholte চলতে
+cholun চলুন
 chomojhota ছমঝোতা
 chondoSoIthilz ছন্দশৈথিল্য
 chondoboISiShTz ছন্দবৈশিষ্ট্য
@@ -2386,6 +2420,7 @@ cotuShkoN চতুষ্কোণ
 coturdol চতুর্দোল
 coturdola চতুর্দোলা
 country দেশ
+coxsbazar কক্সবাজার
 cuRioYala চুড়িওয়ালা
 cuRokho^pa চুড়োখোঁপা
 cuYano চুয়ানো
@@ -2394,6 +2429,7 @@ cugolokhor চুগলখোর
 cukano চুকানো
 culoculi চুলোচুলি
 culokano চুলকানো
+cumilla কুমিল্লা
 cumorano চুমরানো
 cunopu^Ti চুনোপুঁটি
 cuposano চুপসানো
@@ -2422,6 +2458,7 @@ dabidaoYa দাবিদাওয়া
 daboRano দাবড়ানো
 dagano দাগানো
 dakop দাকোপ
+daktar ডাক্তার
 dal ডাল
 dalanokoTha দালানকোঠা
 damodor দামোদর
@@ -2444,6 +2481,7 @@ daridrzomocon দারিদ্র্যমোচন
 daroYan দারোয়ান
 darocor দারচোর
 daroga দারোগা
+darun দারুণ
 dat দাঁত
 daughter মেয়ে
 daurachchi দৌড়াচ্ছি
@@ -2495,6 +2533,7 @@ debolok দেবলোক
 debopom দেবোপম
 debottor দেবোত্তর
 debozoni দেবযোনি
+december ডিসেম্বর
 dedo দেদো
 dehokoSh দেহকোষ
 dehopojIbinI দেহোপজীবিনী
@@ -2898,6 +2937,7 @@ dordoND দোর্দণ্ড
 dordoNDoSason দোর্দণ্ডশাসন
 dordoNDoprotap দোর্দণ্ডপ্রতাপ
 dorja দরজা
+dorkar দরকার
 doroNga দোরঙা
 doroYan দরোয়ান
 doroga^o দরগাঁও
@@ -2964,6 +3004,7 @@ durbodhz দুর্বোধ্য
 durdoIb দুর্দৈব
 dure দূরে
 durgot``osob দুর্গোৎসব
+durjog দুর্যোগ
 durmocz দুর্মোচ্য
 durodor দুরোদর
 durzodhon দুর্যোধন
@@ -2973,6 +3014,7 @@ durzogokal দুর্যোগকাল
 durzogokendr দুর্যোগকেন্দ্র
 durzogopUrN দুর্যোগপূর্ণ
 durzogoproboN দুর্যোগপ্রবণ
+dushon দূষণ
 duttor দুত্তোর
 dzoti দ্যোতি
 dzotit দ্যোতিত
@@ -3011,6 +3053,7 @@ egote এগোতে
 egulo এগুলো
 eguno এগুনো
 eicobio এইচবিও
+ekdom একদম
 ekhonoo এখনও
 ekjon এজন
 ekoIk একৈক
@@ -3102,6 +3145,7 @@ emuRo এমুড়ো
 emukho এমুখো
 enDokrain এন্ডোক্রাইন
 enTaroloji এন্টারোলজি
+england ইংল্যান্ড
 enimor এনিমোর
 enioYan এনিওয়ান
 enioYe এনিওয়ে
@@ -3119,12 +3163,14 @@ eoj এওজ
 eoji এওজি
 epiDemioloji এপিডেমিওলজি
 episoD এপিসোড
+eriye এড়িয়ে
 eroSadobirodhI এরশাদবিরোধী
 erodoYan এরদোয়ান
 erospes এরোস্পেস
 esheche এসেছে
 eshechi এসেছি
 eshechilo এসেছিল
+esho এসো
 eskoYar এস্কোয়ার
 esooes এসওএস
 eta এটা
@@ -3156,6 +3202,7 @@ father বাবা
 fatoramo ফাতরামো
 feDariko ফেডারিকো
 fe^so ফেঁসো
+february ফেব্রুয়ারি
 fedarosTon ফেদারস্টোন
 federiko ফেদেরিকো
 feko ফেকো
@@ -3362,6 +3409,7 @@ garo গারো
 garopaRa গারোপাড়া
 gatrotthan গাত্রোত্থান
 gavIga^o গাভীগাঁও
+gazipur গাজীপুর
 geTo গেটো
 geTooYe গেটওয়ে
 ge^TagoTTa গেঁটাগোট্টা
@@ -3826,6 +3874,9 @@ gondhogokul গন্ধগোকুল
 gondhopojIbI গন্ধোপজীবী
 gondhorbolok গন্ধর্বলোক
 gondhotoIl গন্ধতৈল
+gonit গণিত
+gonona গণনা
+gonoporibohon গণপরিবহন
 gonoriYa গনোরিয়া
 google গুগল
 goohor গওহর
@@ -3935,6 +3986,7 @@ gotroprodhan গোত্রপ্রধান
 gotta গোত্তা
 govagaR গোভাগাড়
 gozan গোযান
+grahak গ্রাহক
 gramINofon গ্রামীণফোন
 gramofon গ্রামোফোন
 grishmo গ্রীষ্ম
@@ -3993,6 +4045,7 @@ guptovoT গুপ্তভোট
 guroga^o গুরগাঁও
 gurupurohit গুরুপুরোহিত
 gurutbarop গুরুত্বারোপ
+gyan জ্ঞান
 gza^jano গ্যাঁজানো
 haRogoR হাড়গোড়
 haRokandi হাড়োকান্দি
@@ -4082,6 +4135,7 @@ hausooYaif হাউসওয়াইফ
 hausooYark হাউসওয়ার্ক
 heDofon হেডফোন
 heDokoYarTar হেডকোয়ার্টার
+headphone হেডফোন
 hecoRano হেচড়ানো
 heio হেইও
 heliporT হেলিপোর্ট
@@ -4214,6 +4268,7 @@ honohonano হনহনানো
 honok হনোক
 hoo হও
 hooYa হওয়া
+hooYaY হওয়ায়
 hopT হোপ্ট
 hoples হোপ্লেস
 hopoful হোপফুল
@@ -4265,7 +4320,9 @@ hotr হোত্র
 hotrI হোত্রী
 hotrIY হোত্রীয়
 house ঘর
+howay হওয়ায়
 hoyni হয়নি
+hoyto হয়তো
 hridoy হৃদয়
 hrridisorobor হৃদিসরোবর
 hrridorog হৃদরোগ
@@ -4348,6 +4405,7 @@ inTaropol ইন্টারপোল
 inTro ইন্ট্রো
 inTroDakoSon ইন্ট্রোডাকশন
 inapropriYeT ইনাপ্রোপ্রিয়েট
+india ভারত
 indo ইন্দো
 indoneSIY ইন্দোনেশীয়
 indoneSiYa ইন্দোনেশিয়া
@@ -4388,6 +4446,7 @@ isolamobirodhI ইসলামবিরোধী
 istoniYa ইস্তোনিয়া
 ithiopiYa ইথিওপিয়া
 ithiopiYan ইথিওপিয়ান
+itihash ইতিহাস
 itomodhze ইতোমধ্যে
 iuTopiYa ইউটোপিয়া
 iuTopiYan ইউটোপিয়ান
@@ -4441,10 +4500,12 @@ janaSona জানাশোনা
 janano জানানো
 janbo জানব
 janchi জানছি
+janjot যানজট
 janlam জানলাম
 jano জানো
 janoYar জানোয়ার
 jante জানতে
+january জানুয়ারি
 jao যাও
 jaoYad জাওয়াদ
 jaoYadullah জাওয়াদুল্লাহ
@@ -4454,6 +4515,7 @@ jaolapaRa জাওলাপাড়া
 japoTano জাপটানো
 japojeDoli জাপোজেডলি
 jarijori জারিজোরি
+jashore যশোর
 jataSoUc জাতাশৌচ
 jatiboIr জাতিবৈর
 jatigoShThI জাতিগোষ্ঠী
@@ -4467,6 +4529,7 @@ jboroThu^To জ্বরঠুঁটো
 jeThotuto জেঠতুতো
 je^ko জেঁকো
 jelodaroga জেলদারোগা
+jemon যেমন
 jenosaiD জেনোসাইড
 jeor জেওর
 jerom জেরোম
@@ -4733,6 +4796,7 @@ josonara জোসনারা
 jot জোত
 jota জোতা
 jotano জোতানো
+joto যত
 jotodar জোতদার
 jotodari জোতদারি
 jotojoma জোতজমা
@@ -4748,7 +4812,9 @@ juYacor জুয়াচোর
 juYano জুয়ানো
 jujhano জুঝানো
 julio জুলিও
+july জুলাই
 jumooYatulobida জুমওয়াতুলবিদা
+june জুন
 junipoka জুনিপোকা
 junodollah জুনদোল্লাহ
 juoYairiYa জুওয়াইরিয়া
@@ -4955,6 +5021,7 @@ keoYapaRa কেওয়াপাড়া
 keokraDong কেওক্রাডং
 kerosin কেরোসিন
 keuToga^o কেউটগাঁও
+keyboard কিবোর্ড
 khaNGcapoS খাঞ্চাপোশ
 khaTano খাটানো
 khabolano খাবলানো
@@ -4991,6 +5058,7 @@ khelche খেলছে
 khelchi খেলছি
 khellam খেললাম
 khello খেললো
+khelna খেলনা
 khelo খেলো
 kheloYaR খেলোয়াড়
 kheloYaRi খেলোয়াড়ি
@@ -4998,6 +5066,7 @@ kheloYaRosulov খেলোয়াড়সুলভ
 khelte খেলতে
 khero খেরো
 khi^cano খিঁচানো
+khichuri খিচুড়ি
 khiloga^o খিলগাঁও
 khioga^o খিওগাঁও
 khoIYam খৈয়াম
@@ -5102,6 +5171,7 @@ khokkos খোক্কস
 khokon খোকন
 khokosa খোকসা
 khokosapaRa খোকসাপাড়া
+khola খোলা
 kholabajar খোলাবাজার
 kholafaYe খোলাফায়ে
 kholaga^o খলাগাঁও
@@ -5113,8 +5183,10 @@ kholamokuci খোলামকুচি
 kholano খোলানো
 kholapukur খোলাপুকুর
 kholasa খোলাসা
+kholo খোলো
 kholosa খোলসা
 kholotai খোলতাই
+kholun খুলুন
 khonoga^o খনগাঁও
 khonokaropaRa খোনকারপাড়া
 khooYa খওয়া
@@ -5142,6 +5214,7 @@ khosal খোসাল
 khosalit খোসালিত
 khosano খসানো
 khotano খতানো
+khoti ক্ষতি
 khotoba খোতবা
 khottari খোত্তারি
 khuRo খুড়ো
@@ -5898,6 +5971,9 @@ laThzoUShodhi লাঠ্যৌষধি
 laYonel লায়োনেল
 lafano লাফানো
 lagano লাগানো
+lagbe লাগবে
+lagche লাগছে
+laglo লাগলো
 lagoYa লাগোয়া
 lahor লাহোর
 laiTooYeT লাইটওয়েট
@@ -6037,6 +6113,7 @@ lokeTing লোকেটিং
 lokeTor লোকেটর
 lokeropaRa লোকেরপাড়া
 lokit লোকিত
+lokkho লক্ষ্য
 lokoSikxa লোকশিক্ষা
 lokoSilp লোকশিল্প
 lokobahz লোকবাহ্য
@@ -6252,6 +6329,7 @@ manobocit মানবোচিত
 manobotabirodhI মানবতাবিরোধী
 manoga^o মানগাঁও
 manonnoYon মানোন্নয়ন
+manoshomporno মানসম্পন্ন
 manosolocon মানসলোচন
 manososorobor মানসসরোবর
 manuShogulo মানুষগুলো
@@ -6276,6 +6354,7 @@ mapojokhokal মাপজোখকাল
 mapuTo মাপুটো
 marSomzalo মার্শম্যালো
 marcelo মার্চেলো
+march মার্চ
 margoriT মার্গোরিট
 marikopa মারিকোপা
 marino মারিনো
@@ -6307,6 +6386,7 @@ matrabodh মাত্রাবোধ
 matrribiYog মাতৃবিয়োগ
 matrriga^o মাতৃগাঁও
 mavoI মাভৈ
+may মে
 meDo মেডো
 meRo মেড়ো
 meSano মেশানো
@@ -6340,6 +6420,7 @@ menimukho মেনিমুখো
 meoYa মেওয়া
 meoYedar মেওয়েদার
 meriToriYas মেরিটোরিয়াস
+merudondo মেরুদণ্ড
 merujzoti মেরুজ্যোতি
 mesooYak মেসওয়াক
 miDiokar মিডিওকার
@@ -6750,6 +6831,7 @@ monali মোনালি
 monalisa মোনালিসা
 mondodorI মন্দোদরী
 money টাকা
+mongalbar মঙ্গলবার
 monglaropaRa মোংলারপাড়া
 mongolbar মঙ্গলবার
 moning মোনিং
@@ -6940,6 +7022,7 @@ mottaki মোত্তাকি
 mottakin মোত্তাকিন
 moumachi মৌমাছি
 mountain পাহাড়
+mouse মাউস
 moyna ময়না
 mrittu মৃত্যু
 mrrigolocona মৃগলোচনা
@@ -7065,6 +7148,7 @@ naomi নাওমি
 naon নাওন
 naopa নাওপা
 narIlolup নারীলোলুপ
+narayanganj নারায়ণগঞ্জ
 nari নারী
 narsinghom নার্সিংহোম
 narvosa নার্ভোসা
@@ -7175,6 +7259,7 @@ nirodhz নিরোধ্য
 nirosha নিরাশা
 nirudzog নিরুদ্যোগ
 nirvorozogz নির্ভরযোগ্য
+nishchit নিশ্চিত
 nistroIguNz নিস্ত্রৈগুণ্য
 nistroIngS নিস্ত্রৈংশ
 nitzolok নিত্যলোক
@@ -7425,6 +7510,7 @@ notonnot নতোন্নত
 notunoga^o নতুনগাঁও
 nouka নৌকা
 nova নোভা
+november নভেম্বর
 novobIkxoNozontr নভোবীক্ষণযন্ত্র
 novocarI নভোচারী
 novoeYar নভোএয়ার
@@ -8161,9 +8247,11 @@ oborohoN অবরোহণ
 oborohoNI অবরোহণী
 oboropoN অবরোপণ
 obosorottor অবসরোত্তর
+obosshoi অবশ্যই
 occhodopoTol অচ্ছোদপটল
 ochaRa ওছাড়া
 ocoItonz অচৈতন্য
+october অক্টোবর
 oda ওদা
 odboIt অদ্বৈত
 odboItobad অদ্বৈতবাদ
@@ -8211,6 +8299,7 @@ ofadar ওফাদার
 ofat ওফাত
 ofeliYa ওফেলিয়া
 office অফিস
+offisgami অফিসগামী
 ofoSo অফশো
 ofo^R ওফোঁড়
 oghoSh অঘোষ
@@ -8395,6 +8484,7 @@ onarogz অনারোগ্য
 ondhogolaNggulonzaY অন্ধগোলাঙ্গুলন্যায়
 ongSano অংশানো
 ongkar ওংকার
+ongoto অন্তত
 onimeSholocone অনিমেষলোচনে
 onimiSholocone অনিমিষলোচনে
 onirapodobodh অনিরাপদবোধ
@@ -8527,8 +8617,10 @@ oruNolocon অরুণলোচন
 oruNopal অরুণোপাল
 os ওস
 osTro অস্ট্রো
+osadharon অসাধারণ
 osaka ওসাকা
 osama ওসামা
+oshombhob অসম্ভব
 oshudh ওষুধ
 osi ওসি
 osim ওসিম
@@ -8631,6 +8723,7 @@ ovogokrrit অভোগকৃত
 ovogz অভোগ্য
 ovojon অভোজন
 ovojz অভোজ্য
+oxijen অক্সিজেন
 ozoUgik অযৌগিক
 ozoUktik অযৌক্তিক
 ozoUn অযৌন
@@ -8745,8 +8838,11 @@ papoddhar পাপোদ্ধার
 papozog পাপযোগ
 papozoni পাপযোনি
 parano পারানো
+parbo পারব
 paritoShik পারিতোষিক
+parlam পারলাম
 parno পার্নো
+paro পারো
 paroloUkik পারলৌকিক
 paroni পারোনি
 parosona পারসোনা
@@ -8757,6 +8853,7 @@ parsonel পার্সোনেল
 parsooYeD পার্সওয়েড
 parsooYejon পার্সওয়েজন
 parsooYesiv পার্সওয়েসিভ
+parun পারেন
 pasano পাসানো
 pasooYarD পাসওয়ার্ড
 pasoporT পাসপোর্ট
@@ -9068,6 +9165,7 @@ poragozog পরাগযোগ
 porannovojI পরান্নভোজী
 porano পড়ানো
 porao পড়াও
+porashona পড়াশোনা
 porbasfoT পর্বাস্ফোট
 porbo পড়ব
 porbotarohI পর্বতারোহী
@@ -9083,6 +9181,7 @@ poriSodhz পরিশোধ্য
 poridhanozogz পরিধানযোগ্য
 porighoSh পরিঘোষ
 porikaThamo পরিকাঠামো
+porikkha পরীক্ষা
 porimitibodh পরিমিতিবোধ
 porimokx পরিমোক্ষ
 porimokxoN পরিমোক্ষণ
@@ -9093,6 +9192,8 @@ poripoShok পরিপোষক
 porishkar পরিষ্কার
 poritoSh পরিতোষ
 porivog পরিভোগ
+porjapto পর্যাপ্ত
+porjonto পর্যন্ত
 porno পর্নো
 pornografi পর্নোগ্রাফি
 pornografik পর্নোগ্রাফিক
@@ -9184,6 +9285,7 @@ praYoriTi প্রায়োরিটি
 pradoShik প্রাদোষিক
 pragoItihasik প্রাগৈতিহাসিক
 pragoItihasikokal প্রাগৈতিহাসিককাল
+prakitik প্রাকৃতিক
 praptizog প্রাপ্তিযোগ
 praptozoUbon প্রাপ্তযৌবন
 pratorvojon প্রাতর্ভোজন
@@ -9261,6 +9363,7 @@ probodhocondr প্রবোধচন্দ্র
 probodhokumar প্রবোধকুমার
 probodhon প্রবোধন
 probrriddhokoN প্রবৃদ্ধকোণ
+prochur প্রচুর
 prodoSh প্রদোষ
 prodoShokal প্রদোষকাল
 prodvinn প্রোদ্ভিন্ন
@@ -9366,6 +9469,9 @@ protizogitagot প্রতিযোগিতাগত
 protizogitahInota প্রতিযোগিতাহীনতা
 protizogitamUlok প্রতিযোগিতামূলক
 protizogokal প্রতিযোগকাল
+prottek প্রত্যেক
+protteke প্রত্যেকে
+protyeker প্রত্যেকের
 protzovizog প্রত্যভিযোগ
 provaiD প্রোভাইড
 provaiDar প্রোভাইডার
@@ -9478,6 +9584,7 @@ rainoplasTi রাইনোপ্লাস্টি
 rajIbolocon রাজীবলোচন
 rajaga^o রাজাগাঁও
 rajaroga^o রাজারগাঁও
+rajdhani রাজধানী
 rajio রাজিও
 rajoISborz রাজৈশ্বর্য
 rajoIr রাজৈর
@@ -9499,6 +9606,7 @@ rajshahi রাজশাহী
 rakhbo রাখব
 rakhle রাখলে
 rakho রাখো
+rakkha রক্ষা
 ramafosa রামাফোসা
 ramodholai রামধোলাই
 ramodoUR রামদৌড়
@@ -9841,6 +9949,7 @@ rosaiNggapaRa রোসাইঙ্গাপাড়া
 rosanggIripaRa রোসাংগীরিপাড়া
 rosanggirI রোসাংগিরী
 rosano রসানো
+roshogolla রসগোল্লা
 roshun রসুন
 rosikojonocit রসিকজনোচিত
 rosobodh রসবোধ
@@ -9922,6 +10031,7 @@ sadhuroga^o সাধুরগাঁও
 sadhzomoto সাধ্যমতো
 sagoroga^o সাগরগাঁও
 sahebosubo সাহেবসুবো
+sahitto সাহিত্য
 saiDoYak সাইডোয়াক
 saiDoYej সাইডোয়েজ
 saiToloji সাইটোলজি
@@ -10053,6 +10163,7 @@ sbovaboSova স্বভাবশোভা
 sbovabobirodhI স্বভাববিরোধী
 sbovabokti স্বভাবোক্তি
 school স্কুল
+screen স্ক্রিন
 se^dhano সেঁধানো
 se^ko সেঁকো
 se^oti সেঁওতি
@@ -10069,6 +10180,7 @@ senTro সেন্ট্রো
 senoSaoYol সেনশাওয়ল
 senoga^o সেনগাঁও
 sensoroborD সেন্সরবোর্ড
+september সেপ্টেম্বর
 seremoniYal সেরেমোনিয়াল
 seta সেটা
 seteroi সেতেরোই
@@ -10103,22 +10215,35 @@ shikhche শিখছে
 shikhchi শিখছি
 shikhlam শিখলাম
 shikhte শিখতে
+shikkharthi শিক্ষার্থী
+shikkharthider শিক্ষার্থীদের
+shikkhokder শিক্ষকদের
 shingho সিংহ
 shiri সিঁড়ি
 shirt শার্ট
+shitol শীতল
 shobji সবজি
 shobuj সবুজ
+shoes জুতা
+shofol সফল
+shofolota সফলতা
 shohoj সহজ
+shokol সকল
 sholo ষোলো
+shombar সোমবার
+shombhob সম্ভব
+shomman সম্মান
 shomoy সময়
 shona শোনা
 shondha সন্ধ্যা
+shongit সংগীত
 shono শোনো
 shop দোকান
 shopno স্বপ্ন
 shordi সর্দি
 shorir শরীর
 shorot শরৎ
+shosta সস্তা
 shot সৎ
 shotero সতেরো
 shotti সত্যি
@@ -10129,6 +10254,7 @@ shundor সুন্দর
 shunlam শুনলাম
 shunlo শুনলো
 shunte শুনতে
+shustho সুস্থ
 siTokano সিটকানো
 siTooYe সিটওয়ে
 siYano সিয়ানো
@@ -10149,6 +10275,7 @@ simpojiYam সিম্পোজিয়াম
 sinario সিনারিও
 sindhughoTok সিন্ধুঘোটক
 sinemaTografi সিনেমাটোগ্রাফি
+singara সিঙ্গাড়া
 singhabolokon সিংহাবলোকন
 singhabolokononzaY সিংহাবলোকনন্যায়
 singheroga^o সিংহেরগাঁও
@@ -10326,6 +10453,7 @@ so^dal সোঁদাল
 so^ta সোঁতা
 sobahan সোবাহান
 sobars সোবার্স
+sobcheye সবচেয়ে
 sobkichu সবকিছু
 sobogulo সবগুলো
 sobohan সোবহান
@@ -10629,6 +10757,7 @@ sot``osah সোৎসাহ
 sot``osahe সোৎসাহে
 sot``osuk সোৎসুক
 sotero সতেরো
+sothik সঠিক
 sotijal সোতিজাল
 sotinopo সতিনপো
 sottbeo সত্ত্বেও
@@ -10637,6 +10766,7 @@ sottorordhb সত্তরোর্ধ্ব
 sotzolok সত্যলোক
 soviYet সোভিয়েত
 spaioYzar স্পাইওয়্যার
+speaker স্পিকার
 spiDoboT স্পিডবোট
 spok স্পোক
 spoken স্পোকেন
@@ -10711,6 +10841,7 @@ sulocona সুলোচনা
 sulohit সুলোহিত
 sumonohor সুমনোহর
 sun সূর্য
+sundarban সুন্দরবন
 sundoroga^o সুন্দরগাঁও
 suparioYalapaRa সুপারিওয়ালাপাড়া
 suparopaoYar সুপারপাওয়ার
@@ -10874,6 +11005,7 @@ tirovUt তিরোভূত
 tirovab তিরোভাব
 titano তিতানো
 tithzomrritozog তিথ্যমৃতযোগ
+tivro তীব্র
 tiya টিয়া
 toIShI তৈষী
 toIYar তৈয়ার
@@ -11120,6 +11252,7 @@ ucchiShTovojI উচ্ছিষ্টভোজী
 ucchoShit উচ্ছোষিত
 uccoI:sbor উচ্চৈঃস্বর
 uccorol উচ্চরোল
+uchit উচিত
 udIcIjzoti উদীচীজ্যোতি
 udaronoItik উদারনৈতিক
 udbodhok উদ্বোধক
@@ -11270,6 +11403,7 @@ vagzodoY ভাগ্যোদয়
 vaibon ভাইবোন
 vaifo^Ta ভাইফোঁটা
 vaipo ভাইপো
+vajapoRa ভাজাপোড়া
 valo ভালো
 valoY ভালোয়
 valobas ভালোবাস
@@ -11548,9 +11682,11 @@ vomoradoh ভোমরাদহ
 vomoropaRa ভোমরপাড়া
 vonovonano ভনভনানো
 vopal ভোপাল
+vor ভোর
 vorai ভোরাই
 vorano ভরানো
 voraroga^o ভরারগাঁও
+vore ভোরে
 vorer ভোরের
 voroNopoShoN ভরণপোষণ
 vorobela ভোরবেলা
@@ -11581,6 +11717,7 @@ vzalioYeSon ভ্যালিওয়েশন
 vzangcano ভ্যাংচানো
 vzastano ভ্যাস্তানো
 water পানি
+website ওয়েবসাইট
 woman মহিলা
 work কাজ
 youtube ইউটিউব

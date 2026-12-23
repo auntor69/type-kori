@@ -46,5 +46,29 @@
     "topic": "culture",
     "source": "original",
     "reviewed": false
+  },
+  {
+    "id": "hard-07",
+    "text": "বাংলা আমাদের মাতৃভাষা, তাই সঠিক বানানে বাংলা লেখা আমাদের দায়িত্ব।",
+    "difficulty": "hard",
+    "topic": "language",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "hard-08",
+    "text": "প্রতিদিন ব্যায়াম করলে শরীর সুস্থ থাকে এবং মন ভালো থাকে।",
+    "difficulty": "hard",
+    "topic": "health",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "hard-09",
+    "text": "বই পড়ার অভ্যাস জ্ঞান বাড়ায় এবং ভাবনাকে গভীর করে।",
+    "difficulty": "hard",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
   }
 ]

@@ -414,5 +414,197 @@
     "topic": "paragraph",
     "source": "original",
     "reviewed": false
+  },
+  {
+    "id": "drill-53",
+    "text": "আজ আকাশ পরিষ্কার, রোদ ঝকঝকে।",
+    "difficulty": "medium",
+    "topic": "punctuation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-54",
+    "text": "তুমি কি স্কুলে যাবে? আমি যাব।",
+    "difficulty": "medium",
+    "topic": "punctuation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-55",
+    "text": "বাহ, কী সুন্দর দৃশ্য!",
+    "difficulty": "medium",
+    "topic": "punctuation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-56",
+    "text": "নিয়ম মেনে চলো, সময়ে পড়ো আর সময়ে খেলো।",
+    "difficulty": "medium",
+    "topic": "punctuation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-57",
+    "text": "আজ ২৩ ডিসেম্বর ২০২৬, বুধবার।",
+    "difficulty": "medium",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-58",
+    "text": "সকাল আটটা ত্রিশ মিনিটে ক্লাস শুরু হবে।",
+    "difficulty": "medium",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-59",
+    "text": "আমার ফোন নম্বর ০১৭১২-৩৪৫৬৭৮।",
+    "difficulty": "medium",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-60",
+    "text": "পরীক্ষায় ৮০ নম্বরের মধ্যে ৭২ পেয়েছি।",
+    "difficulty": "medium",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-61",
+    "text": "কেমন আছো? আমি ভালো আছি, তুমি কেমন আছো?",
+    "difficulty": "medium",
+    "topic": "conversation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-62",
+    "text": "আজ সকালে তাড়াতাড়ি ঘুম থেকে উঠেছি।",
+    "difficulty": "medium",
+    "topic": "conversation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-63",
+    "text": "তুমি কি আমার সাথে বাজারে যাবে?",
+    "difficulty": "medium",
+    "topic": "conversation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-64",
+    "text": "না, আজ আমার অনেক কাজ আছে। কাল যাব।",
+    "difficulty": "medium",
+    "topic": "conversation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-65",
+    "text": "বিনীত নিবেদন এই যে, আমি অসুস্থ হওয়ায় ছুটির আবেদন করছি।",
+    "difficulty": "medium",
+    "topic": "formal",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-66",
+    "text": "সময়মতো উপস্থিত থাকার জন্য সকলকে অনুরোধ করা হলো।",
+    "difficulty": "medium",
+    "topic": "formal",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-67",
+    "text": "আগামী শুক্রবার সকাল দশটায় বিদ্যালয়ে সভা অনুষ্ঠিত হবে।",
+    "difficulty": "medium",
+    "topic": "formal",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-68",
+    "text": "উক্ত সভায় সকল শিক্ষক ও শিক্ষার্থীর উপস্থিতি একান্ত কামনা।",
+    "difficulty": "medium",
+    "topic": "formal",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-69",
+    "text": "শিক্ষা জাতির মেরুদণ্ড। যে জাতি যত বেশি শিক্ষিত, সে জাতি তত বেশি উন্নত। আমাদের দেশে সব শিশুর জন্য মানসম্পন্ন শিক্ষা নিশ্চিত করতে হবে। শিক্ষকদের সম্মান করতে হবে এবং শিক্ষার্থীদের নিয়মিত পড়াশোনা করতে হবে।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-70",
+    "text": "রাজধানী শহরে প্রতিদিন সকালে ও বিকেলে তীব্র যানজট হয়। অফিসগামী মানুষ ঘণ্টার পর ঘণ্টা রাস্তায় আটকে থাকে। যানজট কমাতে গণপরিবহন বাড়াতে হবে এবং রাস্তার নিয়ম মেনে চলতে হবে।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-71",
+    "text": "গাছ আমাদের বন্ধু। গাছ অক্সিজেন দেয় এবং বায়ু দূষণ কমায়। প্রত্যেকের উচিত বছরে অন্তত একটি করে গাছ লাগানো। সবুজ পরিবেশ আমাদের সুস্থ রাখে এবং প্রাকৃতিক দুর্যোগ থেকে রক্ষা করে।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-72",
+    "text": "সুস্থ দেহে সুস্থ মন থাকে। নিয়মিত ব্যায়াম, সঠিক খাবার এবং পর্যাপ্ত ঘুম শরীরকে ভালো রাখে। অতিরিক্ত ভাজাপোড়া খাবার এড়িয়ে চলুন এবং প্রতিদিন সকালে হাঁটুন।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-73",
+    "text": "প্রথম ফেব্রুয়ারি থেকে একুশে ফেব্রুয়ারি পর্যন্ত প্রতি বছর অমর একুশে বইমেলা অনুষ্ঠিত হয়। মাতৃভাষার জন্য আমাদের পূর্বপুরুষেরা জীবন দিয়েছেন। তাই বাংলা ভাষাকে ভালোবাসতে হবে এবং সঠিক বানানে বাংলা লিখতে হবে।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-74",
+    "text": "কৃষক আমাদের অন্ন জোগান। তাঁরা ভোরে উঠে মাঠে কাজ করেন। ধান, পাট, গম ও সবজি চাষ করে দেশের অর্থনীতিকে শক্তিশালী করেন। আমাদের উচিত কৃষকের শ্রমের মূল্য দেওয়া এবং তাঁদের পাশে থাকা।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-75",
+    "text": "ইন্টারনেট আজ আমাদের জীবনের অংশ। ঘরে বসেই আমরা পড়াশোনা, কেনাকাটা ও অফিসের কাজ করতে পারি। তবে অতিরিক্ত মোবাইল ব্যবহার ক্ষতিকর। তাই সময়ের সঠিক ব্যবহার শিখতে হবে।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-76",
+    "text": "পরীক্ষার আগে একদিনে সব পড়া মুখস্থ করা যায় না। প্রতিদিন নির্দিষ্ট সময় ধরে পড়লে মন ভালো থাকে এবং ভয় কমে। প্রশ্ন বুঝে উত্তর লিখতে হবে, তাড়াহুড়ো করা যাবে না।",
+    "difficulty": "hard",
+    "topic": "exam",
+    "source": "original",
+    "reviewed": false
   }
 ]

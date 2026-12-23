@@ -62,5 +62,29 @@
     "topic": "school",
     "source": "original",
     "reviewed": false
+  },
+  {
+    "id": "medium-09",
+    "text": "প্রতিটি শিশুর শিক্ষার অধিকার আছে",
+    "difficulty": "medium",
+    "topic": "education",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "medium-10",
+    "text": "সকালে ঘুম থেকে উঠে জানালা খুলে দিই",
+    "difficulty": "medium",
+    "topic": "morning",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "medium-11",
+    "text": "বাজারে তাজা ফল আর সবজি পাওয়া যায়",
+    "difficulty": "medium",
+    "topic": "market",
+    "source": "original",
+    "reviewed": false
   }
 ]

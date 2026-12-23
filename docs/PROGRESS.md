@@ -324,3 +324,14 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   client render keeps the words area empty (matching the server) and a mount
   effect draws the random run. Found in the dev server console and fixed in
   `Practice.tsx`; see `DECISIONS.md`.
+- 2026-12-23 — depth pass for lessons, drills and speed tests. Six advanced
+  lessons (19–24) join the path: punctuation and sentences, numbers and dates,
+  conversation, applications and notices, and two sets of long job-test
+  passages. With 24 new drills (`drill-53`…`drill-76`) and nine new practice
+  texts the library is now 24 lessons, 76 drills and 35 practice texts — 111
+  unreviewed items, all still `reviewed: false` and listed in `docs/VERIFY.md`.
+  The all-lessons badge becomes `lesson24`, the lessons copy says twenty-four,
+  the time chips gain 300 s for job-test runs, and a finished run outside a
+  lesson offers **Practice missed words** to drill the words it got wrong. The
+  curated everyday spelling list grows to 1,149 entries (697 shipped); the
+  dictionary index is 11,896 spellings, 385 KiB.

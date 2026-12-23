@@ -94,5 +94,29 @@
     "topic": "nature",
     "source": "original",
     "reviewed": false
+  },
+  {
+    "id": "easy-13",
+    "text": "আমরা প্রতিদিন সকালে হাঁটতে যাই",
+    "difficulty": "easy",
+    "topic": "health",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "easy-14",
+    "text": "আজ বিকেলে বৃষ্টি হবে",
+    "difficulty": "easy",
+    "topic": "weather",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "easy-15",
+    "text": "আমার বই পড়তে ভালো লাগে",
+    "difficulty": "easy",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
   }
 ]
