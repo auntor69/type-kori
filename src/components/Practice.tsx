@@ -182,16 +182,18 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
     createRun({
       pool,
       durationMs: null,
-      // A live free-practice page draws its first text here in the browser; the
-      // server-rendered seed only exists so a non-live page (a lesson drill)
-      // hydrates onto the exact words it shipped.
-      seed: live && typeof window !== "undefined" ? randomSeed() : seed,
+      // The first render stays deterministic (seed from the props) so hydration
+      // matches the server markup: a live page renders no words on that pass
+      // and draws its random first text in the mount effect below.
+      seed,
       difficulty: lesson === undefined ? "easy" : "all",
       infinite,
       vocabulary,
       funbox: "none",
     }),
   );
+  /** A live page fills its words area after hydration, not during the first render. */
+  const [liveReady, setLiveReady] = useState(false);
   const [now, setNow] = useState(0);
   const [mode, setInputMode] = useState<InputEngineId>(defaultSettings.inputMode);
   const [osKeyboard, setOsKeyboard] = useState(false);
@@ -256,6 +258,26 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
     setKeyboard(stored.keyboard);
     setKeyboardLayout(stored.keyboardLayout);
     setFingerColors(stored.fingerColors);
+  }, []);
+
+  // Live free practice draws its first run in the browser with a fresh random
+  // seed. It runs after hydration, not during the first render: the server sends
+  // the words area empty, so the first client render must be empty too or
+  // hydration would report a DOM mismatch. One effect later, the area fills.
+  useEffect(() => {
+    if (!live || lesson !== undefined) return;
+    setModel(
+      createRun({
+        pool: practiceTexts,
+        durationMs: null,
+        seed: randomSeed(),
+        difficulty: "easy",
+        infinite: true,
+        vocabulary: buildVocabulary("easy"),
+        funbox: "none",
+      }),
+    );
+    setLiveReady(true);
   }, []);
 
   // The correction index is fetched the first time built-in mode is in play, and
@@ -1675,10 +1697,11 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
           class="typing-text relative flex select-none flex-wrap content-start gap-x-[0.7em] gap-y-3 px-5 py-6 sm:px-7 sm:py-8"
         >
           {/* Live free practice has no server-side text to show: the first words
-              are drawn in the browser with a random seed, so the server leaves
-              this area empty (CSS `:empty` reserves its height) and hydration
-              fills it. Lessons keep their server-rendered fixed drill. */}
-          {live && typeof window === "undefined" ? null : (
+              are drawn in the browser with a random seed, so both the server and
+              the first client render leave this area empty (CSS `:empty` reserves
+              its height) and the mount effect fills it. Lessons keep their
+              server-rendered fixed drill. */}
+          {live && !liveReady ? null : (
             <>
               {/* The gliding bar caret: one element that slides between clusters
                   (measured and moved by the effect below) instead of teleporting.

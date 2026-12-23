@@ -985,4 +985,14 @@ with the reason. Newest last.
   `scripts/verify-layout.mjs` replaces the "engine not fetched before
   interaction" assertion with: the words are on screen without interaction, the
   engine loaded with the page, and two fresh visits draw different first text.
+- 2026-12-23 — **The live first run is drawn after hydration, not during it.**
+  The first build of the live page rendered the random words in the very first
+  client render while the server HTML had the words area empty, so Preact logged
+  a DOM-mismatch error for every word span on page load. `Practice` now keeps a
+  `liveReady` flag: the first client render matches the server (empty area), and
+  a mount effect draws the random run and sets the flag. Lesson pages still
+  render their drill on both sides, so they were never affected. Checked in the
+  dev server console and by a Playwright walkthrough of the home test, time
+  mode, lessons, daily challenge, progress, English pages and built-in phonetic
+  mode — no console errors, no failed requests.
 
