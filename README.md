@@ -151,11 +151,12 @@ Two more pages serve typing rather than practice:
   follows. Its cheat sheet is generated from `phonetic-rules.json` at build time,
   so a corrected rule shows up in the guide without anyone editing prose.
 
-Content pages: `/guides` collects three guides — how to type Bangla on a computer,
-an Avro phonetic cheat sheet, and preparing for a job typing test — each with its
-own page; `/faq` answers the questions a new learner asks; `/about` says who
-makes it and why. The FAQ answers are also the page's `FAQPage` structured data, so the
-screen and the search result cannot disagree.
+Content pages: `/guides` collects four guides — how to type Bangla on a computer,
+Avro vs Probhat vs the national layout, an Avro phonetic cheat sheet, and
+preparing for a job typing test — each with its own page; `/faq` answers the
+questions a new learner asks; `/about` says who makes it and why. The FAQ answers
+are also the page's `FAQPage` structured data, so the screen and the search
+result cannot disagree.
 
 ## Requirements
 
@@ -166,8 +167,9 @@ screen and the search result cannot disagree.
 
 Astro (static output) + TypeScript, Preact for the interactive islands, Tailwind
 CSS v4 with the CSS-variable tokens in `src/styles/tokens.css`, Vitest for unit
-tests. Content pages are prerendered HTML; only the typing area and the settings
-drawer ship JavaScript. There is no backend.
+tests, ESLint and Prettier for lint and format. Content pages are prerendered
+HTML; only the typing area and the settings drawer ship JavaScript. There is no
+backend.
 
 Nothing is fetched from a third-party server at runtime: the fonts are
 self-hosted and there is no analytics or advertising script. Astro's build-time
@@ -181,8 +183,9 @@ bun install
 bun run dev
 ```
 
-The dev server binds to `0.0.0.0` and reads `PORT` from the environment
-(falling back to `4321`), so the hosted preview keeps working.
+The dev server reads `PORT` (falling back to `4321`). A plain local run binds to
+`127.0.0.1` only. When `PORT` is set, as a hosted preview does, it binds all
+interfaces and turns HMR off so the preview keeps working.
 
 Other scripts:
 
@@ -192,9 +195,13 @@ Other scripts:
 | `bun run build` | Production build to `dist/` |
 | `bun run preview` | Serve the built output |
 | `bun run typecheck` | `tsc -b --noEmit` |
+| `bun run lint` | ESLint over the source and scripts |
+| `bun run format` | Prettier writes the formatted files |
+| `bun run format:check` | Prettier check only (CI gate) |
 | `bun run test` | Unit tests (Vitest) |
 | `bun run test:scripts` | Unit tests for the `scripts/` helpers |
 | `bun run test:a11y` | axe over every page in `dist/` (run it after `bun run build`) |
+| `bun run verify:layout` | Headless-browser layout and hydration check against a running preview |
 | `bun run check:attribution` | Authorship guard: tracked files + commit messages |
 | `node scripts/generate-og.mjs` | Regenerate the per-page social cards in `dist/` (the build runs it for you) |
 | `bun run validate:text` | Content validator: characters, encodings, review flags |
@@ -213,7 +220,10 @@ gets its own 1200x630 social card with its title on it.
 bun run test           # engine, metrics, storage, the app's own logic
 bun run test:scripts   # the attribution guard, the OG generator, the service worker
 bun run typecheck
+bun run lint && bun run format:check
 bun run build && bun run test:a11y   # axe over every built page
+# layout and deferred-hydration check against a served build:
+bun run preview & bun run verify:layout
 ```
 
 Pure logic (the typing engine, metrics, cluster splitting, storage, the game
@@ -237,6 +247,7 @@ script itself are the only files excluded from the file scan.
 
 ## Project documents
 
+- `CHANGELOG.md` — release notes, one section per version.
 - `docs/MASTERPLAN.md` — the plan. Read this before changing anything.
 - `docs/PROGRESS.md` — the roadmap checklist, ticked phase by phase.
 - `docs/DECISIONS.md` — every deviation from the plan and every non-obvious choice.

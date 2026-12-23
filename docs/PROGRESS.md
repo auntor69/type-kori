@@ -14,7 +14,9 @@ covers is appended at the end under its own heading.
 - [x] Scaffold the static-site + TypeScript app — 2026-09-28 · `6cdc80b`
 - [x] CI running lint / type-check / tests — 2026-09-28 · `6cdc80b`
       (type-check, unit tests, script tests, content validation, attribution
-      check and build; ESLint/Prettier still deferred, see `DECISIONS.md`)
+      check and build; **updated 2026-12-23**: lint (oxlint) and format
+      (Prettier) added — ESLint's TypeScript parser does not support TS 7.0, see
+      `DECISIONS.md` — and the headless-browser layout check now runs in CI)
 - [x] Deploy an empty page — 2026-09-28 · `2abf86d` (preview URL loads;
       production deploy from the Deploy button is still to do)
 
@@ -179,12 +181,17 @@ inside the first viewport.
 
 ## Phase 7 — QA and launch
 
-- [ ] Cross-browser and cross-OS pass
-- [ ] Content sign-off
+- [ ] Cross-browser and cross-OS pass — Chromium is covered by the automated
+      layout check since 2026-12-23; Firefox, Safari and the macOS/Linux pass
+      remain a hand check on real machines
+- [ ] Content sign-off — needs a native Bangla speaker (`docs/VERIFY.md`)
 - [x] Privacy page — 2026-09-28 · `2abf86d`
-- [ ] README polish
-- [ ] Release `v0.1.0`
-- [ ] Submit to Search Console and share in communities
+- [x] README polish — 2026-12-23 (guide count, dev-server host behaviour, new
+      commands, changelog link)
+- [ ] Release `v0.1.0` — package version and `CHANGELOG.md` are in place
+      (2026-12-23); creating the tag and the GitHub release is the owner's step
+- [ ] Submit to Search Console and share in communities — the verification meta
+      is in the layout; submitting and posting are owner accounts
 
 *Done when:* the Launch Checklist (Section 19) is fully ticked.
 

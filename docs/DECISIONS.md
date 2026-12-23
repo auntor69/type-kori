@@ -893,4 +893,52 @@ with the reason. Newest last.
   verify, which is a design year for Probhat that no readable source establishes.
   Both fixed layouts stay `nativeReviewed: false` and the guide tells the reader
   to compare them against a real keyboard, because that is still true.
+- 2026-12-23 — **Lint and format are now a gate, with oxlint and Prettier instead
+  of ESLint.** The masterplan names ESLint + Prettier, but `typescript-eslint`
+  8.77 refuses to load under the project's TypeScript 7.0 (`typescript-eslint
+  does not support TS 7.0`; upstream support for TS ≥ 7.1 is still open), so the
+  parser the TypeScript files need cannot run here. oxlint 1.99 parses the
+  language natively and gives the same correctness gate (`bun run lint`:
+  correctness category as errors, `no-unused-vars` denied); Prettier 3.10 with
+  `prettier-plugin-astro` checks the format (`bun run format:check`). Both run in
+  CI. The first lint pass found seven real unused imports/parameters and two
+  stale-closure bugs in the practice island; all are fixed. Markdown, `docs/` and
+  `.github/` are left out of Prettier so the masterplan stays the exact text it
+  was saved as.
+- 2026-12-23 — **The dev server binds `127.0.0.1` for a local run and all
+  interfaces only when `PORT` is set.** Binding `0.0.0.0` always was done for
+  the hosted preview's sake; a plain `bun run dev` now stays on loopback, and the
+  preview path (which injects `PORT`) keeps its old behaviour, HMR off included.
+- 2026-12-23 — **`scripts/verify-layout.mjs` runs in CI** (Chromium through
+  Playwright) against the built site served by `astro preview`, so the layout,
+  deferred-hydration and keystroke-replay invariants are checked on every push
+  instead of by hand. Playwright is a dev dependency; the browser is downloaded
+  in CI only.
+- 2026-12-23 — **The share card now honours the `numerals` setting.**
+  `ResultCardData.numerals` was documented as "digits are rendered with this
+  style" but nothing read it, so a Bengali-numeral reader still got Latin digits
+  on the PNG. Headline, subtitle, chips and the mistake count all go through
+  `formatNumeral` now; the filename stays Latin so files still sort.
+- 2026-12-23 — **Two stale-closure fixes in the practice island.** The key
+  handler is bound once; it read `sound` from the first render (so the "OS
+  keyboard is on" error blip never played after a settings change) and compared
+  the commit against the first render's session (wrong-word error sound). Both
+  now read the live values through `prefsRef` and `modelRef`.
+- 2026-12-23 — **`engine/layouts/index.ts` no longer imports a type from
+  `lib/progress`.** The engine must not depend on the app layer; `keyHeat` takes
+  a structural `ClusterMisses` shape that the stored `ErrorMap` fits.
+- 2026-12-23 — **The results panel moved to
+  `src/components/practice/PracticeResults.tsx` and the shared presentational
+  helpers to `practice/shared.tsx`.** `Practice.tsx` was a 2,100-line island; the
+  results markup is a pure view over values the island already computed, so it
+  can live apart. Markup is copied verbatim and typecheck, build and the layout
+  check cover the move.
+- 2026-12-23 — **Version 0.1.0 with a `CHANGELOG.md`.** The package version was
+  still `0.0.0`; the first release section records the shipped feature set.
+  Creating the git tag and the GitHub release stays with the owner (nothing is
+  pushed from the agent workspace). Content and phonetic sign-off, the
+  Safari/macOS pass and the Search Console submission remain owner tasks and are
+  recorded as open in `PROGRESS.md`.
+- 2026-12-23 — **Dependabot security updates and vulnerability alerts are enabled
+  on the repository** (they were off), matching Section 12 of the masterplan.
 
