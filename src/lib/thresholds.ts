@@ -23,11 +23,7 @@ export interface Minimums {
 }
 
 export function minimumFailure(stats: Stats, limits: Minimums): FailureReason | null {
-  if (
-    limits.minWpm > 0 &&
-    stats.elapsedMs >= MIN_WPM_GRACE_MS &&
-    stats.wpm < limits.minWpm
-  ) {
+  if (limits.minWpm > 0 && stats.elapsedMs >= MIN_WPM_GRACE_MS && stats.wpm < limits.minWpm) {
     return "wpm";
   }
 

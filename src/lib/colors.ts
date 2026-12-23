@@ -31,7 +31,11 @@ export function parseHex(hex: string): Rgb {
 
 export function toHex(rgb: Rgb): string {
   return `#${rgb
-    .map((channel) => Math.max(0, Math.min(255, Math.round(channel))).toString(16).padStart(2, "0"))
+    .map((channel) =>
+      Math.max(0, Math.min(255, Math.round(channel)))
+        .toString(16)
+        .padStart(2, "0"),
+    )
     .join("")}`;
 }
 
@@ -90,7 +94,7 @@ export function hslOf(hex: string): { h: number; s: number; l: number } {
   else if (max === g) h = (b - r) / delta + 2;
   else h = (r - g) / delta + 4;
 
-  return { h: ((h * 60) + 360) % 360, s: l > 0.5 ? delta / (2 - max - min) : delta / (max + min), l };
+  return { h: (h * 60 + 360) % 360, s: l > 0.5 ? delta / (2 - max - min) : delta / (max + min), l };
 }
 
 /** HSL saturation, 0 (grey) to 1 (vivid). */

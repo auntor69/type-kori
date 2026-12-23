@@ -39,8 +39,18 @@ export function createRng(seed: number): Rng {
   };
 }
 
+/**
+ * A fresh seed for a new run. The platform's random generator is used when it
+ * exists (browsers and Node both have one), so two runs started in the same
+ * millisecond still draw different words.
+ */
 export function randomSeed(): number {
-  return Math.floor(Math.random() * 0xffff_ffff);
+  if (typeof globalThis.crypto?.getRandomValues === "function") {
+    const buffer = new Uint32Array(1);
+    globalThis.crypto.getRandomValues(buffer);
+    return buffer[0] ?? 0;
+  }
+  return Math.floor(Math.random() * 0x1_0000_0000);
 }
 
 export interface PickOptions {
@@ -121,7 +131,10 @@ export function validateTextSet(entries: unknown): TextSetReport {
       errors.push(`${where}: text contains characters outside the Bengali block`);
     }
 
-    if (typeof text.difficulty !== "string" || !difficulties.includes(text.difficulty as Difficulty)) {
+    if (
+      typeof text.difficulty !== "string" ||
+      !difficulties.includes(text.difficulty as Difficulty)
+    ) {
       errors.push(`${where}: difficulty must be one of ${difficulties.join(", ")}`);
     }
 

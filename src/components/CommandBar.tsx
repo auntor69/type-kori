@@ -234,7 +234,9 @@ export default function CommandBar({ lang }: Props) {
       id: "numerals",
       group: "appearance",
       label: `${t("settings.numerals")} · ${
-        settings.numerals === "bengali" ? t("settings.numerals.bengali") : t("settings.numerals.latin")
+        settings.numerals === "bengali"
+          ? t("settings.numerals.bengali")
+          : t("settings.numerals.latin")
       }`,
       run: () => commit({ numerals: settings.numerals === "bengali" ? "latin" : "bengali" }),
     });
@@ -249,7 +251,8 @@ export default function CommandBar({ lang }: Props) {
 
     // Themes: every match for what has been typed, plus a short default list.
     const themeMatches = searchThemes(query, "all");
-    const themeRows = query.trim().length > 0 ? themeMatches.slice(0, 12) : themeMatches.slice(0, 4);
+    const themeRows =
+      query.trim().length > 0 ? themeMatches.slice(0, 12) : themeMatches.slice(0, 4);
     for (const theme of themeRows) {
       list.push({
         id: `theme-${theme.id}`,
@@ -440,7 +443,9 @@ export default function CommandBar({ lang }: Props) {
                       onMouseEnter={() => setActive(index)}
                       onClick={() => choose(index)}
                       class={`flex w-full items-center justify-between gap-4 px-4 py-2 text-left text-sm transition-colors duration-100 ease-out ${
-                        index === active ? "bg-accent-soft text-text" : "text-muted hover:bg-surface-2"
+                        index === active
+                          ? "bg-accent-soft text-text"
+                          : "text-muted hover:bg-surface-2"
                       }`}
                     >
                       <span class="truncate">{entry.label}</span>
@@ -476,11 +481,11 @@ export default function CommandBar({ lang }: Props) {
 
             <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2 text-[0.7rem] text-muted">
               <span>
-                <kbd class="keycap">Ctrl</kbd> <kbd class="keycap">K</kbd> {t("command.hintPalette")}
+                <kbd class="keycap">Ctrl</kbd> <kbd class="keycap">K</kbd>{" "}
+                {t("command.hintPalette")}
               </span>
               <span>
-                <kbd class="keycap">Ctrl</kbd> <kbd class="keycap">/</kbd>{" "}
-                {t("command.hintLine")}
+                <kbd class="keycap">Ctrl</kbd> <kbd class="keycap">/</kbd> {t("command.hintLine")}
               </span>
               <span>
                 {totalThemes} {t("command.themes")}

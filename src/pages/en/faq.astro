@@ -50,14 +50,12 @@ const faqSchema = {
     description={t("faq.lead")}
     crumbs={[{ label: t("nav.home"), href: localizePath("/", lang) }, { label: t("nav.faq") }]}
   >
-    {
-      faqItems.map((item) => (
-        <section>
-          <h2 class="text-lg font-semibold text-text">{item.question[lang]}</h2>
-          <p class="mt-2 text-base leading-relaxed text-muted">{item.answer[lang]}</p>
-        </section>
-      ))
-    }
+    {faqItems.map((item) => (
+      <section>
+        <h2 class="text-lg font-semibold text-text">{item.question[lang]}</h2>
+        <p class="mt-2 text-base leading-relaxed text-muted">{item.answer[lang]}</p>
+      </section>
+    ))}
   </Prose>
 
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

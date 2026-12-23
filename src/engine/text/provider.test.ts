@@ -11,8 +11,22 @@ import {
 } from "./provider";
 
 const texts: PracticeText[] = [
-  { id: "a", text: "আমি বাংলা লিখি", difficulty: "easy", topic: "everyday", source: "original", reviewed: true },
-  { id: "b", text: "আজ আকাশ পরিষ্কার", difficulty: "easy", topic: "weather", source: "original", reviewed: true },
+  {
+    id: "a",
+    text: "আমি বাংলা লিখি",
+    difficulty: "easy",
+    topic: "everyday",
+    source: "original",
+    reviewed: true,
+  },
+  {
+    id: "b",
+    text: "আজ আকাশ পরিষ্কার",
+    difficulty: "easy",
+    topic: "weather",
+    source: "original",
+    reviewed: true,
+  },
   { id: "c", text: "দৃষ্টি", difficulty: "hard", topic: "body", source: "original", reviewed: false },
 ];
 
@@ -101,23 +115,51 @@ describe("validateTextSet", () => {
 
   it("rejects Latin text, other scripts and bad metadata", () => {
     const report = validateTextSet([
-      { id: "x", text: "ami bangla likhi", difficulty: "easy", topic: "t", source: "original", reviewed: true },
+      {
+        id: "x",
+        text: "ami bangla likhi",
+        difficulty: "easy",
+        topic: "t",
+        source: "original",
+        reviewed: true,
+      },
       { id: "y", text: "क्ष", difficulty: "medium", topic: "t", source: "original", reviewed: true },
-      { id: "z", text: "ঠিক আছে", difficulty: "extreme", topic: "t", source: "scraped", reviewed: true },
+      {
+        id: "z",
+        text: "ঠিক আছে",
+        difficulty: "extreme",
+        topic: "t",
+        source: "scraped",
+        reviewed: true,
+      },
     ]);
 
     expect(report.errors).toEqual([
       "entry 0: text contains characters outside the Bengali block",
       "entry 1: text contains characters outside the Bengali block",
-      'entry 2: difficulty must be one of easy, medium, hard',
+      "entry 2: difficulty must be one of easy, medium, hard",
       'entry 2: source must be "original"',
     ]);
   });
 
   it("catches duplicate and missing ids and empty text", () => {
     const report = validateTextSet([
-      { id: "same", text: "আমি", difficulty: "easy", topic: "t", source: "original", reviewed: true },
-      { id: "same", text: "তুমি", difficulty: "easy", topic: "t", source: "original", reviewed: true },
+      {
+        id: "same",
+        text: "আমি",
+        difficulty: "easy",
+        topic: "t",
+        source: "original",
+        reviewed: true,
+      },
+      {
+        id: "same",
+        text: "তুমি",
+        difficulty: "easy",
+        topic: "t",
+        source: "original",
+        reviewed: true,
+      },
       { text: "  ", difficulty: "easy", topic: "t", source: "original", reviewed: true },
     ]);
 

@@ -53,7 +53,11 @@ function stubContext(roundRect = true): { ctx: CardContext; calls: Call[] } {
     ...(roundRect
       ? {
           roundRect(x: number, y: number, width: number, height: number) {
-            calls.push({ kind: "rect", rect: [x, y, width, height], fillStyle: String(ctx.fillStyle) });
+            calls.push({
+              kind: "rect",
+              rect: [x, y, width, height],
+              fillStyle: String(ctx.fillStyle),
+            });
           },
         }
       : {}),
@@ -90,6 +94,13 @@ describe("the card text", () => {
     const en = cardStats({ ...data, lang: "en" }).map((stat) => stat.label);
     expect(en).toEqual(["Accuracy", "Time", "Consistency", "Keystrokes/min"]);
   });
+
+  it("renders the numbers in Bengali numerals when the reader chose them", () => {
+    const bn = { ...data, lang: "bn" as const, numerals: "bengali" as const };
+    expect(cardHeadline(bn)).toBe("৪২");
+    expect(cardSubtitle(bn)).toBe("নির্ভুলতা ৯৬.৫% · time 60");
+    expect(cardStats(bn).map((stat) => stat.value)).toEqual(["৯৬.৫%", "১:০১", "৮৮%", "২১০"]);
+  });
 });
 
 describe("the file name", () => {
@@ -105,7 +116,11 @@ describe("drawResultCard", () => {
     const { ctx, calls } = stubContext();
     drawResultCard(ctx, data, palette);
 
-    expect(calls[0]).toEqual({ kind: "rect", rect: [0, 0, CARD_WIDTH, CARD_HEIGHT], fillStyle: palette.bg });
+    expect(calls[0]).toEqual({
+      kind: "rect",
+      rect: [0, 0, CARD_WIDTH, CARD_HEIGHT],
+      fillStyle: palette.bg,
+    });
     const texts = calls.filter((call) => call.kind === "text").map((call) => call.text ?? "");
     expect(texts).toContain("Type Kori");
     expect(texts).toContain("42");
@@ -113,7 +128,7 @@ describe("drawResultCard", () => {
   });
 
   it("draws every stat chip and the mistake count", () => {
-    const { ctx, calls } = drawAndCollect(data, true);
+    const { calls } = drawAndCollect(data, true);
     const texts = calls.filter((call) => call.kind === "text").map((call) => call.text ?? "");
 
     for (const stat of cardStats(data)) {
@@ -125,11 +140,17 @@ describe("drawResultCard", () => {
   it("falls back to square chips when roundRect is missing", () => {
     const { calls } = drawAndCollect(data, false);
     // Four chips drawn with fillRect at the chip row, not the rounded path.
-    const chipRects = calls.filter(
-      (call) => call.kind === "rect" && call.rect?.[1] === 512,
-    );
+    const chipRects = calls.filter((call) => call.kind === "rect" && call.rect?.[1] === 512);
     expect(chipRects).toHaveLength(4);
     expect(calls.some((call) => call.kind === "fill")).toBe(false);
+  });
+
+  it("draws the Bengali numerals on the card when that style is chosen", () => {
+    const { calls } = drawAndCollect({ ...data, lang: "bn", numerals: "bengali" }, true);
+    const texts = calls.filter((call) => call.kind === "text").map((call) => call.text ?? "");
+    expect(texts).toContain("৪২");
+    expect(texts).toContain("১ ভুল");
+    expect(texts.some((text) => text.includes("৯৬.৫%"))).toBe(true);
   });
 
   it("says nothing about mistakes when there were none", () => {

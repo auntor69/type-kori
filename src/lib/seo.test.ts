@@ -70,7 +70,7 @@ describe("the structured data", () => {
     }
     // One constant feeds the author meta and the footer.
     expect(layout).toContain('const STUDIO = "Afterclass Studio"');
-    expect(layout).toContain('content={STUDIO}');
+    expect(layout).toContain("content={STUDIO}");
   });
 });
 
@@ -179,7 +179,7 @@ describe("the way back", () => {
 describe("the page landmarks", () => {
   it("wraps the header links in a nav landmark", () => {
     const header = read("src/components/SiteHeader.astro");
-    expect(header).toContain("<nav aria-label={t(\"nav.primary\")}");
+    expect(header).toContain('<nav aria-label={t("nav.primary")}');
     expect(header).toContain("</nav>");
   });
 });

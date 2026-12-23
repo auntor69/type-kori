@@ -46,8 +46,12 @@ function mirrorPathname(path) {
   return path.startsWith("/en") ? path.slice(3) || "/" : `/en${path}`;
 }
 
-// The preview host injects PORT and requires the dev server to listen on all
-// interfaces. HMR stays disabled in this environment.
+// Local development binds to loopback only, so the dev server is not reachable
+// from other machines on the network. A preview host injects PORT and needs the
+// server on all interfaces, so that case keeps binding every interface. HMR
+// stays disabled in the hosted preview (a local run keeps its default).
+const hostedPreview = process.env.PORT !== undefined;
+
 export default defineConfig({
   site: "https://typekori.vercel.app",
   output: "static",
@@ -84,11 +88,11 @@ export default defineConfig({
     }),
   ],
   server: {
-    host: true,
+    host: hostedPreview ? true : "127.0.0.1",
     port: Number(process.env.PORT ?? 4321),
   },
   vite: {
     plugins: [tailwindcss()],
-    server: { hmr: false },
+    server: hostedPreview ? { hmr: false } : {},
   },
 });

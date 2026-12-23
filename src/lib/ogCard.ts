@@ -40,7 +40,11 @@ export function socialCardTitle(title: string): string {
 export function ogCardSlug(path: string, lang: Lang): string {
   const withoutSlashes = path.replace(/^\/+|\/+$/g, "");
   const withoutLanguage =
-    lang === "en" ? (withoutSlashes === "en" ? "" : withoutSlashes.replace(/^en\//, "")) : withoutSlashes;
+    lang === "en"
+      ? withoutSlashes === "en"
+        ? ""
+        : withoutSlashes.replace(/^en\//, "")
+      : withoutSlashes;
   const value = withoutLanguage === "" ? "home" : withoutLanguage;
 
   return slugify(lang === "en" ? `en-${value}` : value);

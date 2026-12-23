@@ -59,13 +59,7 @@ export const CUSTOM_LIBRARY_MAX = 20;
 /** A name is a label in a list, not a paragraph. */
 export const CUSTOM_NAME_MAX = 40;
 
-export type CustomProblem =
-  | "empty"
-  | "latin"
-  | "notBangla"
-  | "tooShort"
-  | "tooLong"
-  | "wordRange";
+export type CustomProblem = "empty" | "latin" | "notBangla" | "tooShort" | "tooLong" | "wordRange";
 
 /** Which numeral system a paste should be repaired into before the run. */
 export type CustomNumerals = "keep" | "bengali" | "ascii";
@@ -356,11 +350,7 @@ export function addCustomItem(
   return { library: { items: [item, ...library.items], activeId: item.id }, item };
 }
 
-export function renameCustomItem(
-  library: CustomLibrary,
-  id: string,
-  name: string,
-): CustomLibrary {
+export function renameCustomItem(library: CustomLibrary, id: string, name: string): CustomLibrary {
   const items = library.items.map((item) =>
     item.id === id ? { ...item, name: normalizeName(name, item.name) } : item,
   );

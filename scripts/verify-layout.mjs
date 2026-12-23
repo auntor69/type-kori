@@ -6,9 +6,10 @@
  * Needs playwright somewhere resolvable (the script looks it up from
  * PLAYWRIGHT_NODE_MODULES when set). Asserts the practice block — the words,
  * the on-screen board and the live stats — is inside the first viewport so a
- * run starts without scrolling, that the page never overflows sideways, that
- * the studio line is reachable, that finishing a run still works, and that
- * long pages still scroll.
+ * run starts without scrolling, that the first words are drawn live in the
+ * browser and differ between two visits, that the page never overflows
+ * sideways, that the studio line is reachable, that finishing a run still
+ * works, and that long pages still scroll.
  *
  * The homepage is a full-height flex column that fits exactly *when its own
  * content fits* and scrolls otherwise (the rule recorded with the layout in
@@ -34,10 +35,9 @@ const page = await browser.newPage({
   serviceWorkers: "block",
 });
 
-// The typing engine is supposed to stay off the load path: the server-rendered
-// words are the page, and the component's own module is only fetched once the
-// visitor touches it (see `src/lib/deferredHydration.ts`). Every script this
-// run asks for is recorded so the claim can be checked rather than asserted.
+// Every script the page asks for is recorded: the live home page must fetch the
+// practice module on load (its first words are drawn in the browser), and a run
+// typed while that module is still loading must still finish.
 const scripts = [];
 page.on("request", (request) => {
   if (request.resourceType() === "script") scripts.push(new URL(request.url()).pathname);
@@ -64,7 +64,9 @@ async function reachFooter(target) {
       window.scrollTo(0, document.documentElement.scrollHeight);
     });
     const reached = await target.evaluate(
-      () => (document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity) < window.innerHeight,
+      () =>
+        (document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity) <
+        window.innerHeight,
     );
     if (reached) return true;
     await target.waitForTimeout(200);
@@ -78,6 +80,7 @@ await page.waitForTimeout(600);
 const home = await page.evaluate(() => {
   const footer = document.querySelector("footer");
   const block = document.querySelector("[data-tk-practice]")?.getBoundingClientRect();
+  const words = document.querySelector("[data-tk-words]");
   return {
     blockTop: block === undefined ? null : Math.round(block.top),
     blockBottom: block === undefined ? null : Math.round(block.bottom),
@@ -85,9 +88,13 @@ const home = await page.evaluate(() => {
     overflowsSideways: document.documentElement.scrollWidth > window.innerWidth + 1,
     footerText: footer?.textContent?.trim() ?? "",
     caret: document.querySelector(".tk-caret") !== null,
+    words: (words?.textContent ?? "").trim(),
   };
 });
+const firstWords = home.words;
+delete home.words;
 console.log("HOME:", JSON.stringify(home));
+console.log("WORDS:", JSON.stringify({ chars: firstWords.length }));
 if (home.blockTop === null || home.blockBottom === null) throw new Error("practice block missing");
 if (home.blockTop < 0 || home.blockBottom > home.innerHeight) {
   throw new Error("practice block runs past the first viewport");
@@ -95,23 +102,37 @@ if (home.blockTop < 0 || home.blockBottom > home.innerHeight) {
 if (home.overflowsSideways) throw new Error("homepage overflows horizontally");
 if (!home.footerText.includes("Afterclass Studio")) throw new Error("studio line missing");
 
-// Still before any interaction: the engine must not have been fetched yet.
-const earlyPractice = scripts.filter((path) => PRACTICE_MODULE.test(path));
-console.log("EARLY SCRIPTS:", JSON.stringify({ practice: earlyPractice.length }));
-if (earlyPractice.length > 0) {
-  throw new Error(`typing engine loaded before any interaction: ${earlyPractice.join(", ")}`);
-}
+// The first words are live, not preset: they are on screen without any
+// interaction, the engine module was fetched with the page, and a second fresh
+// visit draws a different text.
+if (firstWords.length === 0) throw new Error("the words area is empty after load");
+const loadedPractice = scripts.filter((path) => PRACTICE_MODULE.test(path));
+console.log("ENGINE ON LOAD:", JSON.stringify({ practice: loadedPractice.length }));
+if (loadedPractice.length === 0)
+  throw new Error("the word stream engine did not load with the page");
+
+const second = await browser.newPage({
+  viewport: { width: 1600, height: 900 },
+  serviceWorkers: "block",
+});
+await second.goto(`${base}/`, { waitUntil: "load" });
+await second.waitForTimeout(600);
+const secondWords = (
+  await second.evaluate(() => document.querySelector("[data-tk-words]")?.textContent ?? "")
+).trim();
+await second.close();
+console.log(
+  "RANDOM FIRST TEXT:",
+  JSON.stringify({ chars: secondWords.length, different: secondWords !== firstWords }),
+);
+if (secondWords.length === 0) throw new Error("the second visit drew no words");
+if (secondWords === firstWords) throw new Error("two visits drew the same first text");
 
 // Finishing a run must still work with the fitted layout.
 await page.evaluate(() => document.querySelector("[data-tk-input]")?.focus());
 for (const key of "ami bhalo achi") await page.keyboard.type(key, { delay: 30 });
 await page.keyboard.press("Tab");
 await page.waitForTimeout(400);
-
-// The interaction did load the engine — otherwise the "not fetched early"
-// check above would also pass on a page whose island never loads at all.
-const latePractice = scripts.filter((path) => PRACTICE_MODULE.test(path));
-if (latePractice.length === 0) throw new Error("typing engine never loaded after interaction");
 
 const hasResults = await page.evaluate(() => document.getElementById("results-heading") !== null);
 console.log("RESULTS:", JSON.stringify({ hasResults }));
@@ -123,10 +144,10 @@ console.log("HOME FOOTER:", JSON.stringify({ homeFooterReachable }));
 if (!homeFooterReachable) throw new Error("studio line unreachable on the homepage");
 
 // A keystroke pressed while the engine is still loading must not be lost. The
-// module fetch is held open, all fifteen keys are pressed against the
-// server-rendered page, and only then is the module released — every key has
-// to have been buffered and replayed on the other side, so the run the typist
-// typed is the run that finishes.
+// module fetch is held open, all fifteen keys are pressed against the page,
+// and only then is the module released — every key has to have been buffered
+// and replayed on the other side, so the run the typist typed is the run that
+// finishes.
 {
   let release;
   const held = new Promise((resolve) => {

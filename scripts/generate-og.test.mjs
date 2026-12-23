@@ -36,7 +36,10 @@ test("wraps a long title into at most two lines, and says when it cut one", () =
 
   const long = wrapTitle("A very long page title that will not fit on two lines at all", 26, 2);
   assert.equal(long.length, 2);
-  assert.ok(long.every((line) => [...line].length <= 26), JSON.stringify(long));
+  assert.ok(
+    long.every((line) => [...line].length <= 26),
+    JSON.stringify(long),
+  );
   assert.match(long[1], /…$/);
   // The cut is between words, never through one.
   assert.ok(!long[1].includes("lin…"), JSON.stringify(long));
@@ -48,7 +51,7 @@ test("wraps a long title into at most two lines, and says when it cut one", () =
 });
 
 test("escapes a title rather than letting it break the SVG", () => {
-  const svg = cardSvg({ title: "Typos <like> & \"this\"", lang: "en", slug: "x" });
+  const svg = cardSvg({ title: 'Typos <like> & "this"', lang: "en", slug: "x" });
   assert.ok(svg.includes("Typos &lt;like&gt; &amp; &quot;this&quot;"));
   assert.ok(!svg.includes("<like>"));
 });
@@ -132,7 +135,11 @@ test("writes one card per page into the build output, skipping error pages", asy
     assert.equal(written.length, 2, "the 404 page should carry no card");
     assert.ok(existsSync(join(dir, "og", "home.png")));
     assert.ok(existsSync(join(dir, "og", "guides.png")));
-    assert.ok(readFileSync(join(dir, "og", "guides.png")).subarray(0, 4).equals(PNG_MAGIC));
+    assert.ok(
+      readFileSync(join(dir, "og", "guides.png"))
+        .subarray(0, 4)
+        .equals(PNG_MAGIC),
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

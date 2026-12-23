@@ -14,7 +14,9 @@ covers is appended at the end under its own heading.
 - [x] Scaffold the static-site + TypeScript app — 2026-09-28 · `6cdc80b`
 - [x] CI running lint / type-check / tests — 2026-09-28 · `6cdc80b`
       (type-check, unit tests, script tests, content validation, attribution
-      check and build; ESLint/Prettier still deferred, see `DECISIONS.md`)
+      check and build; **updated 2026-12-23**: lint (oxlint) and format
+      (Prettier) added — ESLint's TypeScript parser does not support TS 7.0, see
+      `DECISIONS.md` — and the headless-browser layout check now runs in CI)
 - [x] Deploy an empty page — 2026-09-28 · `2abf86d` (preview URL loads;
       production deploy from the Deploy button is still to do)
 
@@ -179,12 +181,17 @@ inside the first viewport.
 
 ## Phase 7 — QA and launch
 
-- [ ] Cross-browser and cross-OS pass
-- [ ] Content sign-off
+- [ ] Cross-browser and cross-OS pass — Chromium is covered by the automated
+      layout check since 2026-12-23; Firefox, Safari and the macOS/Linux pass
+      remain a hand check on real machines
+- [ ] Content sign-off — needs a native Bangla speaker (`docs/VERIFY.md`)
 - [x] Privacy page — 2026-09-28 · `2abf86d`
-- [ ] README polish
-- [ ] Release `v0.1.0`
-- [ ] Submit to Search Console and share in communities
+- [x] README polish — 2026-12-23 (guide count, dev-server host behaviour, new
+      commands, changelog link)
+- [ ] Release `v0.1.0` — package version and `CHANGELOG.md` are in place
+      (2026-12-23); creating the tag and the GitHub release is the owner's step
+- [ ] Submit to Search Console and share in communities — the verification meta
+      is in the layout; submitting and posting are owner accounts
 
 *Done when:* the Launch Checklist (Section 19) is fully ticked.
 
@@ -284,3 +291,19 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   The suite is 665 tests across 39 files plus the `scripts/` helpers, and
   `bun tsc -b --noEmit` is clean. The Bangla these features introduced is a first
   draft and is listed in `docs/VERIFY.md` (items 23–42).
+- 2026-12-23 — the third-party word list is gone. The GPL-2.0-only LibreOffice
+  `bn_BD` dictionary is removed from `content/dictionary/` at the owner's request,
+  and `scripts/build-dictionary.ts` now derives the correction index only from the
+  app's own vocabulary (`targetWords()`): 350 words → 25 shipped corrections,
+  0.5 KiB. The whole repository is MIT/CC0; see `DECISIONS.md`.
+- 2026-12-23 — six more lessons and 23 new drills at the owner's request: lessons
+  13–18 (everyday words, family and people, market and numbers, time and dates,
+  study and work, short paragraphs). 18 lessons and 52 drills in total, all new
+  copy still `reviewed: false` (78 unreviewed items).
+- 2026-12-23 — the home speed test is live-random: every visit draws its own
+  first run in the browser with a fresh random seed, so no two visitors start on
+  the same words. The server sends the words area empty (height reserved); the
+  island hydrates at page load for live practice, while lesson drills keep their
+  server-rendered fixed text and deferred hydration. `verify-layout.mjs` now
+  asserts words on screen without interaction and different first text across two
+  visits.

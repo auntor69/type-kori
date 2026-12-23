@@ -76,13 +76,18 @@ function loadWorker({ caches = new FakeCaches(), fetchImpl } = {}) {
   };
 
   const network =
-    fetchImpl ??
-    (async (request) => new Response(`network:${key(request)}`, { status: 200 }));
+    fetchImpl ?? (async (request) => new Response(`network:${key(request)}`, { status: 200 }));
 
   // `sw.js` is a classic worker script: it expects `self`, `caches` and
   // `fetch` as globals, which is exactly what this function's parameters give
   // it. Nothing else from the module scope leaks in.
-  new Function("self", "caches", "fetch", "Response", "URL", source)(self, caches, network, Response, URL);
+  new Function("self", "caches", "fetch", "Response", "URL", source)(
+    self,
+    caches,
+    network,
+    Response,
+    URL,
+  );
 
   return { listeners, caches, self };
 }
@@ -130,7 +135,11 @@ test("an online navigation is served fresh and cached for later", async () => {
 
   assert.equal(await response.text(), `network:${ORIGIN}/progress/`);
   const cache = await worker.caches.open(VERSION);
-  assert.notEqual(await cache.match("/progress/"), undefined, "the page must be cached on the way through");
+  assert.notEqual(
+    await cache.match("/progress/"),
+    undefined,
+    "the page must be cached on the way through",
+  );
 });
 
 test("an offline navigation falls back to the cached page", async () => {
@@ -172,7 +181,10 @@ test("assets are served from the cache while the network refreshes them", async 
 
   assert.equal(await response.text(), "cached-css", "the cached copy answers immediately");
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.equal(await (await cache.match("/_astro/app.css")).text(), `network:${ORIGIN}/_astro/app.css`);
+  assert.equal(
+    await (await cache.match("/_astro/app.css")).text(),
+    `network:${ORIGIN}/_astro/app.css`,
+  );
 });
 
 test("an offline asset that was cached still loads", async () => {
@@ -194,6 +206,12 @@ test("an offline asset that was cached still loads", async () => {
 test("the worker stays out of non-GET and cross-origin requests", async () => {
   const worker = loadWorker();
 
-  assert.equal(await dispatchFetch(worker.listeners, { url: `${ORIGIN}/api`, method: "POST" }), undefined);
-  assert.equal(await dispatchFetch(worker.listeners, { url: "https://example.com/x", method: "GET" }), undefined);
+  assert.equal(
+    await dispatchFetch(worker.listeners, { url: `${ORIGIN}/api`, method: "POST" }),
+    undefined,
+  );
+  assert.equal(
+    await dispatchFetch(worker.listeners, { url: "https://example.com/x", method: "GET" }),
+    undefined,
+  );
 });

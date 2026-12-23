@@ -173,10 +173,7 @@ function clampMinimum(value: number, cap: number): number {
  * Confidence mode gates backspacing (Section 7.3.7's mistake repair): `on`
  * allows it only inside the word being typed, `max` refuses it outright.
  */
-export function allowsBackspace(
-  mode: ConfidenceMode,
-  activeLength: number,
-): boolean {
+export function allowsBackspace(mode: ConfidenceMode, activeLength: number): boolean {
   if (mode === "max") return false;
   if (mode === "on") return activeLength > 0;
   return true;
@@ -245,14 +242,17 @@ export function parseSettings(raw: unknown): Settings {
   return {
     lang: languages.includes(value.lang as Lang) ? (value.lang as Lang) : defaultSettings.lang,
     theme: isThemeChoice(value.theme) ? value.theme : defaultSettings.theme,
-    fontSize: clampFontSize(typeof value.fontSize === "number" ? value.fontSize : defaultSettings.fontSize),
+    fontSize: clampFontSize(
+      typeof value.fontSize === "number" ? value.fontSize : defaultSettings.fontSize,
+    ),
     inputMode: isInputMode(value.inputMode) ? value.inputMode : defaultSettings.inputMode,
     difficulty: isDifficulty(value.difficulty) ? value.difficulty : defaultSettings.difficulty,
     stopOnError: isStopOnError(value.stopOnError) ? value.stopOnError : defaultSettings.stopOnError,
     blindMode: typeof value.blindMode === "boolean" ? value.blindMode : defaultSettings.blindMode,
     liveWpm: typeof value.liveWpm === "boolean" ? value.liveWpm : defaultSettings.liveWpm,
     caretStyle: isCaretStyle(value.caretStyle) ? value.caretStyle : defaultSettings.caretStyle,
-    showAllLines: typeof value.showAllLines === "boolean" ? value.showAllLines : defaultSettings.showAllLines,
+    showAllLines:
+      typeof value.showAllLines === "boolean" ? value.showAllLines : defaultSettings.showAllLines,
     numerals: isNumeralStyle(value.numerals) ? value.numerals : defaultSettings.numerals,
     sound: isSound(value.sound) ? value.sound : defaultSettings.sound,
     soundVolume: clampVolume(

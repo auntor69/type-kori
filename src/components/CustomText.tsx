@@ -47,7 +47,8 @@ const FIELD_CLASS =
 const NAME_CLASS =
   "w-full rounded-control border border-border bg-bg px-3 py-2 text-sm text-text outline-none transition-colors duration-150 ease-out focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent";
 
-const CHIP_BASE = "rounded-pill px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out";
+const CHIP_BASE =
+  "rounded-pill px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out";
 const CHIP_ON = `${CHIP_BASE} bg-accent text-on-accent`;
 const CHIP_OFF = `${CHIP_BASE} text-muted hover:text-text`;
 
@@ -168,7 +169,10 @@ export default function CustomText({
           );
         }}
       >
-        <label class="block text-xs font-medium uppercase tracking-wide text-muted" for="custom-text-name">
+        <label
+          class="block text-xs font-medium uppercase tracking-wide text-muted"
+          for="custom-text-name"
+        >
           {t("custom.nameLabel")}
         </label>
         <input
@@ -205,7 +209,10 @@ export default function CustomText({
           class={`font-bangla mt-3 ${FIELD_CLASS}`}
         />
 
-        <div id="custom-text-status" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        <div
+          id="custom-text-status"
+          class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
+        >
           <span class="tabular-nums">
             {check.words} {t("custom.wordsLabel")}
           </span>
@@ -343,14 +350,21 @@ export default function CustomText({
         </div>
 
         <p role="status" class="mt-3 text-xs leading-relaxed text-muted">
-          {notice === "saved" ? t("custom.saved") : notice === "full" ? t("custom.libraryFull") : t("custom.saveHint")}
+          {notice === "saved"
+            ? t("custom.saved")
+            : notice === "full"
+              ? t("custom.libraryFull")
+              : t("custom.saveHint")}
         </p>
       </form>
 
       {/* The library: every paste this browser keeps, newest first. */}
       <section aria-labelledby="custom-library-heading" class="mt-6 border-t border-border pt-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h4 id="custom-library-heading" class="text-xs font-medium uppercase tracking-wide text-muted">
+          <h4
+            id="custom-library-heading"
+            class="text-xs font-medium uppercase tracking-wide text-muted"
+          >
             {t("custom.library")} · {library.items.length}/{CUSTOM_LIBRARY_MAX}
           </h4>
 
@@ -397,7 +411,9 @@ export default function CustomText({
                 key={item.id}
                 class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-control border border-border bg-bg px-3 py-2"
               >
-                <span class="font-bangla min-w-0 flex-1 truncate text-sm text-text">{item.name}</span>
+                <span class="font-bangla min-w-0 flex-1 truncate text-sm text-text">
+                  {item.name}
+                </span>
                 <span class="tabular-nums text-xs text-muted">
                   {countWords(item.text)} {t("custom.wordsLabel")}
                 </span>

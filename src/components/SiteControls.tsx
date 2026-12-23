@@ -491,9 +491,7 @@ export default function SiteControls({ lang }: Props) {
                     value={settings.inputMode}
                     options={["system", "avro-phonetic"] as const}
                     labels={(option) =>
-                      option === "system"
-                        ? t("practice.mode.system")
-                        : t("practice.mode.builtin")
+                      option === "system" ? t("practice.mode.system") : t("practice.mode.builtin")
                     }
                     onChange={(inputMode) => commit({ inputMode })}
                   />
@@ -647,8 +645,14 @@ export default function SiteControls({ lang }: Props) {
                     >
                       {t("theme.system")}
                       <span class="flex gap-1">
-                        <span class="size-3.5 rounded-full border border-border" style="background:#fafaf9" />
-                        <span class="size-3.5 rounded-full border border-border" style="background:#2c2e31" />
+                        <span
+                          class="size-3.5 rounded-full border border-border"
+                          style="background:#fafaf9"
+                        />
+                        <span
+                          class="size-3.5 rounded-full border border-border"
+                          style="background:#2c2e31"
+                        />
                       </span>
                     </button>
                     <span class="size-8" aria-hidden="true" />
@@ -671,9 +675,18 @@ export default function SiteControls({ lang }: Props) {
                         >
                           <span class="truncate">{themeLabel(theme)}</span>
                           <span class="flex shrink-0 gap-1">
-                            <span class="size-3.5 rounded-full border border-border" style={`background:${theme.bg}`} />
-                            <span class="size-3.5 rounded-full border border-border" style={`background:${theme.text}`} />
-                            <span class="size-3.5 rounded-full border border-border" style={`background:${theme.accent}`} />
+                            <span
+                              class="size-3.5 rounded-full border border-border"
+                              style={`background:${theme.bg}`}
+                            />
+                            <span
+                              class="size-3.5 rounded-full border border-border"
+                              style={`background:${theme.text}`}
+                            />
+                            <span
+                              class="size-3.5 rounded-full border border-border"
+                              style={`background:${theme.accent}`}
+                            />
                           </span>
                         </button>
 
@@ -682,10 +695,14 @@ export default function SiteControls({ lang }: Props) {
                           onClick={() => toggleFavourite(theme.id)}
                           aria-pressed={favourite}
                           aria-label={
-                            favourite ? t("settings.themeUnfavourite") : t("settings.themeFavourite")
+                            favourite
+                              ? t("settings.themeUnfavourite")
+                              : t("settings.themeFavourite")
                           }
                           title={
-                            favourite ? t("settings.themeUnfavourite") : t("settings.themeFavourite")
+                            favourite
+                              ? t("settings.themeUnfavourite")
+                              : t("settings.themeFavourite")
                           }
                           class={`inline-flex size-8 shrink-0 items-center justify-center rounded-control text-sm transition-colors duration-150 ease-out hover:bg-surface-2 ${
                             favourite ? "text-accent" : "text-muted/60 hover:text-text"

@@ -193,7 +193,10 @@ describe("bounded custom runs", () => {
   });
 
   it("turns seconds into milliseconds for a timed run", () => {
-    expect(customRunOptions({ durationSeconds: 30 })).toEqual({ durationMs: 30_000, wordGoal: null });
+    expect(customRunOptions({ durationSeconds: 30 })).toEqual({
+      durationMs: 30_000,
+      wordGoal: null,
+    });
   });
 
   it("keeps a word goal and drops the timer, because only one can apply", () => {
@@ -316,7 +319,8 @@ describe("the library", () => {
   });
 
   it("only marks an item that exists as active", () => {
-    const library = addCustomItem(emptyLibrary(), { text: GOOD, savedAt: 1 })?.library ?? emptyLibrary();
+    const library =
+      addCustomItem(emptyLibrary(), { text: GOOD, savedAt: 1 })?.library ?? emptyLibrary();
     expect(selectCustomItem(library, "not-an-id").activeId).toBeNull();
     expect(selectCustomItem(library, library.items[0].id).activeId).toBe(library.items[0].id);
     expect(selectCustomItem(library, null).activeId).toBeNull();
@@ -473,7 +477,11 @@ describe("the backup file", () => {
     const storage = createMemoryStorage();
     saveCustomText(GOOD, 1, storage);
 
-    const backup = { ...createBackup(createMemoryStorage()), customText: null, customLibrary: null };
+    const backup = {
+      ...createBackup(createMemoryStorage()),
+      customText: null,
+      customLibrary: null,
+    };
     applyBackup(backup, storage);
 
     expect(loadCustomText(storage)).toBeNull();

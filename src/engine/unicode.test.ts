@@ -86,16 +86,7 @@ describe("splitClusters", () => {
   it("keeps whole words of a sentence in order, whitespace included", () => {
     // Words are split before comparison, so the space clusters never reach
     // scoring; they are kept here so no code point is ever silently dropped.
-    expect(splitClusters("আমি ভালো আছি")).toEqual([
-      "আ",
-      "মি",
-      " ",
-      "ভা",
-      "লো",
-      " ",
-      "আ",
-      "ছি",
-    ]);
+    expect(splitClusters("আমি ভালো আছি")).toEqual(["আ", "মি", " ", "ভা", "লো", " ", "আ", "ছি"]);
   });
 });
 

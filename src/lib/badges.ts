@@ -109,12 +109,7 @@ function hasFlawlessFastRun(runs: readonly RunRecord[]): boolean {
   return runs.some((run) => run.accuracy >= 100 && run.wpm >= 40);
 }
 
-function make(
-  id: string,
-  group: BadgeGroup,
-  threshold: number,
-  value: number,
-): Badge {
+function make(id: string, group: BadgeGroup, threshold: number, value: number): Badge {
   const progress = threshold <= 0 ? 1 : Math.min(1, value / threshold);
   return { id, group, threshold, progress, earned: value >= threshold };
 }
@@ -161,7 +156,7 @@ export function evaluateBadges(input: BadgeInput): Badge[] {
 
     make("lesson1", "lessons", 1, passed),
     make("lesson6", "lessons", 6, passed),
-    make("lesson12", "lessons", 12, passed),
+    make("lesson18", "lessons", 18, passed),
   ];
 }
 

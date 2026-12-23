@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { splitClusters } from "../engine/unicode";
 import { buildWeakKeyText, topWeakKeys } from "./weakKeys";
 
 describe("topWeakKeys", () => {
   it("ranks by misses, strongest first", () => {
     const keys = topWeakKeys({
-      "ক": { missed: 1, seen: 5 },
+      ক: { missed: 1, seen: 5 },
       "্ষ": { missed: 9, seen: 12 },
       "্র": { missed: 4, seen: 8 },
     });
@@ -15,7 +14,7 @@ describe("topWeakKeys", () => {
   });
 
   it("keeps only well-formed clusters", () => {
-    const keys = topWeakKeys({ "ক": { missed: 3, seen: 5 }, "কখ": { missed: 9, seen: 9 } });
+    const keys = topWeakKeys({ ক: { missed: 3, seen: 5 }, কখ: { missed: 9, seen: 9 } });
     expect(keys.map((key) => key.cluster)).toEqual(["ক"]);
   });
 
@@ -32,14 +31,14 @@ describe("buildWeakKeyText", () => {
   });
 
   it("returns null with no carrier syllables", () => {
-    expect(buildWeakKeyText({ "ক": { missed: 2, seen: 4 } }, [])).toBeNull();
+    expect(buildWeakKeyText({ ক: { missed: 2, seen: 4 } }, [])).toBeNull();
   });
 
   it("weaves every weak cluster into the drill", () => {
     const text = buildWeakKeyText(
       {
-        "ক": { missed: 6, seen: 8 },
-        "ষ": { missed: 2, seen: 3 },
+        ক: { missed: 6, seen: 8 },
+        ষ: { missed: 2, seen: 3 },
       },
       syllables,
     );

@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 import { practiceTexts } from "../content/texts";
-import { collectMistakes, renderProgress, type ClusterState, type WordStatus } from "../engine/compare";
+import { collectMistakes, renderProgress } from "../engine/compare";
 import { liveWordDictionary, loadWordDictionary } from "../engine/input/dictionarySource";
 import { createPhoneticEngine } from "../engine/input/phonetic";
 import { nextRomanKeys } from "../engine/input/phoneticHint";
 import { createSystemEngine } from "../engine/input/system";
 import type { EngineAction, InputEngine, InputEngineId } from "../engine/input/types";
 import { keyHeat, layoutById, nextKeyHint, peakHeat, type LayoutId } from "../engine/layouts";
-import { appendSpeedSample, consistency, formatDuration } from "../engine/metrics";
+import { appendSpeedSample, formatDuration } from "../engine/metrics";
 import { currentTargetWord, reduce, sessionStats, type SessionEvent } from "../engine/session";
-import type { Difficulty, PracticeText } from "../engine/text/provider";
+import { randomSeed, type Difficulty, type PracticeText } from "../engine/text/provider";
 import { localizePath, useTranslations, type Lang } from "../i18n";
 import { loadAndApplySettings, onSettingsChange, updateSettings } from "../lib/applySettings";
 import { onRunCommand, type RunCommand } from "../lib/commands";
@@ -56,7 +56,6 @@ import {
   buildVocabulary,
   createRun,
   extendStream,
-  HISTORY_LIMIT,
   STREAM_BUFFER,
   testTypeFor,
   type RunModel,
@@ -67,7 +66,17 @@ import { minimumFailure } from "../lib/thresholds";
 import { buildWeakKeyText, topWeakKeys } from "../lib/weakKeys";
 import CustomText from "./CustomText";
 import OnScreenKeyboard from "./OnScreenKeyboard";
-import ShareResult from "./ShareResult";
+import PracticeResults from "./practice/PracticeResults";
+import {
+  clusterClass,
+  Stat,
+  TEST_MODES,
+  TIME_CHIPS,
+  WORD_GOALS,
+  WORD_HISTORY_ROWS,
+  wordClass,
+  type TestMode,
+} from "./practice/shared";
 
 /** Everything the runner needs for one lesson, resolved at build time. */
 export interface LessonRun {
@@ -83,15 +92,13 @@ interface Props {
   seed?: number;
   /** Lesson mode: a fixed drill set with a pass criterion instead of a timed test. */
   lesson?: LessonRun;
+  /**
+   * Free practice on the home page: the first run is drawn in the browser with a
+   * fresh random seed on every visit, so no two visitors meet the same words.
+   * The server has no seed to draw with and renders an empty words area instead.
+   */
+  live?: boolean;
 }
-
-/** Time-mode chips in **seconds**, monkeytype-style. */
-const TIME_CHIPS: readonly number[] = [15, 30, 60, 120];
-const WORD_GOALS: readonly number[] = [10, 25, 50, 100];
-const TEST_MODES = ["time", "words", "zen", "custom"] as const;
-type TestMode = (typeof TEST_MODES)[number];
-/** How many typed words the results screen lists back. */
-const WORD_HISTORY_ROWS = 40;
 
 function createEngine(mode: InputEngineId): InputEngine {
   // The word list is handed over by reference rather than by value: it is fetched
@@ -101,61 +108,14 @@ function createEngine(mode: InputEngineId): InputEngine {
     : createSystemEngine();
 }
 
-function clusterClass(
-  state: ClusterState,
-  isNext: boolean,
-  blindMode: boolean,
-  caretStyle: CaretStyle,
-): string {
-  // The bar caret is a separate gliding element (`.tk-caret`) that the island
-  // measures and slides between clusters; a border here would teleport in
-  // steps of one cluster. The underline caret stays a border — it belongs to
-  // the letter it marks.
-  const caret = isNext && caretStyle === "underline" ? " border-b-2 border-accent" : "";
-
-  // Blind mode: correctness is never coloured — raw speed only.
-  if (blindMode) return `text-text${caret}`;
-
-  switch (state) {
-    case "correct":
-      // Typed text is the page's foreground colour: nothing glows, it simply
-      // steps out of the dim untyped field — the monkeytype convention.
-      return `text-text${caret}`;
-    case "wrong":
-      return `text-wrong underline decoration-wrong decoration-2 underline-offset-4${caret}`;
-    case "extra":
-      return `text-wrong/80${caret}`;
-    default:
-      return `text-pending${caret}`;
-  }
-}
-
-function wordClass(status: WordStatus): string {
-  switch (status) {
-    case "correct":
-      return "opacity-70";
-    case "active":
-      return "rounded-control bg-accent-soft";
-    default:
-      return "";
-  }
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div class="flex min-w-[4.5rem] flex-col">
-      <span class="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">{label}</span>
-      <span class="text-lg font-semibold tabular-nums leading-tight text-text">{value}</span>
-    </div>
-  );
-}
-
 /** Count of usable weak keys, computed without allocating the ranked list twice. */
-function topWeakKeyCount(errorMap: Readonly<Record<string, { missed: number; seen: number }>>): number {
+function topWeakKeyCount(
+  errorMap: Readonly<Record<string, { missed: number; seen: number }>>,
+): number {
   return topWeakKeys(errorMap).length;
 }
 
-export default function Practice({ lang, seed = 1, lesson }: Props) {
+export default function Practice({ lang, seed = 1, lesson, live = false }: Props) {
   const t = useTranslations(lang);
 
   const [library, setLibrary] = useState<CustomLibrary>(() => emptyLibrary());
@@ -222,6 +182,9 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     createRun({
       pool,
       durationMs: null,
+      // The first render stays deterministic (seed from the props) so hydration
+      // matches the server markup: a live page renders no words on that pass
+      // and draws its random first text in the mount effect below.
       seed,
       difficulty: lesson === undefined ? "easy" : "all",
       infinite,
@@ -229,6 +192,8 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       funbox: "none",
     }),
   );
+  /** A live page fills its words area after hydration, not during the first render. */
+  const [liveReady, setLiveReady] = useState(false);
   const [now, setNow] = useState(0);
   const [mode, setInputMode] = useState<InputEngineId>(defaultSettings.inputMode);
   const [osKeyboard, setOsKeyboard] = useState(false);
@@ -295,10 +260,30 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     setFingerColors(stored.fingerColors);
   }, []);
 
-  // The word list is fetched the first time built-in mode is in play, and never
-  // before: it is 370 KiB that no other mode has any use for. `ready` exists so the
-  // on-screen hint is recomputed once it arrives — the hint is derived from the
-  // engine, so it must not be built from a dictionary the engine never had.
+  // Live free practice draws its first run in the browser with a fresh random
+  // seed. It runs after hydration, not during the first render: the server sends
+  // the words area empty, so the first client render must be empty too or
+  // hydration would report a DOM mismatch. One effect later, the area fills.
+  useEffect(() => {
+    if (!live || lesson !== undefined) return;
+    setModel(
+      createRun({
+        pool: practiceTexts,
+        durationMs: null,
+        seed: randomSeed(),
+        difficulty: "easy",
+        infinite: true,
+        vocabulary: buildVocabulary("easy"),
+        funbox: "none",
+      }),
+    );
+    setLiveReady(true);
+  }, []);
+
+  // The correction index is fetched the first time built-in mode is in play, and
+  // never before: it is data that no other mode has any use for. `ready` exists so
+  // the on-screen hint is recomputed once it arrives — the hint is derived from
+  // the engine, so it must not be built from a dictionary the engine never had.
   const [dictionaryReady, setDictionaryReady] = useState(false);
   useEffect(() => {
     if (mode !== "avro-phonetic") return;
@@ -384,7 +369,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool,
         durationMs: current.durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: current.history,
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
@@ -409,7 +394,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     if (soundMode === "click" || soundMode === "both") playSound("click", volume);
 
     if ((soundMode === "error" || soundMode === "both") && event.type === "commit") {
-      const upcoming = reduce(model.session, event).committed.at(-1);
+      // The handler is bound once, so read the live run through the ref rather
+      // than the session captured on the first render.
+      const live = modelRef.current;
+      const upcoming = live === null ? undefined : reduce(live.session, event).committed.at(-1);
       if (upcoming !== undefined && upcoming.correct === false) playSound("error", volume);
     }
 
@@ -441,7 +429,9 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     if (lesson !== undefined) return;
 
     const { durationMs, wordGoal: goal, infinite: infiniteOverride } = options;
-    const infinite = infiniteOverride ?? goal === null;
+    // `streams`, not `infinite`: the component already has an `infinite` for the
+    // page's current pool, and shadowing it here would hide that at a glance.
+    const streams = infiniteOverride ?? goal === null;
     engineRef.current.reset();
     setOsKeyboard(false);
     setFailReason(null);
@@ -454,13 +444,13 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: practiceTexts,
         durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: [],
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
         wordGoal: goal,
         // A bounded words run ends at its goal; timed and endless runs stream.
-        infinite,
+        infinite: streams,
         vocabulary,
         funbox: activeFunbox,
       }),
@@ -481,7 +471,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool,
         durationMs: current.durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: current.history,
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
@@ -641,7 +631,16 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
   /** One focused drill over the clusters this browser mistypes most. */
   const startWeakDrill = () => {
     const drill = buildWeakKeyText(loadErrorMap(), [
-      "কষ্ট", "জ্ঞান", "স্কুল", "ক্ষমা", "দ্বার", "নিশ্চয়", "উৎসব", "স্বর", "ঋণ", "যত্ন",
+      "কষ্ট",
+      "জ্ঞান",
+      "স্কুল",
+      "ক্ষমা",
+      "দ্বার",
+      "নিশ্চয়",
+      "উৎসব",
+      "স্বর",
+      "ঋণ",
+      "যত্ন",
     ]);
     if (drill === null) return;
 
@@ -654,10 +653,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     setDailyKey(null);
     setModel(
       createRun({
-      pool: [drill],
-      durationMs: null,
-      seed: Date.now() % 0x7fff_ffff,
-      stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
+        pool: [drill],
+        durationMs: null,
+        seed: randomSeed(),
+        stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
   };
@@ -708,7 +707,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: [drill],
         durationMs: null,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
@@ -729,7 +728,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: [drill],
         durationMs: null,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
@@ -778,7 +777,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         // A word goal trims the passage to its first N words, exactly as it
         // trims a lesson drill.
         wordGoal: goal,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         difficulty: "all",
       }),
     );
@@ -1042,10 +1041,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           // Confidence mode: `on` refuses to walk back into a committed word,
           // `max` refuses to delete at all.
           if (
-            !allowsBackspace(
-              prefs.confidenceMode,
-              modelRef.current?.session.active.length ?? 0,
-            )
+            !allowsBackspace(prefs.confidenceMode, modelRef.current?.session.active.length ?? 0)
           ) {
             break;
           }
@@ -1060,7 +1056,9 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           // built-in engine was on: say so instead of dropping it silently.
           if (action.reason === "wrong-script") {
             setOsKeyboard(true);
-            if (sound === "error" || sound === "both") playSound("error");
+            if (prefs.sound === "error" || prefs.sound === "both") {
+              playSound("error", prefs.soundVolume);
+            }
           }
           break;
       }
@@ -1118,7 +1116,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         }
       }
 
-      setModel((current) => ({ ...current, session: reduce(current.session, { type: "tick", at }) }));
+      setModel((current) => ({
+        ...current,
+        session: reduce(current.session, { type: "tick", at }),
+      }));
     }, 250);
 
     return () => window.clearInterval(id);
@@ -1212,7 +1213,9 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
 
   const keyboardHeat = useMemo(
     () =>
-      keyboard && mode !== "avro-phonetic" ? keyHeat(layoutById(keyboardLayout), loadErrorMap()) : {},
+      keyboard && mode !== "avro-phonetic"
+        ? keyHeat(layoutById(keyboardLayout), loadErrorMap())
+        : {},
     [keyboard, mode, keyboardLayout],
   );
   const keyboardPeak = useMemo(() => peakHeat(keyboardHeat), [keyboardHeat]);
@@ -1687,86 +1690,95 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       >
         <div
           ref={wordsRef}
+          data-tk-words
           lang="bn"
           role="group"
           aria-label={t("practice.typingArea")}
           class="typing-text relative flex select-none flex-wrap content-start gap-x-[0.7em] gap-y-3 px-5 py-6 sm:px-7 sm:py-8"
         >
-          {/* The gliding bar caret: one element that slides between clusters
-              (measured and moved by the effect below) instead of teleporting.
-              The underline style keeps its own border on the letter. */}
-          {caretStyle === "bar" && (
-            <span ref={caretRef} class="tk-caret" aria-hidden="true" />
- )}
-          {view.words.map((word, wordIndex) => {
-            const nextCluster = word.status === "active"
-              ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
-              : -1;
-            const absoluteIndex = windowStart + wordIndex;
-            // Memory mode: the word being typed and the one after it stay
-            // visible, everything further ahead has to be held in the head.
-            const hidden =
-              model.funbox === "memory" &&
-              word.status === "pending" &&
-              absoluteIndex > activeIndex + 1;
+          {/* Live free practice has no server-side text to show: the first words
+              are drawn in the browser with a random seed, so both the server and
+              the first client render leave this area empty (CSS `:empty` reserves
+              its height) and the mount effect fills it. Lessons keep their
+              server-rendered fixed drill. */}
+          {live && !liveReady ? null : (
+            <>
+              {/* The gliding bar caret: one element that slides between clusters
+                  (measured and moved by the effect below) instead of teleporting.
+                  The underline style keeps its own border on the letter. */}
+              {caretStyle === "bar" && <span ref={caretRef} class="tk-caret" aria-hidden="true" />}
+              {view.words.map((word, wordIndex) => {
+                const nextCluster =
+                  word.status === "active"
+                    ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
+                    : -1;
+                const absoluteIndex = windowStart + wordIndex;
+                // Memory mode: the word being typed and the one after it stay
+                // visible, everything further ahead has to be held in the head.
+                const hidden =
+                  model.funbox === "memory" &&
+                  word.status === "pending" &&
+                  absoluteIndex > activeIndex + 1;
 
-            return (
-              <span
-                key={absoluteIndex}
-                class={`inline-flex ${wordClass(word.status)}${hidden ? " invisible" : ""}`}
-              >
-                {word.clusters.map((cluster, clusterIndex) => {
-                  const typo =
-                    indicateTypos !== "off" && cluster.state === "wrong" ? cluster.typed : null;
-                  const isNext = clusterIndex === nextCluster;
-                  const classes = clusterClass(cluster.state, isNext, blindMode, caretStyle);
-                  // The gliding caret anchors to this cluster.
-                  const caretAnchor = isNext && caretStyle === "bar";
+                return (
+                  <span
+                    key={absoluteIndex}
+                    class={`inline-flex ${wordClass(word.status)}${hidden ? " invisible" : ""}`}
+                  >
+                    {word.clusters.map((cluster, clusterIndex) => {
+                      const typo =
+                        indicateTypos !== "off" && cluster.state === "wrong" ? cluster.typed : null;
+                      const isNext = clusterIndex === nextCluster;
+                      const classes = clusterClass(cluster.state, isNext, blindMode, caretStyle);
+                      // The gliding caret anchors to this cluster.
+                      const caretAnchor = isNext && caretStyle === "bar";
 
-                  // Replace mode shows what was typed in place of the letter;
-                  // below mode keeps the letter and prints the typo under it.
-                  if (typo !== null && indicateTypos === "replace") {
-                    return (
-                      <span
-                        key={clusterIndex}
-                        class={classes}
-                        data-tk-caret-anchor={caretAnchor ? "" : undefined}
-                      >
-                        {typo}
-                      </span>
-                    );
-                  }
+                      // Replace mode shows what was typed in place of the letter;
+                      // below mode keeps the letter and prints the typo under it.
+                      if (typo !== null && indicateTypos === "replace") {
+                        return (
+                          <span
+                            key={clusterIndex}
+                            class={classes}
+                            data-tk-caret-anchor={caretAnchor ? "" : undefined}
+                          >
+                            {typo}
+                          </span>
+                        );
+                      }
 
-                  return (
-                    <span
-                      key={clusterIndex}
-                      class={typo === null ? classes : `relative ${classes}`}
-                      data-tk-caret-anchor={caretAnchor ? "" : undefined}
-                    >
-                      {cluster.target}
-                      {typo !== null && (
+                      return (
                         <span
-                          aria-hidden="true"
-                          class="absolute start-0 top-full text-[0.5em] leading-none text-wrong"
+                          key={clusterIndex}
+                          class={typo === null ? classes : `relative ${classes}`}
+                          data-tk-caret-anchor={caretAnchor ? "" : undefined}
                         >
-                          {typo}
+                          {cluster.target}
+                          {typo !== null && (
+                            <span
+                              aria-hidden="true"
+                              class="absolute start-0 top-full text-[0.5em] leading-none text-wrong"
+                            >
+                              {typo}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                  );
-                })}
-                {!hideExtraLetters &&
-                  word.extra.map((cluster, extraIndex) => (
-                    <span
-                      key={`extra-${extraIndex}`}
-                      class={clusterClass("extra", false, blindMode, caretStyle)}
-                    >
-                      {cluster}
-                    </span>
-                  ))}
-              </span>
-            );
-          })}
+                      );
+                    })}
+                    {!hideExtraLetters &&
+                      word.extra.map((cluster, extraIndex) => (
+                        <span
+                          key={`extra-${extraIndex}`}
+                          class={clusterClass("extra", false, blindMode, caretStyle)}
+                        >
+                          {cluster}
+                        </span>
+                      ))}
+                  </span>
+                );
+              })}
+            </>
+          )}
         </div>
 
         <textarea
@@ -1821,13 +1833,13 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
           <span class="sr-only">{t("practice.composingLabel")}: </span>
           <span class="font-mono text-accent">{session.composing}</span>
           <span aria-hidden="true"> → </span>
-          <span lang="bn" class="font-bangla text-text">{session.active}</span>
+          <span lang="bn" class="font-bangla text-text">
+            {session.active}
+          </span>
         </p>
       )}
 
-      {session.state === "idle" && (
-        <p class="mt-3 text-sm text-muted">{t("practice.startHint")}</p>
-      )}
+      {session.state === "idle" && <p class="mt-3 text-sm text-muted">{t("practice.startHint")}</p>}
 
       {capsOn && capsLockWarning && session.state !== "finished" && (
         <p
@@ -1874,11 +1886,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         <Stat label={t("practice.wpm")} value={formatNumeral(stats.wpm, numerals)} />
         <Stat
           label={t("practice.accuracy")}
-          value={
-            stats.targetClusters > 0
-              ? `${formatNumeral(stats.accuracy, numerals)}%`
-              : "—"
-          }
+          value={stats.targetClusters > 0 ? `${formatNumeral(stats.accuracy, numerals)}%` : "—"}
         />
         <Stat
           label={t("practice.time")}
@@ -1888,10 +1896,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         <Stat label={t("practice.combo")} value={formatNumeral(combo, numerals)} />
         <Stat
           label={t("results.correct")}
-          value={formatNumeral(
-            `${stats.correctWords}/${session.committed.length}`,
-            numerals,
-          )}
+          value={formatNumeral(`${stats.correctWords}/${session.committed.length}`, numerals)}
         />
       </div>
 
@@ -1915,185 +1920,26 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
 
       {/* Results */}
       {finished && (
-        <section
-          aria-labelledby="results-heading"
-          class="mt-6 rounded-card border border-border bg-surface p-6"
-        >
-          <h2 id="results-heading" class="text-sm font-semibold uppercase tracking-wide text-muted">
-            {t("results.heading")}
-          </h2>
-
-          {failReason !== null && (
-            <p
-              role="status"
-              class="mt-3 rounded-card border border-wrong/40 bg-surface-2 px-4 py-2.5 text-sm font-medium text-text"
-            >
-              {failReason === "wpm" ? t("results.failedWpm") : t("results.failedAccuracy")}
-            </p>
-          )}
-
-          {lesson !== undefined && (
-            <p
-              role="status"
-              class={`mt-3 rounded-card border px-4 py-2.5 text-sm font-medium text-text ${
-                stats.accuracy >= lesson.passAccuracy
-                  ? "border-accent/40 bg-accent-soft"
-                  : "border-accent-2/40 bg-surface-2"
-              }`}
-            >
-              {stats.accuracy >= lesson.passAccuracy ? t("lesson.passed") : t("lesson.failed")}
-            </p>
-          )}
-
-          {previousBest !== null && stats.wpm > previousBest && (
-            <p
-              role="status"
-              class="mt-3 rounded-card border border-accent/40 bg-accent-soft px-4 py-2.5 text-sm font-medium text-text"
-            >
-              {t("results.newBest")}{" "}
-              <span class="font-semibold tabular-nums">
-                {formatNumeral(previousBest, numerals)} WPM
-              </span>
-            </p>
-          )}
-
-          <div class="mt-4 flex flex-wrap items-end gap-x-8 gap-y-4">
-            <div>
-              <div class="text-5xl font-semibold tabular-nums leading-none text-accent">
-                {formatNumeral(stats.wpm, numerals)}
-              </div>
-              <div class="mt-1 text-xs font-medium uppercase tracking-wide text-muted">
-                {t("results.wpm")}
-              </div>
-            </div>
-            <Stat label={t("results.accuracy")} value={`${formatNumeral(stats.accuracy, numerals)}%`} />
-            <Stat
-              label={t("results.time")}
-              value={formatNumeral(formatDuration(stats.elapsedMs), numerals)}
-            />
-            <Stat label={t("results.kpm")} value={formatNumeral(stats.kpm, numerals)} />
-            <Stat
-              label={t("results.words")}
-              value={`${stats.correctWords} ${t("results.correct").toLowerCase()} · ${stats.incorrectWords} ${t(
-                "results.incorrect",
-              ).toLowerCase()}`}
-            />
-            <Stat label={t("results.corrected")} value={String(stats.correctedMistakes)} />
-            <Stat
-              label={t("results.consistency")}
-              value={`${formatNumeral(consistency(finalSamples), numerals)}%`}
-            />
-          </div>
-
-          <div class="mt-5 border-t border-border pt-4">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">
-              {t("results.mistakes")}
-            </h3>
-            {mistakes.length === 0 ? (
-              <p class="mt-2 text-sm text-muted">{t("results.noMistakes")}</p>
-            ) : (
-              <ul class="mt-2 grid gap-2">
-                {mistakes.slice(0, 8).map((mistake) => (
-                  <li
-                    key={mistake.wordIndex}
-                    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
-                  >
-                    <span lang="bn" class="font-bangla text-xs text-muted">
-                      {mistake.target}
-                    </span>
-                    <span class="text-xs text-muted">
-                      {t("results.expected")}{" "}
-                      <span lang="bn" class="font-bangla font-medium text-correct">
-                        {mistake.expected ?? "—"}
-                      </span>
-                    </span>
-                    <span class="text-xs text-muted">
-                      {t("results.typed")}{" "}
-                      <span lang="bn" class="font-bangla font-medium text-wrong">
-                        {mistake.actual ?? "—"}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {wordHistory !== "off" && session.committed.length > 0 && (
-            <div class="mt-5 border-t border-border pt-4">
-              <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">
-                {t("results.history")}
-              </h3>
-              <p
-                lang="bn"
-                class="mt-2 flex flex-wrap gap-x-2 gap-y-1 font-bangla text-sm leading-relaxed"
-              >
-                {session.committed.slice(-WORD_HISTORY_ROWS).map((word, index) => (
-                  <span key={index} class={word.correct ? "text-muted" : "text-wrong"}>
-                    {word.target}
-                  </span>
-                ))}
-              </p>
-            </div>
-          )}
-
-          <p class="mt-4 text-xs leading-relaxed text-muted">
-            {t("results.definitionWpm")} {t("results.definitionAccuracy")}
-          </p>
-
-          <div class="mt-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={restart}
-              class="rounded-control bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-opacity duration-150 ease-out hover:opacity-90"
-            >
-              {t("results.retry")}
-            </button>
-            {customRun === null ? (
-              <button
-                type="button"
-                onClick={nextText}
-                class="rounded-control border border-border bg-surface px-4 py-2 text-sm font-medium text-text transition-colors duration-150 ease-out hover:bg-surface-2"
-              >
-                {lesson === undefined ? t("results.newText") : t("lesson.nextDrill")}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={useBuiltinTexts}
-                class="rounded-control border border-border bg-surface px-4 py-2 text-sm font-medium text-text transition-colors duration-150 ease-out hover:bg-surface-2"
-              >
-                {t("custom.useBuiltin")}
-              </button>
-            )}
-
-            {/* A shareable PNG of this run, painted locally in the browser. */}
-            <ShareResult
-              label={t("results.share")}
-              data={{
-                wpm: stats.wpm,
-                kpm: stats.kpm,
-                accuracy: stats.accuracy,
-                consistency: consistency(finalSamples),
-                elapsedMs: stats.elapsedMs,
-                testType: testTypeOf(model),
-                mistakes: mistakes.map((mistake) => ({
-                  target: mistake.target,
-                  expected: mistake.expected ?? "",
-                  typed: mistake.actual ?? "",
-                })),
-                lang,
-                numerals,
-              }}
-            />
-          </div>
-        </section>
+        <PracticeResults
+          lang={lang}
+          numerals={numerals}
+          stats={stats}
+          finalSamples={finalSamples}
+          failReason={failReason}
+          previousBest={previousBest}
+          passAccuracy={lesson === undefined ? null : lesson.passAccuracy}
+          mistakes={mistakes}
+          committed={session.committed}
+          wordHistory={wordHistory}
+          isCustomRun={customRun !== null}
+          testType={testTypeOf(model)}
+          onRestart={restart}
+          onNext={nextText}
+          onUseBuiltin={useBuiltinTexts}
+        />
       )}
 
-      <p
-        data-tk-chrome
-        class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
-      >
+      <p data-tk-chrome class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {quickRestart !== "off" && (
           <span>
             <kbd class="keycap">

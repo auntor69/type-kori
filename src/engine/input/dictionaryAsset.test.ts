@@ -43,11 +43,12 @@ const options = { grammar, compiled, dictionary };
 const ruledOnly = (roman: string) => transliterate(roman, { grammar, compiled });
 
 describe("the shipped word list", () => {
-  it("is a correction list, not the whole word list", () => {
-    expect(entries.length).toBeGreaterThan(1000);
-    // The full index is megabytes; what ships is a tenth of it. This is the guard
-    // against shipping every spelling by accident.
-    expect(Buffer.byteLength(asset, "utf8")).toBeLessThan(1024 * 1024);
+  it("is a correction list, not the whole vocabulary", () => {
+    // The index is built from the app's own words and only the corrections ship:
+    // a few dozen spellings, never the whole vocabulary.
+    expect(entries.length).toBeGreaterThan(0);
+    expect(entries.length).toBeLessThan(targetWords().size);
+    expect(Buffer.byteLength(asset, "utf8")).toBeLessThan(64 * 1024);
   });
 
   it("uses one line per spelling, `roman word [word …]`", () => {

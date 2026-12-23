@@ -5,7 +5,11 @@ import { defaultSettings } from "./settings";
 import { getTheme, themeStyleVars } from "./themes";
 
 /** A stand-in for `document.documentElement`: only what applySettings touches. */
-function fakeRoot(): { root: HTMLElement; props: Map<string, string>; data: Record<string, string> } {
+function fakeRoot(): {
+  root: HTMLElement;
+  props: Map<string, string>;
+  data: Record<string, string>;
+} {
   const props = new Map<string, string>();
   const data: Record<string, string> = {};
 

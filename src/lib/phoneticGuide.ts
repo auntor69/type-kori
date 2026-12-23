@@ -14,16 +14,15 @@
  * alphabet or a keyboard.
  */
 
-import { loadGrammar, type PhoneticGrammar, type RuleRow, type VowelRow } from "../engine/input/phonetic";
+import {
+  loadGrammar,
+  type PhoneticGrammar,
+  type RuleRow,
+  type VowelRow,
+} from "../engine/input/phonetic";
 
 export type GuideGroupId =
-  | "vowels"
-  | "consonants"
-  | "marks"
-  | "conjuncts"
-  | "digits"
-  | "punctuation"
-  | "dictionary";
+  "vowels" | "consonants" | "marks" | "conjuncts" | "digits" | "punctuation" | "dictionary";
 
 export interface GuideRow {
   /** The Roman keystrokes to press. */

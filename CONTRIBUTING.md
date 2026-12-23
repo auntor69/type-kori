@@ -31,21 +31,27 @@ bun run dev
 
 - [Bun](https://bun.sh) ≥ 1.4 for development; Node ≥ 22 for the `scripts/`
   helpers.
-- The dev server binds `0.0.0.0` and reads `PORT` (default `4321`).
+- The dev server reads `PORT` (default `4321`). A local run binds `127.0.0.1`;
+  when `PORT` is set it binds all interfaces for the hosted preview.
 
 ## The gates (all of them must pass)
 
 ```sh
 bun run typecheck       # tsc -b --noEmit, TS 7 strict + verbatimModuleSyntax
-bun run test            # 450 unit tests, Vitest
-bun run test:scripts    # the attribution guard's own tests
-bun run validate:text   # content validator (55 items awaiting review is normal)
+bun run lint            # oxlint over src/ and scripts/
+bun run format:check    # Prettier check
+bun run test            # unit tests, Vitest
+bun run test:scripts    # attribution guard, OG generator, service worker
+bun run validate:text   # content validator (78 items awaiting review is normal)
+bun run check:dictionary
 bun run check:attribution
 bun run build           # must produce a clean static build
+bun run test:a11y       # axe over every built page (after build)
 ```
 
-CI runs exactly these on every push and PR. A PR that fails any gate is not
-reviewable.
+CI runs all of these on every push and PR, plus the layout and hydration check
+(`scripts/verify-layout.mjs`) against the built site. A PR that fails any gate
+is not reviewable.
 
 ## How to work
 

@@ -112,7 +112,9 @@ export function buildVocabulary(difficulty: Difficulty | "all"): string[] {
   if (cached !== undefined) return cached;
 
   const texts =
-    difficulty === "all" ? practiceTexts : practiceTexts.filter((text) => text.difficulty === difficulty);
+    difficulty === "all"
+      ? practiceTexts
+      : practiceTexts.filter((text) => text.difficulty === difficulty);
 
   const words: string[] = [];
   for (const text of texts) words.push(...wordsOf(text));
@@ -154,15 +156,7 @@ export function extendStream(
 
 /** What kind of test produced a run, as stored on the run record. */
 export type TestTypeKind =
-  | "time"
-  | "words"
-  | "endless"
-  | "lesson"
-  | "custom"
-  | "weak"
-  | "adaptive"
-  | "daily"
-  | "unknown";
+  "time" | "words" | "endless" | "lesson" | "custom" | "weak" | "adaptive" | "daily" | "unknown";
 
 export interface ParsedTestType {
   kind: TestTypeKind;
@@ -244,7 +238,8 @@ export function createRun(options: RunOptions): RunModel {
     funbox = "none",
   } = options;
 
-  const text = pickText(pool, { difficulty, exclude: [...history], rng: createRng(seed) }) ?? pool[0];
+  const text =
+    pickText(pool, { difficulty, exclude: [...history], rng: createRng(seed) }) ?? pool[0];
   const nextHistory = [...history, text.id].slice(-HISTORY_LIMIT);
 
   if (infinite && vocabulary !== undefined && vocabulary.length > 0) {

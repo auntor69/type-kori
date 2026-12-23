@@ -4,9 +4,9 @@
  * The trainer's own targets are the one word set that must stay typeable: if the
  * phonetic engine cannot produce a target's Bangla from any Roman spelling, the
  * drill is impossible and the site is asking for something its own tool cannot
- * do. So the word list the engine consults treats these as words whether or not
- * it has ever heard of them (see `scripts/build-dictionary.ts`), and the shipped
- * index is held to it by a test.
+ * do. The correction index the engine consults is built from these words (see
+ * `scripts/build-dictionary.ts`) — there is no third-party word list — and the
+ * shipped index is held to them by a test.
  *
  * A token can carry sentence punctuation (`কথা।`), which is not part of the word,
  * so a trailing run of anything outside the Bengali block is trimmed. Only the

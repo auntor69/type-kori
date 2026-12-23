@@ -37,15 +37,17 @@
   --pending: light-dark(#a4abb3, #646669);
   --accent-soft: light-dark(#e7f2ed, #3a3c40);
   --overlay: light-dark(rgb(26 29 32 / 0.45), rgb(0 0 0 / 0.6));
-  --shadow-soft: 0 1px 2px light-dark(rgb(16 24 32 / 0.05), rgb(0 0 0 / 0.4)),
+  --shadow-soft:
+    0 1px 2px light-dark(rgb(16 24 32 / 0.05), rgb(0 0 0 / 0.4)),
     0 12px 32px -20px light-dark(rgb(16 24 32 / 0.25), rgb(0 0 0 / 0.8));
 
   /* Type stacks. Latin first everywhere: the browser falls back to the
      Bengali face for Bengali code points, so mixed text needs no wrapper. */
-  --stack-latin: "Inter Variable", "Noto Sans Bengali Variable", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", sans-serif;
-  --stack-bangla: "Noto Sans Bengali Variable", "Inter Variable", ui-sans-serif, system-ui,
-    sans-serif;
+  --stack-latin:
+    "Inter Variable", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --stack-bangla:
+    "Noto Sans Bengali Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* The typing area size is driven by the font-size setting (20–48px).
      The generous leading and word gap belong to the fluid layout. */

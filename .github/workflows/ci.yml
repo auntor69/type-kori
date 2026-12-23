@@ -38,6 +38,12 @@ jobs:
       - name: Type check
         run: bun run typecheck
 
+      - name: Lint
+        run: bun run lint
+
+      - name: Format check
+        run: bun run format:check
+
       - name: Unit tests
         run: bun run test
 
@@ -73,3 +79,41 @@ jobs:
       # not an intention: a violation fails the job.
       - name: Accessibility check (axe over every built page)
         run: bun run test:a11y
+
+      # The layout and hydration check drives a real browser against the built
+      # site: the typing block sits in the first viewport, the engine stays off
+      # the load path, a run typed while it loads still finishes, and long pages
+      # still scroll. Chromium is enough for this; the cross-browser pass is a
+      # separate hand check.
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      # The preview server writes to a log file, not to the job's output, so a
+      # server that keeps a pipe open cannot hold the step. The trap kills it on
+      # every exit path, and the readiness loop fails the step if the server
+      # never answers instead of letting the browser error speak for it.
+      - name: Layout and hydration check
+        run: |
+          LOG="$RUNNER_TEMP/preview.log"
+          bun run preview -- --host 127.0.0.1 --port 4321 > "$LOG" 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" 2>/dev/null || true; wait "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4321/ >/dev/null 2>&1; then
+              READY=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then
+            echo "preview server did not start:"
+            cat "$LOG" || true
+            exit 1
+          fi
+          bun run verify:layout http://127.0.0.1:4321
+          if [ "$?" -ne 0 ]; then
+            echo "layout check failed; preview log:"
+            cat "$LOG" || true
+            exit 1
+          fi

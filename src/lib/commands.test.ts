@@ -41,9 +41,21 @@ describe("parseCommand", () => {
   });
 
   it("parses a theme, including a flag theme", () => {
-    expect(parseCommand("theme dracula")).toEqual({ kind: "setting", name: "theme", theme: "dracula" });
-    expect(parseCommand("theme flag-bd")).toEqual({ kind: "setting", name: "theme", theme: "flag-bd" });
-    expect(parseCommand("theme system")).toEqual({ kind: "setting", name: "theme", theme: "system" });
+    expect(parseCommand("theme dracula")).toEqual({
+      kind: "setting",
+      name: "theme",
+      theme: "dracula",
+    });
+    expect(parseCommand("theme flag-bd")).toEqual({
+      kind: "setting",
+      name: "theme",
+      theme: "flag-bd",
+    });
+    expect(parseCommand("theme system")).toEqual({
+      kind: "setting",
+      name: "theme",
+      theme: "system",
+    });
     expect(parseCommand("theme not-a-theme")).toBeNull();
   });
 
@@ -107,7 +119,11 @@ describe("parseCommand", () => {
     expect(parseCommand("volume 40")).toEqual({ kind: "setting", name: "volume", volume: 40 });
     expect(parseCommand("volume 400")).toBeNull();
     expect(parseCommand("sound both")).toEqual({ kind: "setting", name: "sound", sound: "both" });
-    expect(parseCommand("caret underline")).toEqual({ kind: "setting", name: "caret", caret: "underline" });
+    expect(parseCommand("caret underline")).toEqual({
+      kind: "setting",
+      name: "caret",
+      caret: "underline",
+    });
     expect(parseCommand("numerals bengali")).toEqual({
       kind: "setting",
       name: "numerals",

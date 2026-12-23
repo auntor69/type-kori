@@ -238,11 +238,7 @@ export function transliterate(roman: string, options: TransliterateOptions = {})
  * The rule table applied to one buffer, with no dictionary step: the part of the
  * conversion that has nothing to consult but the grammar.
  */
-function rulesOnly(
-  roman: string,
-  grammar: PhoneticGrammar,
-  compiled: CompiledRule[],
-): string {
+function rulesOnly(roman: string, grammar: PhoneticGrammar, compiled: CompiledRule[]): string {
   let output = "";
   let previous: "none" | "consonant" | "other" = "none";
   let index = 0;
@@ -292,9 +288,7 @@ export function isBanglaCharacter(text: string): boolean {
   );
 }
 
-export function createPhoneticEngine(
-  options: TransliterateOptions = {},
-): PhoneticEngine {
+export function createPhoneticEngine(options: TransliterateOptions = {}): PhoneticEngine {
   const grammar = options.grammar ?? loadGrammar();
   const compiled = options.compiled ?? compileRules(grammar);
   let buffer = "";

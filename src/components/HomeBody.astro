@@ -15,12 +15,10 @@ const copy = homeCopy[lang];
      No max-width here: the typing area stretches edge-to-edge like monkeytype,
      and the whole block sits centred in the viewport so wide screens do not
      leave a dead band at the bottom. -->
-<section
-  class="flex w-full flex-1 flex-col justify-center px-4 pt-4 pb-10 sm:px-6"
->
+<section class="flex w-full flex-1 flex-col justify-center px-4 pt-4 pb-10 sm:px-6">
   <h1 class="font-bangla text-center text-lg font-medium text-muted">{copy.h1}</h1>
 
   <div class="mt-8">
-    <PracticeIsland lang={lang} seed={1} />
+    <PracticeIsland lang={lang} live />
   </div>
 </section>

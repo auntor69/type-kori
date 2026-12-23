@@ -111,7 +111,11 @@ export const flagCountries: readonly FlagCountry[] = [
   { code: "cm", name: "Cameroon", colors: ["#007a5e", "#ce1126", "#fcd116"] },
   { code: "ca", name: "Canada", colors: ["#d80621", "#ffffff"] },
   { code: "cv", name: "Cabo Verde", colors: ["#003893", "#ffffff", "#cf2027", "#f7d116"] },
-  { code: "cf", name: "Central African Republic", colors: ["#003082", "#289728", "#ffce00", "#d21034", "#ffffff"] },
+  {
+    code: "cf",
+    name: "Central African Republic",
+    colors: ["#003082", "#289728", "#ffce00", "#d21034", "#ffffff"],
+  },
   { code: "td", name: "Chad", colors: ["#002664", "#c60c30", "#fecb00"] },
   { code: "cl", name: "Chile", colors: ["#0039a6", "#ffffff", "#d52b1e"] },
   { code: "cn", name: "China", colors: ["#de2910", "#ffde00"] },
@@ -197,7 +201,11 @@ export const flagCountries: readonly FlagCountry[] = [
   { code: "mn", name: "Mongolia", colors: ["#c4272e", "#0066b3", "#f9cf02"] },
   { code: "me", name: "Montenegro", colors: ["#c40308", "#d4af3a", "#1c1c1c"] },
   { code: "ma", name: "Morocco", colors: ["#c1272d", "#006233"] },
-  { code: "mz", name: "Mozambique", colors: ["#009739", "#000000", "#fce100", "#d21034", "#ffffff"] },
+  {
+    code: "mz",
+    name: "Mozambique",
+    colors: ["#009739", "#000000", "#fce100", "#d21034", "#ffffff"],
+  },
   { code: "mm", name: "Myanmar", colors: ["#fecb00", "#34b233", "#ea2839", "#ffffff"] },
   { code: "na", name: "Namibia", colors: ["#003580", "#009543", "#d21034", "#ffffff", "#ffce00"] },
   { code: "nr", name: "Nauru", colors: ["#002170", "#ffffff", "#ffb20f"] },
@@ -224,24 +232,48 @@ export const flagCountries: readonly FlagCountry[] = [
   { code: "ro", name: "Romania", colors: ["#002b7f", "#fcd116", "#ce1126"] },
   { code: "ru", name: "Russia", colors: ["#ffffff", "#0039a6", "#d52b1e"] },
   { code: "rw", name: "Rwanda", colors: ["#00a1de", "#fad201", "#20603d"] },
-  { code: "kn", name: "Saint Kitts and Nevis", colors: ["#009e60", "#fcd116", "#000000", "#ce1126"] },
+  {
+    code: "kn",
+    name: "Saint Kitts and Nevis",
+    colors: ["#009e60", "#fcd116", "#000000", "#ce1126"],
+  },
   { code: "lc", name: "Saint Lucia", colors: ["#66ccff", "#ffffff", "#000000", "#fcd116"] },
-  { code: "vc", name: "Saint Vincent and the Grenadines", colors: ["#009e60", "#fcd116", "#002674", "#ffffff"] },
+  {
+    code: "vc",
+    name: "Saint Vincent and the Grenadines",
+    colors: ["#009e60", "#fcd116", "#002674", "#ffffff"],
+  },
   { code: "ws", name: "Samoa", colors: ["#ce1126", "#ffffff", "#002b7f"] },
   { code: "sm", name: "San Marino", colors: ["#5eb6e4", "#ffffff"] },
-  { code: "st", name: "São Tomé and Príncipe", colors: ["#12ad2b", "#ffce00", "#d21034", "#000000"] },
+  {
+    code: "st",
+    name: "São Tomé and Príncipe",
+    colors: ["#12ad2b", "#ffce00", "#d21034", "#000000"],
+  },
   { code: "sa", name: "Saudi Arabia", colors: ["#006c35", "#ffffff"] },
   { code: "sn", name: "Senegal", colors: ["#00853f", "#fdef42", "#e31b23"] },
   { code: "rs", name: "Serbia", colors: ["#c6363c", "#0c4076", "#ffffff"] },
-  { code: "sc", name: "Seychelles", colors: ["#003f87", "#fcd856", "#d62828", "#007a3d", "#ffffff"] },
+  {
+    code: "sc",
+    name: "Seychelles",
+    colors: ["#003f87", "#fcd856", "#d62828", "#007a3d", "#ffffff"],
+  },
   { code: "sl", name: "Sierra Leone", colors: ["#1eb53a", "#ffffff", "#0072c6"] },
   { code: "sg", name: "Singapore", colors: ["#ef3340", "#ffffff"] },
   { code: "sk", name: "Slovakia", colors: ["#ffffff", "#0b4ea2", "#ee1c25"] },
   { code: "si", name: "Slovenia", colors: ["#ffffff", "#005da4", "#ed1c24"] },
   { code: "sb", name: "Solomon Islands", colors: ["#0051ba", "#215b33", "#fcd116", "#ffffff"] },
   { code: "so", name: "Somalia", colors: ["#4189dd", "#ffffff"] },
-  { code: "za", name: "South Africa", colors: ["#007a4d", "#ffb612", "#de3831", "#002395", "#000000"] },
-  { code: "ss", name: "South Sudan", colors: ["#000000", "#da121a", "#ffffff", "#0f47af", "#078930"] },
+  {
+    code: "za",
+    name: "South Africa",
+    colors: ["#007a4d", "#ffb612", "#de3831", "#002395", "#000000"],
+  },
+  {
+    code: "ss",
+    name: "South Sudan",
+    colors: ["#000000", "#da121a", "#ffffff", "#0f47af", "#078930"],
+  },
   { code: "es", name: "Spain", colors: ["#aa151b", "#f1bf00"] },
   { code: "lk", name: "Sri Lanka", colors: ["#8d153a", "#ff7900", "#00534e", "#ffb700"] },
   { code: "sd", name: "Sudan", colors: ["#d21034", "#ffffff", "#000000", "#007229"] },
@@ -263,7 +295,11 @@ export const flagCountries: readonly FlagCountry[] = [
   { code: "tv", name: "Tuvalu", colors: ["#00247d", "#ffffff", "#fcd116"] },
   { code: "ug", name: "Uganda", colors: ["#000000", "#fcdc04", "#d90000", "#ffffff"] },
   { code: "ua", name: "Ukraine", colors: ["#005bbb", "#ffd500"] },
-  { code: "ae", name: "United Arab Emirates", colors: ["#00732f", "#ffffff", "#000000", "#ff0000"] },
+  {
+    code: "ae",
+    name: "United Arab Emirates",
+    colors: ["#00732f", "#ffffff", "#000000", "#ff0000"],
+  },
   { code: "gb", name: "United Kingdom", colors: ["#012169", "#ffffff", "#c8102e"] },
   { code: "us", name: "United States", colors: ["#3c3b6e", "#ffffff", "#b22234"] },
   { code: "uy", name: "Uruguay", colors: ["#ffffff", "#0038a8", "#fcd116"] },
@@ -288,7 +324,7 @@ export function flagEmoji(code: string): string {
 
 export function flagThemeId(code: string): string {
   return `flag-${code.toLowerCase()}`;
-}/**
+} /**
  * A text colour that clears `ratio` against `bg` while keeping `hue`'s hue.
  *
  * A colour that already clears the ratio is kept exactly as it is — that is
@@ -388,10 +424,7 @@ function accentColor(colors: readonly string[], field: string, bg: string, dark:
   // so Germany's black field takes gold over red and not whichever came first.
   const ranked = [...colors]
     .filter(usable)
-    .sort(
-      (a, b) =>
-        saturation(b) - saturation(a) || hueDistance(b, field) - hueDistance(a, field),
-    );
+    .sort((a, b) => saturation(b) - saturation(a) || hueDistance(b, field) - hueDistance(a, field));
   const source = ranked[0] ?? vividOf(colors) ?? field;
   return ensureContrastToward(source, bg, FLAG_SOFT_CONTRAST, dark ? "light" : "dark");
 }
@@ -441,9 +474,10 @@ export function flagTheme(country: FlagCountry): ThemeDef {
     wrong,
     // The accent is a background for buttons, so the text on top of it is
     // whichever pole reads better on the accent itself.
-    onAccent: contrastRatio(accent, "#ffffff") >= contrastRatio(accent, ON_ACCENT_DARK)
-      ? "#ffffff"
-      : ON_ACCENT_DARK,
+    onAccent:
+      contrastRatio(accent, "#ffffff") >= contrastRatio(accent, ON_ACCENT_DARK)
+        ? "#ffffff"
+        : ON_ACCENT_DARK,
   };
 }
 

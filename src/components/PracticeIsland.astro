@@ -8,22 +8,24 @@ interface Props {
   seed?: number;
   /** Lesson mode: a fixed drill set with a pass criterion instead of a timed test. */
   lesson?: LessonRun;
+  /** Free practice: draw a fresh random first run in the browser on every visit. */
+  live?: boolean;
 }
 
-const { lang, seed, lesson } = Astro.props;
+const { lang, seed, lesson, live = false } = Astro.props;
 // The props travel with the markup, so the deferred loader hydrates with the
 // exact values the server rendered — hydration is a re-attach, not a re-render.
-const islandProps = JSON.stringify({ lang, seed, lesson });
+const islandProps = JSON.stringify({ lang, seed, lesson, live });
 ---
 
-<!-- The practice island, loaded on the first interaction instead of on page
-     load: the server-rendered words *are* the page, and the engine that types
-     them joins at the first key, tap or focus. Measured on the built site, the
-     engine's modules are the whole of the mobile blocking time, so keeping
-     them off the load path is what makes the page fast; the loader replays
-     keystrokes pressed while they load, so nothing typed is lost. -->
+<!-- The practice island. On the home page (`live`) the first words are drawn in
+     the browser with a fresh random seed on every visit, so the island hydrates
+     as the page loads; a lesson drill is a fixed target and keeps its
+     server-rendered words, so its engine still joins at the first key, tap or
+     focus. The loader replays keystrokes pressed while the engine loads, so
+     nothing typed is lost. -->
 <div data-tk-practice={islandProps}>
-  <Practice lang={lang} seed={seed} lesson={lesson} />
+  <Practice lang={lang} seed={seed} lesson={lesson} live={live} />
 </div>
 
 <script>
@@ -37,10 +39,11 @@ const islandProps = JSON.stringify({ lang, seed, lesson });
       props,
       load: () => import("./Practice.tsx"),
       readyEvent: PRACTICE_READY_EVENT,
-      // A share link carries its run in the query string (`?daily=…`,
-      // `?mistakes=1`, a preset); opening one must show that run at once
-      // rather than waiting for the first keystroke.
-      immediate: window.location.search.length > 1,
+      // Live practice draws random words, so it must run as the page loads; a
+      // share link carries its run in the query string (`?daily=…`, `?mistakes=1`,
+      // a preset) and must show that run at once. A lesson drill loads on the
+      // first interaction.
+      immediate: Boolean(props.live) || window.location.search.length > 1,
     });
   }
 </script>

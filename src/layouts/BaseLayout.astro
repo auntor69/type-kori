@@ -90,10 +90,7 @@ const themeBootstrap = `(function(){
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <!-- Search Console ownership. The token is public by design: it is meant to
          be readable in the page source, and on its own it grants nothing. -->
-    <meta
-      name="google-site-verification"
-      content="JD-kaOLLoHJwchnc3UB7ykINOTfywIJcgVri6H-CR-Q"
-    />
+    <meta name="google-site-verification" content="JD-kaOLLoHJwchnc3UB7ykINOTfywIJcgVri6H-CR-Q" />
     <link rel="canonical" href={canonical} />
 
     <link rel="alternate" hreflang="bn" href={banglaUrl} />
@@ -165,14 +162,54 @@ const themeBootstrap = `(function(){
       data-tk-chrome
       class="mx-auto flex w-full max-w-[960px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 pb-1 pt-4 text-xs text-muted"
     >
-      <a href={localizePath("/lessons", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.lessons")}</a>
-      <a href={localizePath("/guides", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.guides")}</a>
-      <a href={localizePath("/keyboard", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.keyboard")}</a>
-      <a href={localizePath("/game", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.game")}</a>
-      <a href={localizePath("/faq", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.faq")}</a>
-      <a href={localizePath("/about", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.about")}</a>
-      <a href={localizePath("/progress", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.progress")}</a>
-      <a href={localizePath("/privacy", lang)} class="transition-colors duration-150 ease-out hover:text-text">{t("nav.privacy")}</a>
+      <a
+        href={localizePath("/lessons", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.lessons")}
+      </a>
+      <a
+        href={localizePath("/guides", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.guides")}
+      </a>
+      <a
+        href={localizePath("/keyboard", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.keyboard")}
+      </a>
+      <a
+        href={localizePath("/game", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.game")}
+      </a>
+      <a
+        href={localizePath("/faq", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.faq")}
+      </a>
+      <a
+        href={localizePath("/about", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.about")}
+      </a>
+      <a
+        href={localizePath("/progress", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.progress")}
+      </a>
+      <a
+        href={localizePath("/privacy", lang)}
+        class="transition-colors duration-150 ease-out hover:text-text"
+      >
+        {t("nav.privacy")}
+      </a>
     </nav>
 
     <!--

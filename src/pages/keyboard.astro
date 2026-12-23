@@ -55,99 +55,91 @@ const pageSchema = {
     title={t("keyboard.title")}
     description={t("keyboard.description")}
     reviewNote={t("content.reviewNote")}
-    crumbs={[
-      { label: t("nav.home"), href: localizePath("/", lang) },
-      { label: t("nav.keyboard") },
-    ]}
+    crumbs={[{ label: t("nav.home"), href: localizePath("/", lang) }, { label: t("nav.keyboard") }]}
   >
     <section>
       <h2 class="text-xl font-semibold text-text">{t("keyboard.how.title")}</h2>
       <ul class="mt-4 space-y-3">
-        {
-          howKeys.map((key) => (
-            <li class="flex gap-2 text-base leading-relaxed text-muted">
-              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <span>{t(`keyboard.how.${key}`)}</span>
-            </li>
-          ))
-        }
+        {howKeys.map((key) => (
+          <li class="flex gap-2 text-base leading-relaxed text-muted">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span>{t(`keyboard.how.${key}`)}</span>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section>
       <h2 class="text-xl font-semibold text-text">{t("keyboard.sheet.title")}</h2>
       <p class="mt-2 text-sm text-muted">
-        {totals.rows} {t("keyboard.rows")} · {totals.reviewed}
-        {" "}{t("keyboard.status.reviewed")} · {totals.pending}
-        {" "}{t("keyboard.status.pending")}
+        {totals.rows} {t("keyboard.rows")} · {totals.reviewed} {t("keyboard.status.reviewed")} ·{" "}
+        {totals.pending} {t("keyboard.status.pending")}
       </p>
 
-      {
-        groups.map((group) => (
-          <div class="mt-6">
-            <h3 class="text-lg font-semibold text-text">
-              {t(`keyboard.group.${group.id}`)}
-              <span class="ms-2 text-xs font-normal text-muted">
-                {group.rows.length} {t("keyboard.rows")}
-              </span>
-            </h3>
+      {groups.map((group) => (
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold text-text">
+            {t(`keyboard.group.${group.id}`)}
+            <span class="ms-2 text-xs font-normal text-muted">
+              {group.rows.length} {t("keyboard.rows")}
+            </span>
+          </h3>
 
-            <div class="mt-3 overflow-x-auto rounded-card border border-border">
-              <table class="w-full border-collapse text-sm">
-                <caption class="sr-only">{t(`keyboard.group.${group.id}`)}</caption>
-                <thead>
-                  <tr class="bg-surface-2">
+          <div class="mt-3 overflow-x-auto rounded-card border border-border">
+            <table class="w-full border-collapse text-sm">
+              <caption class="sr-only">{t(`keyboard.group.${group.id}`)}</caption>
+              <thead>
+                <tr class="bg-surface-2">
+                  <th
+                    scope="col"
+                    class="border-b border-border px-4 py-2 text-start text-xs font-medium text-muted"
+                  >
+                    {t("keyboard.column.latin")}
+                  </th>
+                  <th
+                    scope="col"
+                    class="border-b border-border px-4 py-2 text-start text-xs font-medium text-muted"
+                  >
+                    {t("keyboard.column.result")}
+                  </th>
+                  {group.id === "vowels" && (
                     <th
                       scope="col"
                       class="border-b border-border px-4 py-2 text-start text-xs font-medium text-muted"
                     >
-                      {t("keyboard.column.latin")}
+                      {t("keyboard.column.sign")}
                     </th>
-                    <th
-                      scope="col"
-                      class="border-b border-border px-4 py-2 text-start text-xs font-medium text-muted"
-                    >
-                      {t("keyboard.column.result")}
-                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody>
+                {group.rows.map((row) => (
+                  <tr>
+                    <td class="border-b border-border px-4 py-1.5">
+                      <kbd class="keycap font-mono">{row.latin}</kbd>
+                    </td>
+                    <td class="border-b border-border px-4 py-1.5">
+                      <span lang="bn" class="font-bangla text-base text-text">
+                        {row.bangla}
+                      </span>
+                      {!guideRowMatchesEngine(row, transliterate) && (
+                        <span class="ms-2 text-xs text-muted">{t("keyboard.mismatch")}</span>
+                      )}
+                    </td>
                     {group.id === "vowels" && (
-                      <th
-                        scope="col"
-                        class="border-b border-border px-4 py-2 text-start text-xs font-medium text-muted"
-                      >
-                        {t("keyboard.column.sign")}
-                      </th>
+                      <td class="border-b border-border px-4 py-1.5">
+                        <span lang="bn" class="font-bangla text-base text-muted">
+                          {row.sign ?? "—"}
+                        </span>
+                      </td>
                     )}
                   </tr>
-                </thead>
-                <tbody>
-                  {group.rows.map((row) => (
-                    <tr>
-                      <td class="border-b border-border px-4 py-1.5">
-                        <kbd class="keycap font-mono">{row.latin}</kbd>
-                      </td>
-                      <td class="border-b border-border px-4 py-1.5">
-                        <span lang="bn" class="font-bangla text-base text-text">
-                          {row.bangla}
-                        </span>
-                        {!guideRowMatchesEngine(row, transliterate) && (
-                          <span class="ms-2 text-xs text-muted">{t("keyboard.mismatch")}</span>
-                        )}
-                      </td>
-                      {group.id === "vowels" && (
-                        <td class="border-b border-border px-4 py-1.5">
-                          <span lang="bn" class="font-bangla text-base text-muted">
-                            {row.sign ?? "—"}
-                          </span>
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </section>
 
     <section>

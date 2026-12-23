@@ -54,7 +54,12 @@ describe("buildMistakeText", () => {
   });
 
   it("weighs the drill toward the word missed most", () => {
-    const text = buildMistakeText([run(1, ["কষ্ট"]), run(2, ["কষ্ট"]), run(3, ["কষ্ট"]), run(4, ["জ্ঞান"])]);
+    const text = buildMistakeText([
+      run(1, ["কষ্ট"]),
+      run(2, ["কষ্ট"]),
+      run(3, ["কষ্ট"]),
+      run(4, ["জ্ঞান"]),
+    ]);
     expect(text).not.toBeNull();
 
     const words = text?.text.split(" ") ?? [];

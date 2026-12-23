@@ -19,7 +19,10 @@ import {
 
 const QUEUE = ["কেমন", "আছ", "ভালো", "স্কুল", "জ্ঞান", "বাংলা"];
 
-function game(level: "easy" | "normal" | "hard" = "easy", queue: readonly string[] = QUEUE): GameState {
+function game(
+  level: "easy" | "normal" | "hard" = "easy",
+  queue: readonly string[] = QUEUE,
+): GameState {
   return createGame({ level, queue, now: 1_000 });
 }
 
@@ -216,7 +219,9 @@ describe("the clock", () => {
       const walk = Array.from({ length: lanes }, (_, index) => laneFor(index, lanes));
       expect(new Set(walk).size, `lanes ${lanes}`).toBe(lanes);
       for (let index = 1; index < 20; index += 1) {
-        expect(laneFor(index, lanes), `lanes ${lanes} at ${index}`).not.toBe(laneFor(index - 1, lanes));
+        expect(laneFor(index, lanes), `lanes ${lanes} at ${index}`).not.toBe(
+          laneFor(index - 1, lanes),
+        );
       }
     }
     expect(laneFor(0, 1)).toBe(0);

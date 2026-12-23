@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { renderProgress } from "../compare";
-import { createSession, reduce, sessionStats, type SessionEvent, type SessionState } from "../session";
+import { createSession, reduce, sessionStats, type SessionState } from "../session";
 import { wordsOf } from "../text/provider";
 import { createPhoneticEngine, type PhoneticEngine } from "./phonetic";
 import type { EngineAction } from "./types";
@@ -129,7 +129,11 @@ describe("built-in mode end to end", () => {
 
   it("counts keystrokes as key presses, not code points", () => {
     const engine = createPhoneticEngine();
-    const state = typeKeys(engine, createSession({ targetWords: wordsOf(sentence) }), "ami".split(""));
+    const state = typeKeys(
+      engine,
+      createSession({ targetWords: wordsOf(sentence) }),
+      "ami".split(""),
+    );
 
     expect(state.keystrokes).toBe(3);
     expect(state.startedAt).toBe(1_100);
@@ -143,7 +147,11 @@ describe("built-in mode end to end", () => {
 
   it("never claims the user is on the wrong keyboard in this mode", () => {
     const engine = createPhoneticEngine();
-    const state = typeKeys(engine, createSession({ targetWords: wordsOf(sentence) }), "ami".split(""));
+    const state = typeKeys(
+      engine,
+      createSession({ targetWords: wordsOf(sentence) }),
+      "ami".split(""),
+    );
 
     expect(state.warning).toBeNull();
   });

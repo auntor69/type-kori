@@ -96,7 +96,9 @@ function escapeXml(text) {
  * clusters) than for Latin.
  */
 export function wrapTitle(title, maxChars = 26, lines = 2) {
-  const words = String(title ?? "").split(/\s+/).filter(Boolean);
+  const words = String(title ?? "")
+    .split(/\s+/)
+    .filter(Boolean);
   const out = [];
   let current = "";
 
@@ -245,7 +247,10 @@ export function collectPages(distDir) {
       const html = readFileSync(path, "utf8");
       const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "Type Kori";
       const lang = /<html[^>]*\blang="([^"]+)"/.exec(html)?.[1] === "en" ? "en" : "bn";
-      const url = `/${relative(distDir, path).split(/[\\/]/).join(posix.sep).replace(/index\.html$/, "")}`;
+      const url = `/${relative(distDir, path)
+        .split(/[\\/]/)
+        .join(posix.sep)
+        .replace(/index\.html$/, "")}`;
 
       pages.push({
         url,

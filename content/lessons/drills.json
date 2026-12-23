@@ -1,31 +1,418 @@
 [
-  { "id": "drill-01", "text": "অ আ ই ঈ উ ঊ", "difficulty": "easy", "topic": "warmup", "source": "original", "reviewed": false },
-  { "id": "drill-02", "text": "এ ঐ ও ঔ অ আ ই ঈ", "difficulty": "easy", "topic": "warmup", "source": "original", "reviewed": false },
-  { "id": "drill-03", "text": "অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ", "difficulty": "easy", "topic": "vowels", "source": "original", "reviewed": false },
-  { "id": "drill-04", "text": "আমি তুমি আমরা আমাদের তোমার", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-05", "text": "আমার নাম আমি বাংলা লিখি", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-06", "text": "ক খ গ ঘ ঙ ক খ গ ঘ ঙ", "difficulty": "easy", "topic": "consonants", "source": "original", "reviewed": false },
-  { "id": "drill-07", "text": "কখ গঘ ঙক খগ ঘঙ কখ গঘ", "difficulty": "easy", "topic": "consonants", "source": "original", "reviewed": false },
-  { "id": "drill-08", "text": "কাজ ঘর গান খবর গল্প কথা", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-09", "text": "চ ছ জ ঝ ট ঠ ড ঢ ত থ দ ধ ন", "difficulty": "easy", "topic": "consonants", "source": "original", "reviewed": false },
-  { "id": "drill-10", "text": "চা ছবি জল ঝড় টাকা ঠিক ডাক ঢাকা তিন থালা দই ধান নদী", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-11", "text": "চাচা ছোট জামা ঝুড়ি টুপি ঠোঁট ডাল তারা", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-12", "text": "প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য়", "difficulty": "easy", "topic": "consonants", "source": "original", "reviewed": false },
-  { "id": "drill-13", "text": "পানি ফুল বই ভালো মা যত রাত লাল শব্দ ষাট সকাল হাত বড় ভাই", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-14", "text": "বাংলা ভাষা মানুষ শিক্ষা হিসাব সংসার", "difficulty": "medium", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-15", "text": "কা কি কী কু কূ কৃ কে কৈ কো কৌ", "difficulty": "easy", "topic": "vowel-signs", "source": "original", "reviewed": false },
-  { "id": "drill-16", "text": "কা কি কু কে কো কা কি কু কে কো", "difficulty": "easy", "topic": "vowel-signs", "source": "original", "reviewed": false },
-  { "id": "drill-17", "text": "মা বাবা ভাই বোন মেয়ে ছেলে নানি দাদা", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-18", "text": "কাঁ কং কঃ কাৎ কাঁ কং কঃ", "difficulty": "easy", "topic": "marks", "source": "original", "reviewed": false },
-  { "id": "drill-19", "text": "চাঁদ তারা আকাশ রং ধনু", "difficulty": "easy", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-20", "text": "দুঃখ উৎসব সংসার বাংলা বাঙালি", "difficulty": "medium", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-21", "text": "ক্ষ স্ত ন্দ ত্র জ্ঞ প্র ক্র", "difficulty": "medium", "topic": "conjuncts", "source": "original", "reviewed": false },
-  { "id": "drill-22", "text": "ক্ষতি স্তব্ধ নন্দন ত্রিশ জ্ঞান প্রথম ক্রম", "difficulty": "medium", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-23", "text": "শিক্ষা বন্ধু কষ্ট পুত্র পাত্র", "difficulty": "medium", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-24", "text": "র্ক র্ত র্ন র্প র্ব র্ম র্য র্থ", "difficulty": "hard", "topic": "conjuncts", "source": "original", "reviewed": false },
-  { "id": "drill-25", "text": "স্বপ্ন স্নান শক্তি বিদ্যা রাষ্ট্র চিহ্ন", "difficulty": "hard", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-26", "text": "উত্তর সম্পূর্ণ সন্ধ্যা পদ্ধতি ব্যাখ্যা", "difficulty": "hard", "topic": "words", "source": "original", "reviewed": false },
-  { "id": "drill-27", "text": "০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯", "difficulty": "easy", "topic": "numbers", "source": "original", "reviewed": false },
-  { "id": "drill-28", "text": "০১ ২৩ ৪৫ ৬৭ ৮৯ ৯৮ ৭৬ ৫৪ ৩২ ১০", "difficulty": "easy", "topic": "numbers", "source": "original", "reviewed": false },
-  { "id": "drill-29", "text": "আজ ১০ তারিখ। তুমি কেমন আছো? ভালো, ধন্যবাদ।", "difficulty": "medium", "topic": "punctuation", "source": "original", "reviewed": false }
+  {
+    "id": "drill-01",
+    "text": "অ আ ই ঈ উ ঊ",
+    "difficulty": "easy",
+    "topic": "warmup",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-02",
+    "text": "এ ঐ ও ঔ অ আ ই ঈ",
+    "difficulty": "easy",
+    "topic": "warmup",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-03",
+    "text": "অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ",
+    "difficulty": "easy",
+    "topic": "vowels",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-04",
+    "text": "আমি তুমি আমরা আমাদের তোমার",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-05",
+    "text": "আমার নাম আমি বাংলা লিখি",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-06",
+    "text": "ক খ গ ঘ ঙ ক খ গ ঘ ঙ",
+    "difficulty": "easy",
+    "topic": "consonants",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-07",
+    "text": "কখ গঘ ঙক খগ ঘঙ কখ গঘ",
+    "difficulty": "easy",
+    "topic": "consonants",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-08",
+    "text": "কাজ ঘর গান খবর গল্প কথা",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-09",
+    "text": "চ ছ জ ঝ ট ঠ ড ঢ ত থ দ ধ ন",
+    "difficulty": "easy",
+    "topic": "consonants",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-10",
+    "text": "চা ছবি জল ঝড় টাকা ঠিক ডাক ঢাকা তিন থালা দই ধান নদী",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-11",
+    "text": "চাচা ছোট জামা ঝুড়ি টুপি ঠোঁট ডাল তারা",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-12",
+    "text": "প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য়",
+    "difficulty": "easy",
+    "topic": "consonants",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-13",
+    "text": "পানি ফুল বই ভালো মা যত রাত লাল শব্দ ষাট সকাল হাত বড় ভাই",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-14",
+    "text": "বাংলা ভাষা মানুষ শিক্ষা হিসাব সংসার",
+    "difficulty": "medium",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-15",
+    "text": "কা কি কী কু কূ কৃ কে কৈ কো কৌ",
+    "difficulty": "easy",
+    "topic": "vowel-signs",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-16",
+    "text": "কা কি কু কে কো কা কি কু কে কো",
+    "difficulty": "easy",
+    "topic": "vowel-signs",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-17",
+    "text": "মা বাবা ভাই বোন মেয়ে ছেলে নানি দাদা",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-18",
+    "text": "কাঁ কং কঃ কাৎ কাঁ কং কঃ",
+    "difficulty": "easy",
+    "topic": "marks",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-19",
+    "text": "চাঁদ তারা আকাশ রং ধনু",
+    "difficulty": "easy",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-20",
+    "text": "দুঃখ উৎসব সংসার বাংলা বাঙালি",
+    "difficulty": "medium",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-21",
+    "text": "ক্ষ স্ত ন্দ ত্র জ্ঞ প্র ক্র",
+    "difficulty": "medium",
+    "topic": "conjuncts",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-22",
+    "text": "ক্ষতি স্তব্ধ নন্দন ত্রিশ জ্ঞান প্রথম ক্রম",
+    "difficulty": "medium",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-23",
+    "text": "শিক্ষা বন্ধু কষ্ট পুত্র পাত্র",
+    "difficulty": "medium",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-24",
+    "text": "র্ক র্ত র্ন র্প র্ব র্ম র্য র্থ",
+    "difficulty": "hard",
+    "topic": "conjuncts",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-25",
+    "text": "স্বপ্ন স্নান শক্তি বিদ্যা রাষ্ট্র চিহ্ন",
+    "difficulty": "hard",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-26",
+    "text": "উত্তর সম্পূর্ণ সন্ধ্যা পদ্ধতি ব্যাখ্যা",
+    "difficulty": "hard",
+    "topic": "words",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-27",
+    "text": "০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯",
+    "difficulty": "easy",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-28",
+    "text": "০১ ২৩ ৪৫ ৬৭ ৮৯ ৯৮ ৭৬ ৫৪ ৩২ ১০",
+    "difficulty": "easy",
+    "topic": "numbers",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-29",
+    "text": "আজ ১০ তারিখ। তুমি কেমন আছো? ভালো, ধন্যবাদ।",
+    "difficulty": "medium",
+    "topic": "punctuation",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-30",
+    "text": "বাড়ি পানি খাবার রাস্তা সকাল বিকেল রাত ঘুম",
+    "difficulty": "easy",
+    "topic": "everyday",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-31",
+    "text": "ওঠা বসা চলা দৌড়ানো হাসা কাঁদা পড়া লেখা",
+    "difficulty": "easy",
+    "topic": "everyday",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-32",
+    "text": "আজ আমি সকালে উঠে হাঁটতে যাই",
+    "difficulty": "easy",
+    "topic": "everyday",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-33",
+    "text": "রাতে ভালো ঘুম হলে সকালে মন ভালো থাকে",
+    "difficulty": "easy",
+    "topic": "everyday",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-34",
+    "text": "মা বাবা ভাই বোন দাদা দাদি নানা নানী",
+    "difficulty": "easy",
+    "topic": "family",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-35",
+    "text": "ছেলে মেয়ে কাজিন মামা খালা চাচা ফুফু",
+    "difficulty": "easy",
+    "topic": "family",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-36",
+    "text": "আমার বাবা শিক্ষক আর মা চিকিৎসক",
+    "difficulty": "easy",
+    "topic": "family",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-37",
+    "text": "বন্ধুরা মিলে আমরা প্রতিদিন স্কুলে যাই",
+    "difficulty": "easy",
+    "topic": "family",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-38",
+    "text": "দুই কেজি চালের দাম একশো আট টাকা",
+    "difficulty": "medium",
+    "topic": "market",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-39",
+    "text": "বাজারে তাজা সবজি আর মাছ পাওয়া যায়",
+    "difficulty": "medium",
+    "topic": "market",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-40",
+    "text": "আমি দশটি ডিম আর পাঁচটি আপেল কিনেছি",
+    "difficulty": "medium",
+    "topic": "market",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-41",
+    "text": "দোকানদার মোট দাম বলল ২৫০ টাকা",
+    "difficulty": "medium",
+    "topic": "market",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-42",
+    "text": "সকাল সাতটায় আমার ঘুম ভাঙে",
+    "difficulty": "medium",
+    "topic": "time",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-43",
+    "text": "আজ রবিবার কাল সোমবার পরশু মঙ্গলবার",
+    "difficulty": "medium",
+    "topic": "time",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-44",
+    "text": "জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন",
+    "difficulty": "medium",
+    "topic": "time",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-45",
+    "text": "বিকেল পাঁচটায় আমরা মাঠে খেলতে যাই",
+    "difficulty": "medium",
+    "topic": "time",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-46",
+    "text": "প্রতিদিন সকালে পড়া শেষ করে স্কুলে যাই",
+    "difficulty": "medium",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-47",
+    "text": "শিক্ষক ক্লাসে নতুন অধ্যায় পড়িয়ে দেন",
+    "difficulty": "medium",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-48",
+    "text": "অফিসে সকাল নয়টায় কাজ শুরু হয়",
+    "difficulty": "medium",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-49",
+    "text": "সভার জন্য সবাই সময়মতো উপস্থিত হলো",
+    "difficulty": "medium",
+    "topic": "study",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-50",
+    "text": "ভোরের আলো ধীরে ধীরে জানালায় ছড়িয়ে পড়ল। পাখিরা ডাকতে শুরু করল।",
+    "difficulty": "hard",
+    "topic": "paragraph",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-51",
+    "text": "আমাদের গ্রামের পাশ দিয়ে ছোট একটি নদী বয়ে গেছে। বর্ষায় নদীর রূপ বদলে যায়।",
+    "difficulty": "hard",
+    "topic": "paragraph",
+    "source": "original",
+    "reviewed": false
+  },
+  {
+    "id": "drill-52",
+    "text": "পরীক্ষার আগে ভালো করে পড়াশোনা করতে হবে। তবেই ফলাফল ভালো হবে।",
+    "difficulty": "hard",
+    "topic": "paragraph",
+    "source": "original",
+    "reviewed": false
+  }
 ]

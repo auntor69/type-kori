@@ -119,7 +119,10 @@ test("rules are unique and well formed", () => {
 });
 
 test("only the masterplan and this guard are excluded from the file scan", () => {
-  assert.deepEqual([...EXCLUDED_PATHS].sort(), ["docs/MASTERPLAN.md", "scripts/check-attribution.mjs"]);
+  assert.deepEqual([...EXCLUDED_PATHS].sort(), [
+    "docs/MASTERPLAN.md",
+    "scripts/check-attribution.mjs",
+  ]);
 });
 
 test("the repository itself is clean", () => {
@@ -151,7 +154,10 @@ test("the command line interface reports violations and usage errors", () => {
     assert.equal(accepted.status, 0);
 
     assert.equal(spawnSync(process.execPath, [script, "--help"], { encoding: "utf8" }).status, 0);
-    assert.equal(spawnSync(process.execPath, [script, "--nonsense"], { encoding: "utf8" }).status, 2);
+    assert.equal(
+      spawnSync(process.execPath, [script, "--nonsense"], { encoding: "utf8" }).status,
+      2,
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

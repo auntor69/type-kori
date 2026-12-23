@@ -123,9 +123,9 @@ describe("createRun", () => {
     });
 
     expect(numbers.session.target.some((word) => BENGALI_NUMBER.test(word))).toBe(true);
-    expect(
-      numbers.session.target.filter((word) => !BENGALI_NUMBER.test(word)),
-    ).toEqual(plain.session.target.filter((word, index) => index % 4 !== 1));
+    expect(numbers.session.target.filter((word) => !BENGALI_NUMBER.test(word))).toEqual(
+      plain.session.target.filter((word, index) => index % 4 !== 1),
+    );
   });
 
   it("reverses whole clusters for the backwards mode", () => {
@@ -224,7 +224,12 @@ describe("createRun", () => {
   });
 
   it("wires the letter/word strictness into the session it builds", () => {
-    const letter = createRun({ pool: [fixedText()], durationMs: null, seed: 3, stopOnError: "letter" });
+    const letter = createRun({
+      pool: [fixedText()],
+      durationMs: null,
+      seed: 3,
+      stopOnError: "letter",
+    });
     expect(letter.session.stopOnLetter).toBe(true);
     expect(letter.session.stopOnError).toBe(false);
 
@@ -239,8 +244,13 @@ describe("createRun", () => {
 
   it("is deterministic for a seed and varies with it", () => {
     const build = (seed: number) =>
-      createRun({ pool: practiceTexts, durationMs: null, seed, infinite: true, vocabulary })
-        .session.target.join(" ");
+      createRun({
+        pool: practiceTexts,
+        durationMs: null,
+        seed,
+        infinite: true,
+        vocabulary,
+      }).session.target.join(" ");
 
     expect(build(99)).toBe(build(99));
     expect(build(99)).not.toBe(build(100));
@@ -437,13 +447,15 @@ describe("the endless stream", () => {
     });
 
     const replay = (handle: WordBankHandle, target: readonly string[]) =>
-      Array.from({ length: 5 }).reduce<{ handle: WordBankHandle; target: string[] }>(
-        (state) => {
-          const stream = extendStream(state.handle, state.target, "none");
-          return { handle: stream.handle, target: [...state.target, ...stream.words] };
-        },
-        { handle, target: [...run.session.target] },
-      ).target.join(" ");
+      Array.from({ length: 5 })
+        .reduce<{ handle: WordBankHandle; target: string[] }>(
+          (state) => {
+            const stream = extendStream(state.handle, state.target, "none");
+            return { handle: stream.handle, target: [...state.target, ...stream.words] };
+          },
+          { handle, target: [...target] },
+        )
+        .target.join(" ");
 
     expect(replay(run.bank as WordBankHandle, run.session.target)).toBe(
       replay(run.bank as WordBankHandle, run.session.target),

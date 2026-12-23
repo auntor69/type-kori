@@ -47,14 +47,12 @@ const breadcrumbSchema = {
       <h2 class="text-base font-semibold text-text">{copy.formulaTitle}</h2>
 
       <dl class="mt-4 grid gap-4 sm:grid-cols-3">
-        {
-          copy.formulas.map((formula) => (
-            <div>
-              <dt class="text-sm font-semibold text-text">{formula.term}</dt>
-              <dd class="mt-1 text-sm leading-relaxed text-muted">{formula.body}</dd>
-            </div>
-          ))
-        }
+        {copy.formulas.map((formula) => (
+          <div>
+            <dt class="text-sm font-semibold text-text">{formula.term}</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-muted">{formula.body}</dd>
+          </div>
+        ))}
       </dl>
     </section>
   </div>

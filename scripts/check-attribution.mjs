@@ -24,10 +24,7 @@ import process from "node:process";
  * Files that are allowed to contain the patterns as data: this script defines
  * them, and the masterplan quotes them while describing this very rule.
  */
-export const EXCLUDED_PATHS = new Set([
-  "docs/MASTERPLAN.md",
-  "scripts/check-attribution.mjs",
-]);
+export const EXCLUDED_PATHS = new Set(["docs/MASTERPLAN.md", "scripts/check-attribution.mjs"]);
 
 /**
  * Attribution patterns, matched case-insensitively on word boundaries.
@@ -246,10 +243,7 @@ export function run(argv = process.argv.slice(2)) {
     return 0;
   }
 
-  const violations = [
-    ...scanTrackedFiles(),
-    ...(filesOnly ? [] : scanCommits(range)),
-  ];
+  const violations = [...scanTrackedFiles(), ...(filesOnly ? [] : scanCommits(range))];
 
   if (violations.length > 0) {
     process.stderr.write(`${report(violations)}\n`);
@@ -260,8 +254,7 @@ export function run(argv = process.argv.slice(2)) {
   return 0;
 }
 
-const invokedDirectly =
-  process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 
 if (invokedDirectly) {
   try {

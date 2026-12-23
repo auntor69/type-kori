@@ -20,11 +20,15 @@ it was verified. PRs are reviewed by the maintainer — nothing merges itself.
 ## Checklist
 
 - [ ] `bun run typecheck`
+- [ ] `bun run lint`
+- [ ] `bun run format:check`
 - [ ] `bun run test` (new logic ships with new tests; bug fixes add a failing test first)
 - [ ] `bun run test:scripts`
 - [ ] `bun run validate:text`
 - [ ] `bun run check:attribution`
 - [ ] `bun run build`
+- [ ] `bun run test:a11y` (after build)
+- [ ] `bun run verify:layout` against a served build when layout or hydration changed
 - [ ] New i18n keys added to **both** `bn.json` and `en.json`
 - [ ] Behaviour changes recorded in `docs/DECISIONS.md`
 - [ ] No new runtime dependency without a written reason
