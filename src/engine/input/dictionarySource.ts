@@ -1,11 +1,11 @@
 /**
  * Where the word list comes from at run time.
  *
- * The list is a small correction index built from the app's own vocabulary, and
- * only one input mode uses it, so it is fetched rather than bundled: once, when
- * built-in phonetic mode is first used, and the service worker keeps it
- * afterwards. Two things follow from that, and both are why this module exists
- * instead of a plain `const dictionary = ...`:
+ * The list is about 380 KiB of data that only one input mode uses, so it is fetched
+ * rather than bundled: once, when built-in phonetic mode is first used, and the
+ * service worker keeps it afterwards. Two
+ * things follow from that, and both are why this module exists instead of a
+ * plain `const dictionary = ...`:
  *
  * - **A keystroke cannot wait for a fetch.** Conversion is synchronous, so the
  *   engine is handed `liveWordDictionary` once, at creation, and that object

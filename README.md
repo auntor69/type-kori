@@ -277,21 +277,32 @@ where it came from in the file's own `meta.sources`, and a row is only marked
 Built-in mode therefore ships as an opt-in preview, not the default. The full
 licence analysis is in `docs/DECISIONS.md`.
 
-### The correction index
+### The word list
 
 A rule table can spell Bangla but cannot know which spellings are words — the one
-thing the reference implementation's own ~150,000-word dictionary does better.
-Built-in mode consults a correction index too, but it is derived only from content
-this project owns: `bun run build:dictionary` takes every word of the shipped
-practice texts and lesson drills and writes out the spellings the rules get
-wrong (25 corrections in the current content, about 0.5 KiB). A spelling whose
-rule output is already a real word is left alone, because preferring the other
-word would be a guess with no frequency data behind it. No third-party word list
-is vendored or fetched; for any word outside the app's own vocabulary the engine
-uses its rules alone.
+thing the reference implementation's own ~150,000-word dictionary does better. So
+built-in mode has a word list too: `content/dictionary/bn_BD.dic` is the
+LibreOffice Bengali spell-check dictionary, vendored verbatim at a pinned revision
+with its licence, and `bun run build:dictionary` derives the index the engine
+reads (about 11,200 spellings, 381 KiB, fetched only when built-in mode is first
+used). Only *corrections* from that list ship: a spelling whose rule output is
+already a real word is left alone, because preferring the other word would be a
+guess with no frequency data behind it. The app's own lesson and practice words
+are folded in as words at build time, so a correction can never make a target
+impossible to type.
 
-The index is fetched on demand and cached by the service worker, so built-in mode
+On top of that sits `content/common-words.json`, an original CC0 curation of
+everyday Roman spellings people really type (`amra` → আমরা, `bazar` → বাজার,
+`bari` → বাড়ি, `korte` → করতে, `dhonnobad` → ধন্যবাদ) with the common word they
+mean. These entries always win, even when the rules already produce some other
+real word; the build skips any mapping that would shadow one of the app's own
+practice words.
+
+The list is fetched on demand and cached by the service worker, so built-in mode
 works offline after one visit and system-keyboard users never download it.
+`content/dictionary/NOTICE.md` records the source's provenance, its
+**GPL-2.0-only** licence (the rest of the project is MIT), and how to remove it —
+the engine falls back to its rules.
 
 One row exists for a different reason: the period key types the danda (`।`).
 Nothing in the published guide documents that, but a Roman keyboard cannot
@@ -306,9 +317,13 @@ not be finished in built-in mode. It is marked `unsourced` and listed in
 - Lesson and practice text: original content of this project, released under CC0
   (`content/`), unless a file states otherwise.
 - The phonetic grammar: original to this project, MIT, like the rest of the code.
-- The correction index (`public/dictionary/bn.txt`): generated only from the
-  project's own lesson and practice words, so it carries the same licence as
-  that content. No third-party word list is vendored or shipped.
+- The word list (`content/dictionary/`, `public/dictionary/bn.txt`): the LibreOffice
+  `bn_BD` Bengali spell-check dictionary and the index derived from it,
+  **GPL-2.0-only**. It is vendored data rather than code;
+  `content/dictionary/NOTICE.md` records the exact revision, the provenance and
+  how to remove it.
+- `content/common-words.json`: original curation for this project, released under
+  CC0 like the rest of the original content.
 
 ---
 

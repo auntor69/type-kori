@@ -66,7 +66,7 @@ describe("the hint over the whole vocabulary", () => {
 
   it("spells every word the shipped word list can correct", () => {
     const words = [...new Set(entries.flatMap((entry) => entry.words))];
-    expect(words.length).toBeGreaterThan(0);
+    expect(words.length).toBeGreaterThan(5000);
 
     const unreachable = words.filter((word) => walk(word).produced !== word);
     if (unreachable.length > 0) {

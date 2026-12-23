@@ -43,12 +43,11 @@ const options = { grammar, compiled, dictionary };
 const ruledOnly = (roman: string) => transliterate(roman, { grammar, compiled });
 
 describe("the shipped word list", () => {
-  it("is a correction list, not the whole vocabulary", () => {
-    // The index is built from the app's own words and only the corrections ship:
-    // a few dozen spellings, never the whole vocabulary.
-    expect(entries.length).toBeGreaterThan(0);
-    expect(entries.length).toBeLessThan(targetWords().size);
-    expect(Buffer.byteLength(asset, "utf8")).toBeLessThan(64 * 1024);
+  it("is a correction list, not the whole word list", () => {
+    expect(entries.length).toBeGreaterThan(1000);
+    // The full index is megabytes; what ships is a tenth of it. This is the guard
+    // against shipping every spelling by accident.
+    expect(Buffer.byteLength(asset, "utf8")).toBeLessThan(1024 * 1024);
   });
 
   it("uses one line per spelling, `roman word [word …]`", () => {
@@ -65,15 +64,17 @@ describe("the shipped word list", () => {
     expect(dictionary.size).toBe(entries.length);
   });
 
-  it("only corrects spellings the rules get wrong", () => {
+  it("only lists spellings that change the answer", () => {
     const alreadySpelled: string[] = [];
 
     for (const entry of entries) {
-      if (entry.words.includes(ruledOnly(entry.roman))) alreadySpelled.push(entry.roman);
+      if (entry.words[0] === ruledOnly(entry.roman)) alreadySpelled.push(entry.roman);
     }
 
-    // A spelling the rules already resolve to a real word is a preference between
-    // two words, and the list has no frequency data to make that call with.
+    // Every shipped entry must move the answer away from the rules' own output.
+    // The curated common spellings (`content/common-words.json`) may pick one
+    // real word over another — `bari` is বাড়ি, not বারি — while the big list's
+    // rescued entries keep the stricter old rule: the rules produced a non-word.
     expect(alreadySpelled).toEqual([]);
   });
 
@@ -92,14 +93,37 @@ describe("the shipped word list", () => {
 
     for (const entry of entries) {
       for (const word of entry.words) {
+        // A word listed in the index is typeable when its own inverse (rules)
+        // reaches it, or — for the curated common words — when one of its
+        // shipped spellings does (`bidyut` → বিদ্যুৎ, whose inverse ends in ৎ).
         const canonical = romanKeys(word, table)[0];
-        if (canonical === undefined || transliterate(canonical, options) !== word) {
-          unreachable.push(word);
-        }
+        const byRules = canonical !== undefined && transliterate(canonical, options) === word;
+        const byIndex = dictionary
+          .spellings(word)
+          .some((spelling) => transliterate(spelling, options) === word);
+        if (!byRules && !byIndex) unreachable.push(word);
       }
     }
 
     expect(unreachable).toEqual([]);
+  });
+
+  it("answers every curated common spelling with its word", () => {
+    const raw = JSON.parse(readFileSync(`${root}/content/common-words.json`, "utf8")) as {
+      entries: [string, string][];
+    };
+    expect(raw.entries.length).toBeGreaterThan(500);
+
+    const wrong: string[] = [];
+    for (const [latin, bangla] of raw.entries) {
+      // A spelling the rules already get right is skipped by the build; for all
+      // others the engine, given the shipped index, must answer the curated word.
+      if (transliterate(latin, { grammar }) === bangla) continue;
+      if (transliterate(latin, options) !== bangla)
+        wrong.push(`${latin} → ${transliterate(latin, options)} (wanted ${bangla})`);
+    }
+
+    expect(wrong).toEqual([]);
   });
 
   it("never makes a word in the app's own content impossible to type", () => {

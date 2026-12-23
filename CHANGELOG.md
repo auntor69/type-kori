@@ -8,8 +8,9 @@ All notable changes to Type Kori are recorded in this file. The format follows
 
 First public release of the static Bangla typing trainer
 (<https://typekori.vercel.app>). No backend, no account, no tracker: progress,
-settings and pasted texts live in `localStorage`. The whole repository is MIT
-(code, grammar, index) and CC0 (original lesson and practice text).
+settings and pasted texts live in `localStorage`. Code, grammar and original
+content are MIT/CC0; the vendored LibreOffice `bn_BD` word list under
+`content/dictionary/` is GPL-2.0-only data (see its `NOTICE.md`).
 
 ### Added
 
@@ -24,8 +25,9 @@ settings and pasted texts live in `localStorage`. The whole repository is MIT
   spelling that reaches the target word instead of guessing from half-typed
   output.
 - Own grammar for the phonetic conventions (`src/engine/input/phonetic-rules.json`)
-  with provenance per row, plus a small on-demand correction index built only
-  from the project's own vocabulary.
+  with provenance per row, plus an on-demand word list index built from the
+  LibreOffice Bengali word list, the project's own vocabulary and a curated list
+  of everyday Roman spellings (`content/common-words.json`).
 - Typing engine: own grapheme-cluster splitter, word-by-word comparison,
   word/keystroke/accuracy/consistency metrics and a pure session state machine.
 - Eighteen lessons with a 90% pass criterion: the twelve of the original path
@@ -52,10 +54,12 @@ settings and pasted texts live in `localStorage`. The whole repository is MIT
 
 ### Changed
 
-- The third-party word list is removed. The phonetic correction index is
-  derived only from the words of the app's own practice texts and lesson drills,
-  so the repository is MIT/CC0 throughout; every other word is spelled by the
-  grammar's rules.
+- The phonetic word list now carries about 11,700 spellings (381 KiB, fetched
+  only when built-in phonetic mode is used). The vendored LibreOffice `bn_BD`
+  dictionary is back beside the project's own words, and 560 curated everyday
+  spellings (`bazar` → বাজার, `bari` → বাড়ি, `amra` → আমরা, `korte` → করতে) win
+  over the rules so real typing gives the common word. An entry the rules already
+  spell right is skipped to keep the index small.
 
 ### Fixed
 

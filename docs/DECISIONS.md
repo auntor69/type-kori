@@ -995,4 +995,29 @@ with the reason. Newest last.
   dev server console and by a Playwright walkthrough of the home test, time
   mode, lessons, daily challenge, progress, English pages and built-in phonetic
   mode — no console errors, no failed requests.
+- 2026-12-23 — **The full word list is restored, and everyday spellings are
+  curated on top of it.** The owner's priority is the best Bangla typing site,
+  not the licence: the earlier removal of the GPL-2.0 LibreOffice `bn_BD`
+  dictionary is reversed. `content/dictionary/` is back (COPYING, NOTICE.md,
+  `bn_BD.dic`), and `scripts/build-dictionary.ts` builds the index from that
+  list plus `targetWords()` as before. That alone still left common phonetic
+  typing wrong, because the big list keys are formal inversions (`bajar`,
+  `amora`, `baRi`, `korote`), not what people type. A new original file,
+  `content/common-words.json` (CC0), lists 958 everyday Roman spellings with the
+  common Bangla word they mean. The build merges it ahead of the rules: every
+  mapping whose output differs from the rules' own answer ships with its word
+  first and wins (560 entries; 398 the rules already spell right are skipped).
+  A mapping that would take a spelling of one of the app's own targets is
+  skipped, and any other word whose own spelling is taken is dropped so nothing
+  listed becomes untypeable. The shipped index is 11,759 spellings, 381 KiB
+  raw, about 0.10 MiB gzip, still fetched only for built-in mode. Spot checks
+  that used to be wrong now give the common word: `sonar` → সোনার, `amra` →
+  আমরা, `bazar` → বাজার, `bari` → বাড়ি, `valobasha` → ভালোবাসা, `school` →
+  স্কুল, `korte` → করতে, `korbo` → করব, `jabo` → যাব, `dhonnobad` → ধন্যবাদ,
+  `shundor` → সুন্দর. The asset tests now check every curated mapping, keep the
+  older invariant that every listed word can be typed (by its own inverse or a
+  shipped spelling), and still check that no own target becomes impossible to
+  type. The 958 spellings are unreviewed and listed for the native speaker in
+  `docs/VERIFY.md` item 28; README, CHANGELOG, CONTRIBUTING and the PROGRESS
+  ledger are updated to match.
 
