@@ -1,31 +1,34 @@
 /*
- * Build — and audit — the word list the phonetic engine consults.
+ * Build — and audit — the correction index the phonetic engine consults.
  *
  * The engine's grammar can spell Bangla but cannot tell a word from a near-miss,
- * and it has no way to see that one Roman spelling may be two different words.
- * This script turns a plain word list into the index the engine reads, and it
- * reports what it rejected and why, because the rejections are the useful part:
- * every word the grammar cannot spell is a place built-in mode would fail a
- * learner, and the report groups them so the grammar can be fixed in the order
+ * and its rule table alone can spell a few of the words it teaches wrongly. This
+ * script turns the app's own vocabulary — every word of the shipped practice
+ * texts and lesson drills (`targetWords()`) — into the index the engine reads,
+ * and it reports what it rejected and why, because the rejections are the useful
+ * part: every word the grammar cannot spell is a place built-in mode would fail
+ * a learner, and the report groups them so the grammar can be fixed in the order
  * that matters.
  *
- *   bun scripts/build-dictionary.ts [<word-list>] [--format plain|hunspell]
- *                                    [--out <file>] [--limit N]
- *   bun scripts/build-dictionary.ts --audit            (report only)
- *   bun scripts/build-dictionary.ts --check            (exit 1 if out of date)
+ * There is no third-party word list behind this index. It is derived only from
+ * content this project owns, so it carries the project's own licence. Only
+ * corrections ship: a spelling whose rule output is already a real word is left
+ * alone, because preferring the other word would be a guess with no frequency
+ * data behind it.
+ *
+ *   bun scripts/build-dictionary.ts [--out <file>] [--audit]
+ *   bun scripts/build-dictionary.ts --check      (exit 1 if out of date)
  *
  * The index is written to `public/dictionary/bn.txt` and committed, because the
  * app fetches it at run time: the dev server has to serve it, and hosting must
  * not need a build step of its own. `bun run build` regenerates it first, so it
  * cannot drift, and `--check` is what CI runs when it must not silently rewrite.
- * The source word list is committed under `content/dictionary/`, with its
- * licence and its provenance in `NOTICE.md` beside it.
  *
  * The pure half lives in `src/engine/input/phoneticDictionary.ts`; this file is
  * the file handling and the report.
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,50 +49,8 @@ import { normalizeText, splitClusters } from "../src/engine/unicode.ts";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
 
-export type SourceFormat = "plain" | "hunspell";
-
-/** Default source, output and the two ways to run without writing. */
-const DEFAULT_SOURCE = "content/dictionary/bn_BD.dic";
+/** Where the generated index is written, relative to the project root. */
 const DEFAULT_OUT = "public/dictionary/bn.txt";
-
-/**
- * A word is a run of letters; a lone sign or hasanta is not a word to type. The
- * class is the Bengali letters: independent vowels, consonants, and the three
- * nukta letters, which Hunspell lists alongside them.
- */
-const HAS_A_LETTER = /[\u0985-\u0994\u0995-\u09B9\u09DC-\u09DF]/;
-
-/**
- * Which format a source file is in: the extension decides unless overridden.
- * `.dic` names its own format, and a plain list is one word per line.
- */
-export function sourceFormat(path: string, flag: string | null): SourceFormat {
-  if (flag === "plain" || flag === "hunspell") return flag;
-  return path.toLowerCase().endsWith(".dic") ? "hunspell" : "plain";
-}
-
-/**
- * Read a source list into words.
- *
- * Plain is one word per line. Hunspell is the `.dic` a spell checker ships: its
- * first line is a count, and a word may carry affix flags after a `/`
- * (`কামরাঙ্গীরচর/p`). The flags are dropped rather than expanded — expanding them
- * means implementing the `.aff` rules, and a word the list is missing simply
- * falls back to the grammar, which is the behaviour that shipped before this
- * list existed. Dropping the flags only ever loses inflected forms, never a word
- * the source itself lists.
- */
-export function readWords(path: string, format: SourceFormat): string[] {
-  const lines = readFileSync(path, "utf8").split(/\r?\n/);
-  const body = format === "hunspell" ? lines.slice(1) : lines;
-
-  return body
-    .map((line) => {
-      const word = format === "hunspell" ? line.replace(/\/.*$/, "") : line;
-      return normalizeText(word.trim());
-    })
-    .filter((word) => word !== "" && HAS_A_LETTER.test(word));
-}
 
 export interface Audit {
   build: BuildResult;
@@ -108,12 +69,6 @@ export interface Audit {
    * frequency data behind it.
    */
   resolved: DictionaryEntry[];
-  /**
-   * App targets the source list does not contain. They are kept anyway (a target
-   * has to be typeable), and this is the count of words the list would be worth
-   * reporting upstream.
-   */
-  missingTargets: string[];
 }
 
 /**
@@ -134,20 +89,15 @@ function firstDivergence(word: string, ruled: string): string {
   return "(none)";
 }
 
-/** Read a source list and build the index, gathering the report as it goes. */
-export function audit(source: string, limit = Infinity, format: SourceFormat = "plain"): Audit {
+/** Build the index from a vocabulary and gather the report as it goes. */
+export function audit(words: Iterable<string>): Audit {
   const grammar = loadGrammar();
   const table = compileInverse(grammar);
   const ruled = (roman: string) =>
     transliterate(roman, { grammar: { ...grammar, dictionary: [] } });
 
-  const raw = readWords(source, format).slice(0, limit);
-
-  // The app's own targets count as words whether or not the source list has ever
-  // heard of them: a correction that shadowed one would make a lesson target
-  // impossible to type, which is worse than any spelling it could fix.
-  const targets = targetWords();
-  const build = buildDictionary([...raw, ...targets], grammar);
+  const raw = [...new Set([...words].map(normalizeText))].filter((word) => word !== "");
+  const build = buildDictionary(raw, grammar);
 
   const failureCounts = new Map<
     string,
@@ -172,9 +122,6 @@ export function audit(source: string, limit = Infinity, format: SourceFormat = "
   // means the rules produced something real and the list has no business
   // overriding it.
   const known = new Set(build.words);
-  const missingTargets = [...targets].filter(
-    (word) => !known.has(word) && isTypeable(word, table, grammar),
-  );
   const collisions = build.entries
     .filter((entry) => entry.words.length > 1)
     .sort((a, b) => b.words.length - a.words.length);
@@ -192,7 +139,6 @@ export function audit(source: string, limit = Infinity, format: SourceFormat = "
     collisions,
     rescued,
     resolved,
-    missingTargets,
   };
 }
 
@@ -200,27 +146,19 @@ function sizes(entries: DictionaryEntry[]): string {
   const serialized = serializeDictionary(entries);
   const bytes = Buffer.byteLength(serialized, "utf8");
   const gzipped = gzipSync(serialized).length;
-  return `${(bytes / 1024 / 1024).toFixed(2)} MiB raw, ${(gzipped / 1024 / 1024).toFixed(2)} MiB gzip`;
+  return `${(bytes / 1024).toFixed(1)} KiB raw, ${(gzipped / 1024).toFixed(1)} KiB gzip`;
 }
 
-function report(result: Audit, source: string, format: SourceFormat): void {
+function report(result: Audit): void {
   const { build } = result;
 
-  console.log(`source            ${source} (${format})`);
-  console.log(
-    `words read        ${build.stats.input}   (the source list plus the app's own targets)`,
-  );
+  console.log(`vocabulary        ${build.stats.input} words (the app's own texts and drills)`);
   console.log(`  kept            ${build.stats.kept}`);
   console.log(`  not spellable   ${build.stats.rejectedAlphabet}`);
   console.log(`  not typeable    ${build.stats.rejectedUntypeable}`);
   console.log(`spellings         ${build.entries.length}`);
   console.log(`ambiguous         ${result.collisions.length}`);
   console.log(`whole index       ${sizes(build.entries)}`);
-
-  if (result.missingTargets.length > 0) {
-    console.log(`\napp targets the source list does not have: ${result.missingTargets.length}`);
-    for (const word of result.missingTargets.slice(0, 6)) console.log(`  ${word}`);
-  }
 
   console.log(`\nof those spellings:`);
   console.log(`  a correction    ${result.rescued.length}   ${sizes(result.rescued)}`);
@@ -254,20 +192,17 @@ function report(result: Audit, source: string, format: SourceFormat): void {
 }
 
 function main(argv: string[]): number {
-  const args = argv.filter((arg) => !arg.startsWith("--"));
   const flag = (name: string): string | null => {
     const at = argv.indexOf(name);
     return at === -1 ? null : (argv[at + 1] ?? null);
   };
 
-  const source = resolve(ROOT, args[0] ?? DEFAULT_SOURCE);
-  const format = sourceFormat(source, flag("--format"));
-  const limited = flag("--limit");
   const outArg = flag("--out");
-  const out = argv.includes("--audit") ? null : resolve(ROOT, outArg ?? DEFAULT_OUT);
+  const auditOnly = argv.includes("--audit");
+  const out = auditOnly ? null : resolve(ROOT, outArg ?? DEFAULT_OUT);
 
-  const result = audit(source, limited === null ? Infinity : Number(limited), format);
-  report(result, source, format);
+  const result = audit(targetWords());
+  report(result);
 
   const serialized = serializeDictionary(result.rescued);
 
@@ -296,7 +231,7 @@ function main(argv: string[]): number {
   if (out !== null) {
     mkdirSync(dirname(out), { recursive: true });
     // Only the corrections ship: an entry the rules already resolve cannot change
-    // anything, and shipping it would be several megabytes of dead weight.
+    // anything, and shipping it would be dead weight.
     writeFileSync(out, serialized, "utf8");
     const kib = Buffer.byteLength(serialized, "utf8") / 1024;
     console.log(`\nwrote ${out} (${result.rescued.length} spellings, ${kib.toFixed(0)} KiB)`);
