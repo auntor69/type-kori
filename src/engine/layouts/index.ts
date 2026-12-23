@@ -7,7 +7,6 @@
  * engine still judges output (Section 3.4).
  */
 
-import type { ErrorMap } from "../../lib/progress";
 import { splitClusters } from "../unicode";
 import { nationalLayout } from "./national";
 import { probhatLayout } from "./probhat";
@@ -17,6 +16,13 @@ export { nationalLayout, probhatLayout };
 export * from "./types";
 
 export const layouts: readonly KeyboardLayout[] = [nationalLayout, probhatLayout];
+
+/**
+ * The per-cluster miss counts the heat overlay reads. Declared here as a plain
+ * shape rather than imported from `lib/progress`: the engine must not depend on
+ * the app layer, and the stored `ErrorMap` fits this shape structurally.
+ */
+export type ClusterMisses = Readonly<Record<string, { missed: number; seen: number }>>;
 
 /**
  * The finger that reaches each physical key. Touch typing is a property of the
@@ -73,10 +79,7 @@ export function nextKeyHint(
  * and second consonant are not charged separately, because the user's own error
  * map counts the whole cluster as one miss.
  */
-export function keyHeat(
-  layout: KeyboardLayout,
-  errorMap: Readonly<ErrorMap>,
-): Record<string, number> {
+export function keyHeat(layout: KeyboardLayout, errorMap: ClusterMisses): Record<string, number> {
   const heat: Record<string, number> = {};
 
   for (const [cluster, stat] of Object.entries(errorMap)) {
