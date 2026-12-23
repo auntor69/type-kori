@@ -158,6 +158,13 @@
   line-height: var(--typing-leading);
 }
 
+/* Live free practice draws its first words in the browser, so the server sends
+   the words area empty. Hold the height of the first lines until the words
+   arrive, so the page does not jump when they do. */
+.typing-text:empty {
+  min-height: calc(3em * var(--typing-leading) + 3.5rem);
+}
+
 /* The gliding bar caret: one absolutely positioned bar that slides between
    clusters (transform transition, 90 ms) instead of a border that teleports.
    The practice island measures the anchor cluster and moves it; it sits

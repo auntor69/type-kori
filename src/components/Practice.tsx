@@ -10,7 +10,7 @@ import type { EngineAction, InputEngine, InputEngineId } from "../engine/input/t
 import { keyHeat, layoutById, nextKeyHint, peakHeat, type LayoutId } from "../engine/layouts";
 import { appendSpeedSample, formatDuration } from "../engine/metrics";
 import { currentTargetWord, reduce, sessionStats, type SessionEvent } from "../engine/session";
-import type { Difficulty, PracticeText } from "../engine/text/provider";
+import { randomSeed, type Difficulty, type PracticeText } from "../engine/text/provider";
 import { localizePath, useTranslations, type Lang } from "../i18n";
 import { loadAndApplySettings, onSettingsChange, updateSettings } from "../lib/applySettings";
 import { onRunCommand, type RunCommand } from "../lib/commands";
@@ -92,6 +92,12 @@ interface Props {
   seed?: number;
   /** Lesson mode: a fixed drill set with a pass criterion instead of a timed test. */
   lesson?: LessonRun;
+  /**
+   * Free practice on the home page: the first run is drawn in the browser with a
+   * fresh random seed on every visit, so no two visitors meet the same words.
+   * The server has no seed to draw with and renders an empty words area instead.
+   */
+  live?: boolean;
 }
 
 function createEngine(mode: InputEngineId): InputEngine {
@@ -109,7 +115,7 @@ function topWeakKeyCount(
   return topWeakKeys(errorMap).length;
 }
 
-export default function Practice({ lang, seed = 1, lesson }: Props) {
+export default function Practice({ lang, seed = 1, lesson, live = false }: Props) {
   const t = useTranslations(lang);
 
   const [library, setLibrary] = useState<CustomLibrary>(() => emptyLibrary());
@@ -176,7 +182,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     createRun({
       pool,
       durationMs: null,
-      seed,
+      // A live free-practice page draws its first text here in the browser; the
+      // server-rendered seed only exists so a non-live page (a lesson drill)
+      // hydrates onto the exact words it shipped.
+      seed: live && typeof window !== "undefined" ? randomSeed() : seed,
       difficulty: lesson === undefined ? "easy" : "all",
       infinite,
       vocabulary,
@@ -249,10 +258,10 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
     setFingerColors(stored.fingerColors);
   }, []);
 
-  // The word list is fetched the first time built-in mode is in play, and never
-  // before: it is 370 KiB that no other mode has any use for. `ready` exists so the
-  // on-screen hint is recomputed once it arrives — the hint is derived from the
-  // engine, so it must not be built from a dictionary the engine never had.
+  // The correction index is fetched the first time built-in mode is in play, and
+  // never before: it is data that no other mode has any use for. `ready` exists so
+  // the on-screen hint is recomputed once it arrives — the hint is derived from
+  // the engine, so it must not be built from a dictionary the engine never had.
   const [dictionaryReady, setDictionaryReady] = useState(false);
   useEffect(() => {
     if (mode !== "avro-phonetic") return;
@@ -338,7 +347,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool,
         durationMs: current.durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: current.history,
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
@@ -413,7 +422,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: practiceTexts,
         durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: [],
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
@@ -440,7 +449,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool,
         durationMs: current.durationMs,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         history: current.history,
         difficulty,
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
@@ -624,7 +633,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: [drill],
         durationMs: null,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
@@ -676,7 +685,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: [drill],
         durationMs: null,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
@@ -697,7 +706,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       createRun({
         pool: [drill],
         durationMs: null,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         stopOnError: stopOnErrorWord ? "word" : stopOnError ? "letter" : "off",
       }),
     );
@@ -746,7 +755,7 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
         // A word goal trims the passage to its first N words, exactly as it
         // trims a lesson drill.
         wordGoal: goal,
-        seed: Date.now() % 0x7fff_ffff,
+        seed: randomSeed(),
         difficulty: "all",
       }),
     );
@@ -1659,85 +1668,94 @@ export default function Practice({ lang, seed = 1, lesson }: Props) {
       >
         <div
           ref={wordsRef}
+          data-tk-words
           lang="bn"
           role="group"
           aria-label={t("practice.typingArea")}
           class="typing-text relative flex select-none flex-wrap content-start gap-x-[0.7em] gap-y-3 px-5 py-6 sm:px-7 sm:py-8"
         >
-          {/* The gliding bar caret: one element that slides between clusters
-              (measured and moved by the effect below) instead of teleporting.
-              The underline style keeps its own border on the letter. */}
-          {caretStyle === "bar" && <span ref={caretRef} class="tk-caret" aria-hidden="true" />}
-          {view.words.map((word, wordIndex) => {
-            const nextCluster =
-              word.status === "active"
-                ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
-                : -1;
-            const absoluteIndex = windowStart + wordIndex;
-            // Memory mode: the word being typed and the one after it stay
-            // visible, everything further ahead has to be held in the head.
-            const hidden =
-              model.funbox === "memory" &&
-              word.status === "pending" &&
-              absoluteIndex > activeIndex + 1;
+          {/* Live free practice has no server-side text to show: the first words
+              are drawn in the browser with a random seed, so the server leaves
+              this area empty (CSS `:empty` reserves its height) and hydration
+              fills it. Lessons keep their server-rendered fixed drill. */}
+          {live && typeof window === "undefined" ? null : (
+            <>
+              {/* The gliding bar caret: one element that slides between clusters
+                  (measured and moved by the effect below) instead of teleporting.
+                  The underline style keeps its own border on the letter. */}
+              {caretStyle === "bar" && <span ref={caretRef} class="tk-caret" aria-hidden="true" />}
+              {view.words.map((word, wordIndex) => {
+                const nextCluster =
+                  word.status === "active"
+                    ? word.clusters.findIndex((cluster) => cluster.state !== "correct")
+                    : -1;
+                const absoluteIndex = windowStart + wordIndex;
+                // Memory mode: the word being typed and the one after it stay
+                // visible, everything further ahead has to be held in the head.
+                const hidden =
+                  model.funbox === "memory" &&
+                  word.status === "pending" &&
+                  absoluteIndex > activeIndex + 1;
 
-            return (
-              <span
-                key={absoluteIndex}
-                class={`inline-flex ${wordClass(word.status)}${hidden ? " invisible" : ""}`}
-              >
-                {word.clusters.map((cluster, clusterIndex) => {
-                  const typo =
-                    indicateTypos !== "off" && cluster.state === "wrong" ? cluster.typed : null;
-                  const isNext = clusterIndex === nextCluster;
-                  const classes = clusterClass(cluster.state, isNext, blindMode, caretStyle);
-                  // The gliding caret anchors to this cluster.
-                  const caretAnchor = isNext && caretStyle === "bar";
+                return (
+                  <span
+                    key={absoluteIndex}
+                    class={`inline-flex ${wordClass(word.status)}${hidden ? " invisible" : ""}`}
+                  >
+                    {word.clusters.map((cluster, clusterIndex) => {
+                      const typo =
+                        indicateTypos !== "off" && cluster.state === "wrong" ? cluster.typed : null;
+                      const isNext = clusterIndex === nextCluster;
+                      const classes = clusterClass(cluster.state, isNext, blindMode, caretStyle);
+                      // The gliding caret anchors to this cluster.
+                      const caretAnchor = isNext && caretStyle === "bar";
 
-                  // Replace mode shows what was typed in place of the letter;
-                  // below mode keeps the letter and prints the typo under it.
-                  if (typo !== null && indicateTypos === "replace") {
-                    return (
-                      <span
-                        key={clusterIndex}
-                        class={classes}
-                        data-tk-caret-anchor={caretAnchor ? "" : undefined}
-                      >
-                        {typo}
-                      </span>
-                    );
-                  }
+                      // Replace mode shows what was typed in place of the letter;
+                      // below mode keeps the letter and prints the typo under it.
+                      if (typo !== null && indicateTypos === "replace") {
+                        return (
+                          <span
+                            key={clusterIndex}
+                            class={classes}
+                            data-tk-caret-anchor={caretAnchor ? "" : undefined}
+                          >
+                            {typo}
+                          </span>
+                        );
+                      }
 
-                  return (
-                    <span
-                      key={clusterIndex}
-                      class={typo === null ? classes : `relative ${classes}`}
-                      data-tk-caret-anchor={caretAnchor ? "" : undefined}
-                    >
-                      {cluster.target}
-                      {typo !== null && (
+                      return (
                         <span
-                          aria-hidden="true"
-                          class="absolute start-0 top-full text-[0.5em] leading-none text-wrong"
+                          key={clusterIndex}
+                          class={typo === null ? classes : `relative ${classes}`}
+                          data-tk-caret-anchor={caretAnchor ? "" : undefined}
                         >
-                          {typo}
+                          {cluster.target}
+                          {typo !== null && (
+                            <span
+                              aria-hidden="true"
+                              class="absolute start-0 top-full text-[0.5em] leading-none text-wrong"
+                            >
+                              {typo}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                  );
-                })}
-                {!hideExtraLetters &&
-                  word.extra.map((cluster, extraIndex) => (
-                    <span
-                      key={`extra-${extraIndex}`}
-                      class={clusterClass("extra", false, blindMode, caretStyle)}
-                    >
-                      {cluster}
-                    </span>
-                  ))}
-              </span>
-            );
-          })}
+                      );
+                    })}
+                    {!hideExtraLetters &&
+                      word.extra.map((cluster, extraIndex) => (
+                        <span
+                          key={`extra-${extraIndex}`}
+                          class={clusterClass("extra", false, blindMode, caretStyle)}
+                        >
+                          {cluster}
+                        </span>
+                      ))}
+                  </span>
+                );
+              })}
+            </>
+          )}
         </div>
 
         <textarea
