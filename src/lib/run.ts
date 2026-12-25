@@ -7,7 +7,7 @@
  * the rendering; everything here is a pure function of its arguments.
  */
 
-import { practiceTexts } from "../content/texts";
+import { streamVocabulary } from "../content/vocabulary";
 import { createSession, type SessionState } from "../engine/session";
 import { createWordBank, drawWords, type WordBank } from "../engine/wordbank";
 import {
@@ -87,46 +87,20 @@ export interface RunOptions {
 }
 
 /**
- * The vocabulary the infinite stream draws from: the curated practice
- * sentences.
+ * The vocabulary the infinite stream draws from, and the game with it.
  *
- * The lesson drills are deliberately excluded. They are pedagogy, not
- * vocabulary — bare letters (ক খ গ), syllable fragments (কা কি), conjunct
- * studies (র্ক র্ত) and digit tokens (০১ ২৩) — and a free-practice stream
- * built from them types the alphabet instead of language. Lessons drill those
- * shapes themselves; the stream only ever offers real words.
+ * The bank itself lives in `content/vocabulary.ts`: the curated everyday words
+ * plus the plain words of the practice sentences, split by the shape of the
+ * word (no conjunct and short = easy, no conjunct and longer = medium, a
+ * conjunct = hard). The lesson drills are still excluded — they are pedagogy,
+ * not vocabulary: bare letters (ক খ গ), syllable fragments (কা কি), conjunct
+ * studies (র্ক র্ত) and digit tokens (০১ ২৩) would turn a stream into the
+ * alphabet. Lessons drill those shapes themselves; the stream only ever
+ * offers real words.
  */
-/**
- * The vocabulary per difficulty, built once per session.
- *
- * Every text is split into words on every call, and the practice island asks
- * for two buckets while it hydrates (the difficulty on screen and the whole
- * library the adaptive drill draws from). Caching is safe because the result is
- * read-only: nothing in the app mutates it (`drawWords`, the adaptive plan and
- * the game only iterate).
- */
-const vocabularyCache = new Map<Difficulty | "all", string[]>();
-
 export function buildVocabulary(difficulty: Difficulty | "all"): string[] {
-  const cached = vocabularyCache.get(difficulty);
-  if (cached !== undefined) return cached;
-
-  const texts =
-    difficulty === "all"
-      ? practiceTexts
-      : practiceTexts.filter((text) => text.difficulty === difficulty);
-
-  const words: string[] = [];
-  for (const text of texts) words.push(...wordsOf(text));
-
-  // A difficulty bucket can never be empty (the content validator guarantees
-  // texts per level), but a guard costs nothing.
-  if (words.length === 0) {
-    for (const text of practiceTexts) words.push(...wordsOf(text));
-  }
-
-  vocabularyCache.set(difficulty, words);
-  return words;
+  // A copy, not the cached array: callers may sort or splice what they get.
+  return [...streamVocabulary(difficulty)];
 }
 
 /** The seed for the next line of a stream: derived from the one before it. */
