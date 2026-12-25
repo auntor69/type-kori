@@ -8,6 +8,7 @@ import {
   lessonById,
   lessonBySlug,
   lessonHref,
+  lessonNeighbors,
   lessons,
   lessonsCopy,
   localizedDigits,
@@ -70,6 +71,17 @@ describe("the lesson path", () => {
     expect(lessonBySlug(first.slug)).toBe(first);
     expect(lessonBySlug("no-such-lesson")).toBeUndefined();
     expect(lessonById("no-such-lesson")).toBeUndefined();
+  });
+
+  it("points to the lesson before and after, and nowhere at the ends", () => {
+    const first = lessons[0];
+    const middle = lessons[1];
+    const last = lessons[lessons.length - 1];
+
+    expect(lessonNeighbors(first.id)).toEqual({ previous: null, next: middle });
+    expect(lessonNeighbors(middle.id)).toEqual({ previous: first, next: lessons[2] });
+    expect(lessonNeighbors(last.id)).toEqual({ previous: lessons[lessons.length - 2], next: null });
+    expect(lessonNeighbors("no-such-lesson")).toEqual({ previous: null, next: null });
   });
 
   it("links each lesson in the language it is rendered in", () => {

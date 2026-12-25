@@ -3,6 +3,8 @@ import PracticeIsland from "../../components/PracticeIsland.astro";
 import { textsByIds } from "../../content/drills";
 import {
   PASS_ACCURACY,
+  lessonHref,
+  lessonNeighbors,
   lessons,
   lessonsCopy,
   localizedDigits,
@@ -24,6 +26,7 @@ const lang = "bn" as const;
 const t = useTranslations(lang);
 const copy = lessonsCopy[lang];
 const texts = textsByIds(lesson.drillIds);
+const { previous, next } = lessonNeighbors(lesson.id);
 
 const absolute = (path: string) => new URL(localizePath(path, lang), Astro.site).href;
 
@@ -138,14 +141,37 @@ const lessonSchema = {
       />
     </section>
 
-    <p class="mt-6 text-sm">
+    <nav
+      aria-label={copy.pathLabel}
+      class="font-bangla mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-border pt-6 text-sm"
+    >
+      <span class="min-w-[8rem] flex-1">
+        {previous !== null && (
+          <a
+            href={lessonHref(previous, lang)}
+            class="font-medium text-accent transition-opacity duration-150 ease-out hover:opacity-80"
+          >
+            <span aria-hidden="true">←</span> {copy.previousLabel}: {previous.title[lang]}
+          </a>
+        )}
+      </span>
       <a
         href={absolute("/lessons")}
         class="font-medium text-accent transition-opacity duration-150 ease-out hover:opacity-80"
       >
         {t("lesson.allLessons")}
       </a>
-    </p>
+      <span class="min-w-[8rem] flex-1 text-end">
+        {next !== null && (
+          <a
+            href={lessonHref(next, lang)}
+            class="font-medium text-accent transition-opacity duration-150 ease-out hover:opacity-80"
+          >
+            {copy.nextLabel}: {next.title[lang]} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </span>
+    </nav>
   </article>
 
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

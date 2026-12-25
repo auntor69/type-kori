@@ -430,6 +430,16 @@ export function lessonById(id: string): Lesson | undefined {
   return lessons.find((lesson) => lesson.id === id);
 }
 
+/**
+ * The lesson before and after this one on the path. A missing end (or an
+ * unknown id) reads as null, so the page can leave that link out.
+ */
+export function lessonNeighbors(id: string): { previous: Lesson | null; next: Lesson | null } {
+  const index = lessons.findIndex((lesson) => lesson.id === id);
+  if (index === -1) return { previous: null, next: null };
+  return { previous: lessons[index - 1] ?? null, next: lessons[index + 1] ?? null };
+}
+
 export function lessonHref(lesson: Lesson, lang: Lang): string {
   return localizePath(`/lessons/${lesson.slug}`, lang);
 }
@@ -448,6 +458,15 @@ export interface LessonsCopy {
   criterion: string;
   keysLabel: string;
   startLabel: string;
+  /** Badge on a lesson whose pass criterion has been met (lessons index). */
+  passedLabel: string;
+  /** Badge with the best accuracy so far when the lesson is not passed yet. */
+  bestLabel: string;
+  /** Previous/next lesson links at the foot of a lesson page. */
+  previousLabel: string;
+  nextLabel: string;
+  /** Accessible name of the lesson-to-lesson navigation. */
+  pathLabel: string;
 }
 
 export const lessonsCopy: Record<Lang, LessonsCopy> = {
@@ -460,6 +479,11 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
     criterion: "পাসের শর্ত: ৯০% নির্ভুলতা",
     keysLabel: "এই পাঠের অক্ষর",
     startLabel: "পাঠ শুরু করুন",
+    passedLabel: "পাস",
+    bestLabel: "সেরা",
+    previousLabel: "আগের পাঠ",
+    nextLabel: "পরের পাঠ",
+    pathLabel: "পাঠের পথ",
   },
   en: {
     title: "Lessons | Type Kori",
@@ -470,5 +494,10 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
     criterion: "Pass at 90% accuracy",
     keysLabel: "Letters in this lesson",
     startLabel: "Start lesson",
+    passedLabel: "Passed",
+    bestLabel: "Best",
+    previousLabel: "Previous lesson",
+    nextLabel: "Next lesson",
+    pathLabel: "Lesson path",
   },
 };

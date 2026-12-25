@@ -39,15 +39,34 @@ const listSchema = {
       </a>
     </p>
 
-    <ol class="mt-10 grid gap-4 sm:grid-cols-2">
+    <ol
+      class="mt-10 grid gap-4 sm:grid-cols-2"
+      data-tk-lesson-index
+      data-lang={lang}
+      data-passed-label={copy.passedLabel}
+      data-best-label={copy.bestLabel}
+    >
       {lessons.map((lesson) => (
         <li>
           <a
             href={lessonHref(lesson, lang)}
+            data-lesson-id={lesson.id}
             class="flex h-full flex-col rounded-card border border-border bg-surface p-5 transition-colors duration-150 ease-out hover:border-border-strong"
           >
-            <span class="text-xs font-semibold uppercase tracking-wide text-accent">
-              {localizedDigits(lesson.order, lang)}
+            <span class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-accent">
+                {localizedDigits(lesson.order, lang)}
+              </span>
+              <span
+                data-lesson-passed
+                hidden
+                class="rounded-pill border border-accent/40 bg-accent-soft px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums text-text"
+              ></span>
+              <span
+                data-lesson-best
+                hidden
+                class="rounded-pill border border-border bg-surface-2 px-2 py-0.5 text-[0.7rem] font-medium tabular-nums text-muted"
+              ></span>
             </span>
             <span class="font-bangla mt-2 text-base font-semibold text-text">
               {lesson.title[lang]}
@@ -65,4 +84,35 @@ const listSchema = {
   </div>
 
   <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+  <script>
+    import { loadLessonProgress } from "../lib/lessonProgress";
+
+    // The cards are prerendered; this only adds the learner's own mark to a
+    // card once the record exists: passed (with the best accuracy), or the best
+    // accuracy so far for a lesson attempted but not yet passed.
+    const index = document.querySelector<HTMLElement>("[data-tk-lesson-index]");
+    if (index !== null) {
+      const locale = index.dataset.lang === "en" ? "en-GB" : "bn-BD";
+      const passedLabel = index.dataset.passedLabel ?? "";
+      const bestLabel = index.dataset.bestLabel ?? "";
+      const progress = loadLessonProgress();
+      const percent = (value: number) =>
+        `${value.toLocaleString(locale, { maximumFractionDigits: 1 })}%`;
+
+      for (const card of index.querySelectorAll<HTMLElement>("[data-lesson-id]")) {
+        const record = progress[card.dataset.lessonId ?? ""];
+        if (record === undefined) continue;
+
+        const passed = card.querySelector<HTMLElement>("[data-lesson-passed]");
+        const best = card.querySelector<HTMLElement>("[data-lesson-best]");
+        if (record.completedAt !== null && passed !== null) {
+          passed.textContent = `${passedLabel} · ${percent(record.bestAccuracy)}`;
+          passed.hidden = false;
+        } else if (best !== null) {
+          best.textContent = `${bestLabel} ${percent(record.bestAccuracy)}`;
+          best.hidden = false;
+        }
+      }
+    }
+  </script>
 </BaseLayout>
