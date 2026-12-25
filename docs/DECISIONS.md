@@ -1044,4 +1044,52 @@ with the reason. Newest last.
   CONTRIBUTING, VERIFY and PROGRESS counts are updated to match. Native-speaker
   review of the content and spellings remains the one gap the agent cannot
   close.
+- 2026-12-25 — **The live stream draws from a 1,124-word everyday bank, bucketed
+  by word shape.** The stream and the game used to draw only from the words of
+  the 35 practice sentences: 132 distinct words in total and just 39 in the
+  easy set, so a "live random" test repeated the same small handful within a
+  line or two. The bank now takes the Bangla side of `content/common-words.json`
+  (1,072 distinct everyday words) plus the plain-word tokens of the practice
+  sentences, deduplicated: 1,124 words in all. The lesson drills stay out for
+  the old reason (bare letters, fragments and digit tokens are not vocabulary),
+  and so do digits and punctuation now: those are funbox twists, not words.
+  Difficulty is a property of the word's shape rather than of the passage it
+  came from: no conjunct and at most three clusters is easy (782 words), no
+  conjunct and longer is medium (113), and a word with a conjunct is hard (229).
+  The rule is `wordDifficulty` in `src/content/vocabulary.ts`, and tests pin
+  both the bucket integrity and the split. Every one of the 1,124 words is
+  walked through the built-in phonetic hint against the shipped word index, so a
+  stream that offers a word the engine cannot spell fails the build. The bank
+  gives the same words to the typing game; no new Bangla content was authored
+  for it, and the common words are still the unreviewed list of VERIFY item 28.
+- 2026-12-25 — **The game's three speeds draw from the three buckets.** Easy
+  uses the easy words, normal the medium words and hard the whole bank, so the
+  game's level names mean the same thing as the difficulty setting on the
+  practice page. Before, every level drew from the same small mixed pool; with
+  the bank in place that would have dropped thirteen-cluster words into an easy
+  round. `gameVocabulary` in `src/lib/game.ts` is the single map.
+- 2026-12-25 — **The results screen charts the run's speed, drawn by the same
+  hand-rolled SVG chart the progress page uses.** `TrendChart` moved out of
+  `Progress.tsx` into `src/components/SpeedChart.tsx` and is now used twice in
+  the progress page and once in the results panel, so the app has one chart
+  component and no chart library. The series is `speedSeries(finalSamples,
+  stats.wpm)`: the run's per-second samples closed with the final average when
+  the last sample does not already equal it, and empty for a run shorter than
+  two seconds of samples (there is no line to draw). The samples are the running
+  average the island already records, so the chart is labelled and captioned as
+  the average speed at each second, not as raw per-second keystroke speed.
+- 2026-12-25 — **Lesson progress moved to `src/lib/lessonProgress.ts` and the
+  lesson path shows marks.** The lessons index (both locales) now tags a card
+  whose pass criterion was met with **Passed · best accuracy**, taken from the
+  first pass (`completedAt`), and a lesson attempted but not passed with **Best
+  accuracy**; nothing renders for a lesson with no record. The page is static,
+  so a small bundled module reads the learner's own storage after load and fills
+  the badges — no hydration of the typing island and no new page weight beyond
+  that module. To keep it small, the lesson record, its parser and
+  `recordLessonResult` moved into `lessonProgress.ts`, which imports only the
+  storage primitives; `progress.ts` re-exports all of it, so existing imports
+  are unchanged. Each lesson page also gains a `previous / all lessons / next`
+  row built from `lessonNeighbors(id)`, and the new copy (পাস, সেরা, আগের পাঠ,
+  পরের পাঠ, পাঠের পথ, and the English labels) is a first draft listed in
+  `docs/VERIFY.md` item 22.
 
