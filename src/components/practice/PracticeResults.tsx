@@ -6,11 +6,12 @@
  */
 
 import type { Mistake, WordResult } from "../../engine/compare";
-import { consistency, formatDuration, type Stats } from "../../engine/metrics";
+import { consistency, formatDuration, speedSeries, type Stats } from "../../engine/metrics";
 import { useTranslations, type Lang } from "../../i18n";
 import { formatNumeral } from "../../lib/numerals";
 import type { WordHistory } from "../../lib/settings";
 import ShareResult from "../ShareResult";
+import SpeedChart from "../SpeedChart";
 import { Stat, WORD_HISTORY_ROWS } from "./shared";
 
 interface Props {
@@ -59,6 +60,7 @@ export default function PracticeResults({
   onPracticeMistakes,
 }: Props) {
   const t = useTranslations(lang);
+  const chart = speedSeries(finalSamples, stats.wpm);
 
   return (
     <section
@@ -130,6 +132,19 @@ export default function PracticeResults({
           value={`${formatNumeral(consistency(finalSamples), numerals)}%`}
         />
       </div>
+
+      {chart.length >= 2 && (
+        <div class="mt-5 border-t border-border pt-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">
+            {t("results.speedChart")}
+          </h3>
+          <SpeedChart
+            points={chart}
+            label={t("results.speedChart")}
+            note={t("results.speedChartNote")}
+          />
+        </div>
+      )}
 
       <div class="mt-5 border-t border-border pt-4">
         <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">

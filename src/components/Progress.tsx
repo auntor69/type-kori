@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 
 import { formatDuration } from "../engine/metrics";
 import { localizePath, useTranslations, type Lang } from "../i18n";
+import SpeedChart from "./SpeedChart";
 import { earnedCount, evaluateBadges, currentStreak, longestStreak } from "../lib/badges";
 import { mistakeWords } from "../lib/mistakes";
 import { parseTestType } from "../lib/run";
@@ -73,49 +74,6 @@ function DetailStat({ label, value }: { label: string; value: string }) {
       <dt class="text-xs font-medium uppercase tracking-wide text-muted">{label}</dt>
       <dd class="mt-0.5 tabular-nums text-text">{value}</dd>
     </div>
-  );
-}
-
-/**
- * The speed trend, drawn by hand: a polyline is a handful of bytes and needs no
- * chart library (Section 12's budget).
- */
-function TrendChart({ points, label, note }: { points: number[]; label: string; note: string }) {
-  const width = 320;
-  const height = 96;
-  const pad = 8;
-  const max = Math.max(...points, 1);
-  const step = points.length > 1 ? (width - pad * 2) / (points.length - 1) : 0;
-
-  const coordinates = points.map((value, index) => ({
-    x: pad + index * step,
-    y: height - pad - (value / max) * (height - pad * 2),
-  }));
-
-  return (
-    <figure class="mt-4">
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label={`${label}. ${note}`}
-        class="h-24 w-full"
-      >
-        <polyline
-          points={coordinates
-            .map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`)
-            .join(" ")}
-          fill="none"
-          stroke="var(--accent)"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        {coordinates.map((point) => (
-          <circle key={point.x} cx={point.x} cy={point.y} r="2.5" fill="var(--accent)" />
-        ))}
-      </svg>
-      <figcaption class="mt-1 text-xs text-muted">{note}</figcaption>
-    </figure>
   );
 }
 
@@ -323,7 +281,7 @@ export default function Progress({ lang }: Props) {
             >
               {t("progress.trend")}
             </h2>
-            <TrendChart
+            <SpeedChart
               points={points}
               label={t("progress.trend")}
               note={t("progress.trendNote")}
@@ -656,7 +614,7 @@ export default function Progress({ lang }: Props) {
 
                                 <div>
                                   {samples.length >= 2 ? (
-                                    <TrendChart
+                                    <SpeedChart
                                       points={samples}
                                       label={t("progress.detail.curve")}
                                       note={t("progress.detail.curveNote")}

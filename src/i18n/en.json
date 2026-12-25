@@ -165,6 +165,8 @@
   "results.incorrect": "Incorrect",
   "results.corrected": "Mistakes corrected",
   "results.consistency": "Consistency",
+  "results.speedChart": "Speed through the run",
+  "results.speedChartNote": "Your average speed up to each second of the run, in words per minute.",
   "results.newBest": "New personal best! Your best speed for a test like this was",
   "results.bestWas": "Previous best",
   "results.mistakes": "Where the mistakes were",

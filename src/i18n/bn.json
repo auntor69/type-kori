@@ -165,6 +165,8 @@
   "results.incorrect": "ভুল",
   "results.corrected": "সংশোধন করা ভুল",
   "results.consistency": "নিয়মিততা",
+  "results.speedChart": "গতির ধারা",
+  "results.speedChartNote": "প্রতি সেকেন্ড পর্যন্ত আপনার গড় গতি (WPM)।",
   "results.newBest": "নতুন ব্যক্তিগত সেরা! এই ধরনের টেস্টে আপনার আগের সেরা গতি ছিল",
   "results.bestWas": "আগের সেরা",
   "results.mistakes": "কোথায় ভুল হয়েছে",

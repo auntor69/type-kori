@@ -103,6 +103,19 @@ export function appendSpeedSample(
   return [...samples, wpm];
 }
 
+/**
+ * The shape of a finished run: its per-second samples, closed with the final
+ * average the results screen shows (when that differs from the last sample).
+ * A run too short to have two samples gives an empty series: there is no line
+ * to draw. Non-finite values are dropped rather than plotted as a gap.
+ */
+export function speedSeries(samples: readonly number[], finalWpm: number): number[] {
+  const points = samples.filter((value) => Number.isFinite(value));
+  if (points.length < 2) return [];
+  if (Number.isFinite(finalWpm) && points[points.length - 1] !== finalWpm) points.push(finalWpm);
+  return points;
+}
+
 export function countTargetClusters(words: readonly string[]): number {
   return words.reduce((total, word) => total + clustersOf(word).length, 0);
 }
