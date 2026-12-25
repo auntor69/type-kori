@@ -20,6 +20,7 @@
  * makes every rule below testable.
  */
 
+import type { Difficulty } from "../engine/text/provider";
 import { splitClusters } from "../engine/unicode";
 
 /** The three speeds the game offers. */
@@ -53,6 +54,18 @@ export const GAME_LEVELS: Record<GameLevel, GameConfig> = {
 
 export function isGameLevel(value: unknown): value is GameLevel {
   return value === "easy" || value === "normal" || value === "hard";
+}
+
+/**
+ * The word bank each speed draws from. The game and the practice screen share
+ * the same three buckets, so the labels mean the same thing in both places:
+ * easy is short words with no conjunct, normal is longer words with no
+ * conjunct, and hard is the whole bank — conjuncts included.
+ */
+export function gameVocabulary(level: GameLevel): Difficulty | "all" {
+  if (level === "easy") return "easy";
+  if (level === "normal") return "medium";
+  return "all";
 }
 
 /** One word in play. */
