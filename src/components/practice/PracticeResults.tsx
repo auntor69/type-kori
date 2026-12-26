@@ -26,6 +26,10 @@ interface Props {
   previousBest: number | null;
   /** Pass criterion for a lesson run, or null outside a lesson. */
   passAccuracy: number | null;
+  /** The next lesson on the path, or null on the last lesson and outside lessons. */
+  nextLesson: { href: string; title: string } | null;
+  /** The lessons index in this page's language, or null outside a lesson. */
+  lessonsHref: string | null;
   mistakes: readonly Mistake[];
   /** The words the run committed, in order. */
   committed: readonly WordResult[];
@@ -49,6 +53,8 @@ export default function PracticeResults({
   failReason,
   previousBest,
   passAccuracy,
+  nextLesson,
+  lessonsHref,
   mistakes,
   committed,
   wordHistory,
@@ -228,6 +234,22 @@ export default function PracticeResults({
           </button>
         )}
 
+        {nextLesson !== null && (
+          <a
+            href={nextLesson.href}
+            class="rounded-control border border-accent/40 bg-accent-soft px-4 py-2 text-sm font-medium text-text transition-opacity duration-150 ease-out hover:opacity-90"
+          >
+            {t("lesson.nextLesson")}:{" "}
+            <span
+              lang={lang === "bn" ? "bn" : undefined}
+              class={lang === "bn" ? "font-bangla" : undefined}
+            >
+              {nextLesson.title}
+            </span>{" "}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+
         {onPracticeMistakes !== null && mistakes.length > 0 && (
           <button
             type="button"
@@ -257,6 +279,15 @@ export default function PracticeResults({
             numerals,
           }}
         />
+
+        {lessonsHref !== null && (
+          <a
+            href={lessonsHref}
+            class="self-center px-2 py-2 text-sm font-medium text-accent transition-opacity duration-150 ease-out hover:opacity-80"
+          >
+            {t("lesson.allLessons")}
+          </a>
+        )}
       </div>
     </section>
   );

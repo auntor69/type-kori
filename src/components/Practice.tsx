@@ -85,6 +85,8 @@ export interface LessonRun {
   title: string;
   passAccuracy: number;
   texts: PracticeText[];
+  /** The next lesson on the path, when there is one; the results panel links to it. */
+  next?: { href: string; title: string } | null;
 }
 
 interface Props {
@@ -1997,6 +1999,8 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
           failReason={failReason}
           previousBest={previousBest}
           passAccuracy={lesson === undefined ? null : lesson.passAccuracy}
+          nextLesson={lesson?.next ?? null}
+          lessonsHref={lesson === undefined ? null : localizePath("/lessons", lang)}
           mistakes={mistakes}
           committed={session.committed}
           wordHistory={wordHistory}

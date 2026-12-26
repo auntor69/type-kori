@@ -45,6 +45,7 @@ const listSchema = {
       data-lang={lang}
       data-passed-label={copy.passedLabel}
       data-best-label={copy.bestLabel}
+      data-start-label={copy.startHereLabel}
     >
       {lessons.map((lesson) => (
         <li>
@@ -57,6 +58,11 @@ const listSchema = {
               <span class="text-xs font-semibold uppercase tracking-wide text-accent">
                 {localizedDigits(lesson.order, lang)}
               </span>
+              <span
+                data-lesson-start
+                hidden
+                class="rounded-pill bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-on-accent"
+              ></span>
               <span
                 data-lesson-passed
                 hidden
@@ -85,19 +91,36 @@ const listSchema = {
   <script>
     import { loadLessonProgress } from "../../lib/lessonProgress";
 
-    // The cards are prerendered; this only adds the learner's own mark to a
-    // card once the record exists: passed (with the best accuracy), or the best
-    // accuracy so far for a lesson attempted but not yet passed.
+    // The cards are prerendered; this only adds the learner's own marks: the
+    // "start here" pill on the first lesson whose pass criterion is still open,
+    // and on every attempted card the pass (with the best accuracy) or the best
+    // accuracy so far.
     const index = document.querySelector<HTMLElement>("[data-tk-lesson-index]");
     if (index !== null) {
       const locale = index.dataset.lang === "en" ? "en-GB" : "bn-BD";
       const passedLabel = index.dataset.passedLabel ?? "";
       const bestLabel = index.dataset.bestLabel ?? "";
+      const startLabel = index.dataset.startLabel ?? "";
       const progress = loadLessonProgress();
       const percent = (value: number) =>
         `${value.toLocaleString(locale, { maximumFractionDigits: 1 })}%`;
+      const cards = [...index.querySelectorAll<HTMLElement>("[data-lesson-id]")];
 
-      for (const card of index.querySelectorAll<HTMLElement>("[data-lesson-id]")) {
+      // The first card on the path whose pass criterion is not met yet is where a
+      // learner should start; when every lesson is passed, none is marked.
+      const start = cards.find((card) => {
+        const record = progress[card.dataset.lessonId ?? ""];
+        return record === undefined || record.completedAt === null;
+      });
+      if (start !== undefined) {
+        const pill = start.querySelector<HTMLElement>("[data-lesson-start]");
+        if (pill !== null) {
+          pill.textContent = startLabel;
+          pill.hidden = false;
+        }
+      }
+
+      for (const card of cards) {
         const record = progress[card.dataset.lessonId ?? ""];
         if (record === undefined) continue;
 
