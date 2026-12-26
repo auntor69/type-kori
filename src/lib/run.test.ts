@@ -13,6 +13,7 @@ import {
   STREAM_BUFFER,
   STREAM_EXTENSION,
   STREAM_HEAD,
+  streamWindow,
   testTypeFor,
   type WordBankHandle,
 } from "./run";
@@ -78,6 +79,43 @@ describe("buildVocabulary", () => {
     expect(all.size).toBeGreaterThan(hard.size);
     expect([...easy].some((word) => !hard.has(word))).toBe(true);
     expect([...hard].some((word) => !easy.has(word))).toBe(true);
+  });
+});
+
+describe("streamWindow", () => {
+  it("keeps the wide window: a line of context, three lines ahead", () => {
+    expect(streamWindow(0, 100, { allLines: true, narrow: false })).toEqual({ start: 0, end: 36 });
+    expect(streamWindow(20, 100, { allLines: true, narrow: false })).toEqual({ start: 8, end: 56 });
+    // Near the end the window stops at the last word.
+    expect(streamWindow(95, 100, { allLines: true, narrow: false })).toEqual({
+      start: 83,
+      end: 100,
+    });
+  });
+
+  it("keeps a compact, steady window on a phone", () => {
+    // Ten words before typing, twelve once the context has filled in.
+    expect(streamWindow(0, 72, { allLines: true, narrow: true })).toEqual({ start: 0, end: 10 });
+    expect(streamWindow(2, 72, { allLines: true, narrow: true })).toEqual({ start: 0, end: 12 });
+
+    // From then on the block holds twelve words and the active word is always
+    // the third one, so the block does not grow or jump while typing.
+    for (let index = 3; index < 60; index += 1) {
+      const view = streamWindow(index, 72, { allLines: true, narrow: true });
+      expect(view.end - view.start).toBe(12);
+      expect(index - view.start).toBe(2);
+    }
+  });
+
+  it("keeps one word of context in single-line mode, whatever the width", () => {
+    expect(streamWindow(5, 100, { allLines: false, narrow: true })).toEqual({ start: 4, end: 17 });
+    expect(streamWindow(5, 100, { allLines: false, narrow: false })).toEqual({ start: 4, end: 17 });
+  });
+
+  it("clamps to the target and never returns a negative start", () => {
+    expect(streamWindow(0, 0, { allLines: true, narrow: true })).toEqual({ start: 0, end: 0 });
+    expect(streamWindow(8, 5, { allLines: true, narrow: false })).toEqual({ start: 0, end: 5 });
+    expect(streamWindow(-3, 10, { allLines: true, narrow: false })).toEqual({ start: 0, end: 10 });
   });
 });
 

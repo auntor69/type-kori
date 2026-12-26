@@ -8,9 +8,11 @@
   "author": "Auntor",
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run build:dictionary && astro build",
+    "build": "bun run build:dictionary && bun run build:wordbank && astro build",
     "build:dictionary": "bun scripts/build-dictionary.ts",
     "check:dictionary": "bun scripts/build-dictionary.ts --check",
+    "build:wordbank": "bun scripts/build-wordbank.ts",
+    "check:wordbank": "bun scripts/build-wordbank.ts --check",
     "preview": "astro preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "oxlint src scripts",

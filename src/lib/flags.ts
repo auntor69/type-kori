@@ -481,13 +481,36 @@ export function flagTheme(country: FlagCountry): ThemeDef {
   };
 }
 
-/** Every flag theme, in the same order as the table, derived exactly once. */
-export const flagThemes: readonly ThemeDef[] = flagCountries.map(flagTheme);
+let cachedFlagThemes: readonly ThemeDef[] | null = null;
+
+/**
+ * Every flag theme, in the same order as the table, derived on first use.
+ *
+ * Deriving all 196 palettes costs tens of milliseconds, so nothing does it at
+ * import time: `isFlagThemeId` answers validation from the table alone, and
+ * `flagThemeFor` builds just the one flag a stored choice names.
+ */
+export function allFlagThemes(): readonly ThemeDef[] {
+  cachedFlagThemes ??= flagCountries.map(flagTheme);
+  return cachedFlagThemes;
+}
+
+/** True when `value` names a flag in the table, without deriving a palette. */
+export function isFlagThemeId(value: string): boolean {
+  if (!value.startsWith("flag-")) return false;
+  const code = value.slice("flag-".length);
+  return flagCountries.some((country) => country.code === code);
+}
+
+/** One flag theme by id, derived for that flag only; undefined for an unknown id. */
+export function flagThemeFor(value: string): ThemeDef | undefined {
+  if (!value.startsWith("flag-")) return undefined;
+  const code = value.slice("flag-".length);
+  const country = flagCountries.find((entry) => entry.code === code);
+  return country === undefined ? undefined : flagTheme(country);
+}
 
 /** Contrast of a theme's text against its own background, for the test. */
 export function themeTextContrast(theme: ThemeDef): number {
   return contrastRatio(theme.text, theme.bg);
 }
-
-/** Flag theme id → theme, so the picker and the command parser agree. */
-export const flagThemeById = new Map(flagThemes.map((theme) => [theme.id, theme]));

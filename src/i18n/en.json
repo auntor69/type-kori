@@ -386,6 +386,7 @@
   "lesson.failed": "Not passed yet; 90% accuracy is the bar.",
   "lesson.bestAccuracy": "Best",
   "lesson.nextDrill": "Another drill",
+  "lesson.nextLesson": "Next lesson",
   "lesson.allLessons": "All lessons",
   "lesson.goHome": "Back to home",
 

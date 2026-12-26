@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { HASANTA, splitClusters } from "../engine/unicode";
+import commonWords from "../../content/common-words.json";
+import { HASANTA, splitClusters, splitWords } from "../engine/unicode";
 import { practiceTexts } from "./texts";
-import { EASY_MAX_CLUSTERS, isPlainWord, streamVocabulary, wordDifficulty } from "./vocabulary";
+import {
+  classifyWords,
+  EASY_MAX_CLUSTERS,
+  isPlainWord,
+  streamVocabulary,
+  wordDifficulty,
+} from "./vocabulary";
 
 describe("the live word bank", () => {
   it("is plain Bangla words only, each listed once", () => {
@@ -69,5 +76,21 @@ describe("the live word bank", () => {
     expect(all.has("আমি")).toBe(true);
     expect(all.has("বাজার")).toBe(true);
     expect(all.has("ধন্যবাদ")).toBe(true);
+  });
+
+  it("ships the exact bank the content sources classify to", () => {
+    // The app imports the generated `word-bank.json` so no page load has to
+    // classify a thousand words. This is the guard that the file cannot drift
+    // from its sources: `bun run build:wordbank` writes it, and a fresh run of
+    // the same classification here must match it word for word, bucket for bucket.
+    const entries = (commonWords as unknown as { entries: [string, string][] }).entries;
+    const fresh = classifyWords([
+      ...entries.map(([, bangla]) => bangla),
+      ...practiceTexts.flatMap((text) => splitWords(text.text)),
+    ]);
+
+    expect([...streamVocabulary("easy")]).toEqual(fresh.easy);
+    expect([...streamVocabulary("medium")]).toEqual(fresh.medium);
+    expect([...streamVocabulary("hard")]).toEqual(fresh.hard);
   });
 });

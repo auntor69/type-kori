@@ -57,6 +57,7 @@ import {
   createRun,
   extendStream,
   STREAM_BUFFER,
+  streamWindow,
   testTypeFor,
   type RunModel,
 } from "../lib/run";
@@ -129,6 +130,15 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
   const [stopOnErrorWord, setStopOnErrorWord] = useState(false);
   const [storedDifficulty, setStoredDifficulty] = useState<Difficulty | "all">("all");
   const [showAllLines, setShowAllLines] = useState(true);
+  // A phone draws a compact stream window — about three lines, the height the
+  // empty page already reserves — so the words fit the screen, the live stats
+  // below them do not move when the first words arrive, and the first render is
+  // cheap. The breakpoint is the one that caps the typing size in global.css;
+  // it is read lazily so a live page's first draw already uses the right
+  // window. Lessons and other fixed targets ignore it.
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches,
+  );
   const [numerals, setNumerals] = useState<"latin" | "bengali">("latin");
   const [sound, setSound] = useState<"off" | "click" | "error" | "both">("off");
   const [wordGoal, setWordGoal] = useState<number | null>(null);
@@ -187,8 +197,12 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
       // and draws its random first text in the mount effect below.
       seed,
       difficulty: lesson === undefined ? "easy" : "all",
-      infinite,
-      vocabulary,
+      // On a live page the first pass paints no words at all and the mount
+      // effect below immediately draws the random streaming run. Keeping this
+      // placeholder a cheap fixed run (no word bank to build, no line to draw)
+      // keeps that throwaway pass out of the load's long tasks.
+      infinite: live ? false : infinite,
+      vocabulary: live ? undefined : vocabulary,
       funbox: "none",
     }),
   );
@@ -278,6 +292,16 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
       }),
     );
     setLiveReady(true);
+  }, []);
+
+  // Keep the compact window in step with the viewport when a phone is rotated
+  // or a window is resized across the breakpoint.
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 640px)");
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   // The correction index is fetched the first time built-in mode is in play, and
@@ -1143,7 +1167,11 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
   useEffect(() => {
     const { bank, session } = model;
     if (bank === null) return;
-    if (session.state === "finished") return;
+    // Nothing to top up until the first keystroke: the opening batch is already
+    // a full block, so a fresh page does not re-render just to extend a target
+    // nobody has started typing yet. The first keystroke flips the state to
+    // running and the effect runs again, still with the whole block in hand.
+    if (session.state !== "running") return;
     if (session.target.length - session.committed.length > 3 * STREAM_BUFFER) return;
 
     setModel((current) => {
@@ -1226,12 +1254,15 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
     if (!session.committed[index].correct) break;
     combo += 1;
   }
-  // The rendered window: enough committed context to read back, and about
-  // three lines of pending words at the fluid page width so the block looks
-  // filled out. Rendering the whole target would grow without bound in an
-  // infinite run.
-  const windowStart = Math.max(0, activeIndex - (showAllLines ? 12 : 1));
-  const windowEnd = Math.min(session.target.length, activeIndex + (showAllLines ? 36 : 12));
+  // The rendered window: enough committed context to read back, and pending
+  // words to read ahead. A streaming run on a phone narrows it to a compact
+  // block of about three lines (`streamWindow`); a fixed target — a lesson, a
+  // paste, a drill — keeps the full window at every width. Rendering the whole
+  // target would grow without bound in an infinite run.
+  const { start: windowStart, end: windowEnd } = streamWindow(activeIndex, session.target.length, {
+    allLines: showAllLines,
+    narrow: narrow && infinite,
+  });
   const view = renderProgress(
     session.target.slice(windowStart, windowEnd),
     session.committed.slice(windowStart, windowEnd),
@@ -1728,6 +1759,7 @@ export default function Practice({ lang, seed = 1, lesson, live = false }: Props
         <div
           ref={wordsRef}
           data-tk-words
+          data-tk-live={live ? "" : undefined}
           lang="bn"
           role="group"
           aria-label={t("practice.typingArea")}

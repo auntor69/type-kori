@@ -10,26 +10,33 @@
  * Bangla word each one means (1,072 distinct words), and the same file builds
  * the correction index built-in mode reads, so every one of those words is
  * typeable there. That list plus the plain words of the practice sentences is
- * the bank now.
+ * the bank.
  *
  * A word's difficulty is a property of its shape, not of the passage it came
  * from. Short words with no conjunct are easy, longer words without one are
  * medium, and a word with a conjunct (a hasanta joining two consonants) is
  * hard — the hardest thing to type in Bangla. The rule is a pure function and
  * the tests pin the bucket sizes, so no difficulty can silently empty.
+ *
+ * The bank itself is not built on page load. Classifying every candidate means
+ * normalizing and cluster-splitting more than a thousand words — measured at
+ * about 23 ms, which under a phone's throttled CPU is a visible slice of the
+ * first load. So `scripts/build-wordbank.ts` runs `classifyWords` at build time
+ * and writes the result to `src/content/word-bank.json`; the app only imports
+ * that file, which also drops the Roman spellings and the other fields of
+ * `common-words.json` from the bundle. `bun run check:wordbank` (and a unit
+ * test) fail when the shipped file no longer matches its sources.
  */
 
-import commonWords from "../../content/common-words.json";
 import type { Difficulty } from "../engine/text/provider";
 import {
   HASANTA,
   classifyCodePoint,
   normalizeText,
   splitClusters,
-  splitWords,
   type CharClass,
 } from "../engine/unicode";
-import { practiceTexts } from "./texts";
+import shippedBank from "./word-bank.json";
 
 /** A simple word is one with no conjunct and at most this many clusters. */
 export const EASY_MAX_CLUSTERS = 3;
@@ -65,34 +72,28 @@ export function wordDifficulty(word: string): Difficulty {
   return splitClusters(word).length <= EASY_MAX_CLUSTERS ? "easy" : "medium";
 }
 
-interface CommonWordsFile {
-  entries: [string, string][];
+/** One bucket per difficulty, before `all` is joined from them. */
+export interface WordBankBuckets {
+  easy: string[];
+  medium: string[];
+  hard: string[];
 }
 
-/** The Bangla side of the curated everyday spellings, in file order. */
-function curatedWords(): string[] {
-  const parsed = commonWords as unknown as CommonWordsFile;
-  return parsed.entries.map(([, bangla]) => bangla);
-}
-
-/** The plain-word tokens of every shipped practice sentence. */
-function practicedWords(): string[] {
-  const words: string[] = [];
-  for (const text of practiceTexts) words.push(...splitWords(text.text));
-  return words;
-}
-
-type WordBank = Record<Difficulty | "all", readonly string[]>;
-
-let cachedBank: WordBank | null = null;
-
-function buildBank(): WordBank {
+/**
+ * Sort candidate words into the three buckets: normalize each, drop anything
+ * that is not a plain Bangla word, keep the first spelling of every word, and
+ * classify the rest by shape. Order is preserved, so the shipped
+ * `word-bank.json` is a pure function of its sources and the build script can
+ * regenerate it byte for byte. Only the build script and the tests call this;
+ * the app reads the generated file.
+ */
+export function classifyWords(candidates: Iterable<string>): WordBankBuckets {
   const easy: string[] = [];
   const medium: string[] = [];
   const hard: string[] = [];
   const seen = new Set<string>();
 
-  for (const candidate of [...curatedWords(), ...practicedWords()]) {
+  for (const candidate of candidates) {
     const word = normalizeText(candidate);
     if (!isPlainWord(word) || seen.has(word)) continue;
     seen.add(word);
@@ -103,15 +104,23 @@ function buildBank(): WordBank {
     else hard.push(word);
   }
 
-  return { easy, medium, hard, all: [...easy, ...medium, ...hard] };
+  return { easy, medium, hard };
 }
+
+type WordBank = Record<Difficulty | "all", readonly string[]>;
+
+let cachedBank: WordBank | null = null;
 
 /**
  * The words a run at this difficulty may draw, each listed once. Every bucket
  * is a slice of one curated bank, so changing the difficulty changes the
- * shapes on screen without changing where the words come from.
+ * shapes on screen without changing where the words come from. `all` is joined
+ * from the three buckets on first use (a cheap copy, not the classification).
  */
 export function streamVocabulary(difficulty: Difficulty | "all"): readonly string[] {
-  cachedBank ??= buildBank();
+  if (cachedBank === null) {
+    const { easy, medium, hard } = shippedBank as WordBankBuckets;
+    cachedBank = { easy, medium, hard, all: [...easy, ...medium, ...hard] };
+  }
   return cachedBank[difficulty];
 }
