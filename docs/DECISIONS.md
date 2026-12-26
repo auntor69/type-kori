@@ -1133,7 +1133,10 @@ with the reason. Newest last.
   stream before the first keystroke. Mobile Lighthouse on the final build gave
   100, 100 and 96 in three runs on the same machine (TBT 80, 10 and 210 ms; CLS
   0.002, 0.002 and 0), against 84–89 for the previous head in the same noisy
-  session; desktop was 100 across the board.
+  session; desktop was 100 across the board. With the feature commits on top,
+  alternating runs against that perf-only build gave 95, 97 and 99 for the
+  final head (TBT 260, 200 and 140 ms; CLS 0) beside 98, 86 and 98 for the
+  perf-only build, so the features cost nothing measurable on the home page.
 - 2026-12-26 — **Lesson results lead to the next lesson, and the index marks
   where to start.** `LessonRun` gains `next?: { href, title } | null`, filled by
   each lesson page from `lessonNeighbors` at build time and carried to the
