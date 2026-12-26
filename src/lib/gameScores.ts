@@ -4,7 +4,7 @@
  * anywhere; a score is a local record of what this browser has seen.
  */
 
-import { isGameLevel, type GameLevel } from "./game";
+import type { GameLevel } from "./game";
 import {
   STORAGE_PREFIX,
   availableStorage,
@@ -15,6 +15,15 @@ import {
 
 export const GAME_SCORES_KEY = `${STORAGE_PREFIX}game`;
 
+/** The speeds the game offers. Checked here, rather than by importing the
+ * game's rulebook, so the backup and progress code — which the practice island
+ * loads — does not pull the game engine into its bundle. */
+const LEVELS: readonly string[] = ["easy", "normal", "hard"];
+
+function isScoreLevel(value: string): value is GameLevel {
+  return LEVELS.includes(value);
+}
+
 /** Best score for each speed. A missing speed has never been finished. */
 export type GameScoreMap = Partial<Record<GameLevel, number>>;
 
@@ -23,7 +32,7 @@ export function parseGameScores(raw: unknown): GameScoreMap {
 
   const map: GameScoreMap = {};
   for (const [level, value] of Object.entries(raw as Record<string, unknown>)) {
-    if (!isGameLevel(level)) continue;
+    if (!isScoreLevel(level)) continue;
     if (typeof value !== "number" || !Number.isFinite(value) || value < 0) continue;
     map[level] = Math.round(value);
   }
