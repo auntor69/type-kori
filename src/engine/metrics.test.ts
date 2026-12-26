@@ -10,6 +10,7 @@ import {
   countTargetClusters,
   formatDuration,
   keystrokesPerMinute,
+  speedSeries,
   wordsPerMinute,
 } from "./metrics";
 
@@ -154,6 +155,25 @@ describe("appendSpeedSample", () => {
     }
     expect(samples).toEqual([10, 20, 30, 40, 50]);
     expect(consistency(samples)).toBeGreaterThan(0);
+  });
+});
+
+describe("speedSeries", () => {
+  it("closes the samples with the final average when it is new", () => {
+    expect(speedSeries([40, 55], 60)).toEqual([40, 55, 60]);
+  });
+
+  it("does not repeat a final average the last sample already holds", () => {
+    expect(speedSeries([40, 60], 60)).toEqual([40, 60]);
+  });
+
+  it("gives no line for a run with fewer than two samples", () => {
+    expect(speedSeries([], 50)).toEqual([]);
+    expect(speedSeries([50], 60)).toEqual([]);
+  });
+
+  it("drops values that are not finite instead of plotting a gap", () => {
+    expect(speedSeries([40, Number.NaN, 60], Number.POSITIVE_INFINITY)).toEqual([40, 60]);
   });
 });
 

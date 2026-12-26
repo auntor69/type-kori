@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { targetWords } from "../../content/targetWords";
+import { streamVocabulary } from "../../content/vocabulary";
 import { compileRules, loadGrammar, transliterate } from "./phonetic";
 import { createWordDictionary, parseDictionary } from "./phoneticDictionary";
 import { characterFor, nextRomanKeys } from "./phoneticHint";
@@ -55,6 +56,27 @@ describe("the hint over the whole vocabulary", () => {
     if (unreachable.length > 0) {
       throw new Error(
         `${String(unreachable.length)} of ${String(targets.length)} target words could not be ` +
+          `spelled from the hint, e.g. ` +
+          unreachable
+            .slice(0, 5)
+            .map((word) => `${word} (${walk(word).buffer} → ${walk(word).produced})`)
+            .join(", "),
+      );
+    }
+  });
+
+  it("spells every word the live stream can offer", () => {
+    // The stream and the game draw from the everyday word bank, so built-in
+    // mode has to be able to type every word in it — otherwise a run would ask
+    // for a word its own engine cannot produce. The curated common spellings
+    // ship in the word list the engine reads, which is what makes this hold.
+    const words = streamVocabulary("all");
+    expect(words.length).toBeGreaterThan(1000);
+
+    const unreachable = words.filter((word) => walk(word).produced !== word);
+    if (unreachable.length > 0) {
+      throw new Error(
+        `${String(unreachable.length)} of ${String(words.length)} stream words could not be ` +
           `spelled from the hint, e.g. ` +
           unreachable
             .slice(0, 5)

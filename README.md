@@ -56,18 +56,18 @@ them as one JSON file.
 | | |
 |---|---|
 | **Endless stream** | Untimed runs never run out — a fresh line of words is generated whenever the caret gets near the end, keeping up with 100+ WPM typists without a single visual jump. |
-| **Live random text** | Every visit draws its own first run in the browser, so no two visitors start on the same words. Every new test takes a fresh random seed; only a lesson drill, a daily challenge or a shared link is fixed. |
+| **Live random text** | Every visit draws its own first run in the browser, so no two visitors start on the same words. The stream draws from an everyday bank of 1,124 Bangla words, bucketed by shape: simple short words, longer simple words, and words with conjuncts. Every new test takes a fresh random seed; only a lesson drill, a daily challenge or a shared link is fixed. |
 | **Time / words / zen** | 15/30/60/120/300-second runs (five minutes for a job-test run), 10/25/50/100-word goals that end exactly at the goal, or the endless zen stream (`Tab` ends it). |
-| **24 lessons** | A path from the vowels to conjuncts, numbers, everyday words, punctuation, formal writing and long job-test passages — fixed drills, untimed, passed at 90% accuracy. |
+| **24 lessons** | A path from the vowels to conjuncts, numbers, everyday words, punctuation, formal writing and long job-test passages — fixed drills, untimed, passed at 90% accuracy. The lessons index marks each lesson you have passed and shows your best accuracy; every lesson links to the previous and next one. |
 | **Your own text** | A small named library of your own Bangla passages (12–1200 characters, ASCII or Bengali numerals — the other set can be repaired in with one click). Stored on your device, never uploaded. |
-| **Typing game** | `/game`: words fall, you type them before they land. Three speeds, one point per cluster, three lives. Same vocabulary as the endless stream. |
+| **Typing game** | `/game`: words fall, you type them before they land. Three speeds, one point per cluster, three lives. Same vocabulary as the endless stream, with easy words on easy, medium words on normal and the whole bank on hard. |
 | **Share a result** | A finished run becomes a 1200x630 PNG card, painted in the browser. No upload, no service — the file is yours. |
 | **Shareable links** | Time, words, funbox, difficulty, layout and a custom text all fit in the query string, so one link opens one exact exercise. |
 | **Keyboard guide** | `/keyboard` documents both input modes, and its tables are generated from the phonetic grammar — the tool and its documentation cannot disagree. |
 | **Funboxes** | Twist the stream: Bengali numerals, punctuation, reversed words, or a memory mode that hides the words ahead. |
 | **261 themes** | Built-ins, community classics, and one palette for every country flag — every one contrast checked. Star them, export them. |
 | **Command bar** | `Ctrl+K` palette and `Ctrl+/` command line share one grammar: `theme dracula · time 60 · words 25 · funbox numbers · goto progress`. |
-| **Honest progress** | Personal bests per test type, streaks, 21 badges, a miss-rate heat grid and the speed trend. |
+| **Honest progress** | Personal bests per test type, streaks, 21 badges, a miss-rate heat grid, the speed trend, and a speed chart of the run on the results screen. |
 | **Weak-key drills** | One focused drill over the clusters you mistype most. |
 | **Practice missed words** | The results screen offers a short drill built from the words this run got wrong, so a mistake leads straight to practice. |
 | **Offline PWA** | Install it and it works with no network at all. Nothing is fetched from a third-party server at runtime. |
@@ -298,7 +298,10 @@ On top of that sits `content/common-words.json`, an original CC0 curation of
 `bari` → বাড়ি, `korte` → করতে, `shikkha` → শিক্ষা, `dhonnobad` → ধন্যবাদ) with
 the common word they mean. 697 of them change the rules' answer and always win,
 even when the rules already produce some other real word; the build skips any
-mapping that would shadow one of the app's own practice words.
+mapping that would shadow one of the app's own practice words. The same curated
+list is the main source of the live practice word bank
+(`src/content/vocabulary.ts`), so the words a learner meets in the stream are
+the words built-in mode can spell.
 
 The list is fetched on demand and cached by the service worker, so built-in mode
 works offline after one visit and system-keyboard users never download it.

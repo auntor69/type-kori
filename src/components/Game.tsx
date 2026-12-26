@@ -12,6 +12,7 @@ import {
   backspaceTyped,
   createGame,
   gameSummary,
+  gameVocabulary,
   isGameOver,
   resumeGame,
   setTyped,
@@ -41,8 +42,9 @@ const SECONDARY_BUTTON = `${BUTTON_BASE} border border-border bg-surface font-me
  * Falling words: type each word before it reaches the bottom of the field.
  *
  * The words are drawn from the same curated vocabulary the endless practice
- * stream uses, so this is the same material under a clock rather than a separate
- * word list. Three things are worth knowing about how it works:
+ * stream uses — the easy level from the easy bucket, normal from medium and
+ * hard from the whole bank — so this is the same material under a clock rather
+ * than a separate word list. Three things are worth knowing about how it works:
  *
  *   - the fall is a CSS animation (`tk-fall` in `src/styles/global.css`) whose
  *     duration is the level's `fallMs`. The island ticks ten times a second only
@@ -109,7 +111,7 @@ export default function Game({ lang }: Props) {
   const start = () => {
     const config = GAME_LEVELS[level];
     const queue = drawWords(
-      createWordBank(buildVocabulary("all")),
+      createWordBank(buildVocabulary(gameVocabulary(level))),
       config.total,
       Date.now() % 0x7fff_ffff,
     );

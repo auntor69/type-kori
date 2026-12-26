@@ -6,6 +6,7 @@ import {
   backspaceTyped,
   createGame,
   gameSummary,
+  gameVocabulary,
   isGameLevel,
   isGameOver,
   laneFor,
@@ -28,6 +29,14 @@ function game(
 
 /** The first tick, which sends the first word in. */
 const OPENED = tick(game(), 1_000);
+
+describe("the level word bank", () => {
+  it("gives each speed its own slice of the bank, from easy words to the whole bank", () => {
+    expect(gameVocabulary("easy")).toBe("easy");
+    expect(gameVocabulary("normal")).toBe("medium");
+    expect(gameVocabulary("hard")).toBe("all");
+  });
+});
 
 describe("starting a round", () => {
   it("sends the first word in only when the field is looked at", () => {

@@ -335,3 +335,16 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   lesson offers **Practice missed words** to drill the words it got wrong. The
   curated everyday spelling list grows to 1,149 entries (697 shipped); the
   dictionary index is 11,896 spellings, 385 KiB.
+- 2026-12-25 — the live word bank and the learning path. The free-practice
+  stream and the typing game now draw from an everyday bank of 1,124 words —
+  782 easy (no conjunct, up to three clusters), 113 medium (no conjunct, longer)
+  and 229 hard (with a conjunct) — built from `content/common-words.json` and
+  the practice texts instead of the 39 easy / 132 total distinct words those
+  texts alone held. Every word of the bank is held to built-in mode by a test.
+  The game maps its speeds onto the same buckets (easy → easy, normal → medium,
+  hard → all). The results screen draws a speed chart of the run's per-second
+  samples through the shared `SpeedChart` component. The lessons index marks a
+  passed lesson with its best accuracy (and the best so far for one attempted
+  but not passed), and every lesson page links to the previous and next lesson.
+  Lesson progress moved to `src/lib/lessonProgress.ts` so the lessons index can
+  read it without loading the rest of the progress code.

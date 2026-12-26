@@ -34,8 +34,14 @@ function fixedText(): PracticeText {
 }
 
 describe("buildVocabulary", () => {
-  it("draws from the curated practice sentences", () => {
-    expect(vocabulary.length).toBeGreaterThan(50);
+  it("draws from the everyday word bank, not only the practice sentences", () => {
+    // The practice sentences alone hold 132 distinct words and only 39 easy
+    // ones; the bank adds the curated everyday word list, so a live test has
+    // hundreds of words to draw before it repeats anything.
+    expect(vocabulary.length).toBeGreaterThan(1000);
+    expect(buildVocabulary("easy").length).toBeGreaterThan(500);
+    expect(buildVocabulary("medium").length).toBeGreaterThan(50);
+    expect(buildVocabulary("hard").length).toBeGreaterThan(100);
     expect(vocabulary.every((word) => word.trim().length > 0)).toBe(true);
   });
 
@@ -43,11 +49,14 @@ describe("buildVocabulary", () => {
     // Bare letters, syllable fragments, conjunct studies and digit tokens are
     // lesson material; a free-practice stream must type language, not the
     // alphabet. These shapes all exist in the drills and none in the stream.
-    for (const fragment of ["ক", "খ", "কা", "কি", "র্ক", "০", "১০"]) {
+    // (কি is left out on purpose: it is also an everyday word, `ki` → কি, and
+    // the curated word list is where it comes from — not a drill fragment.)
+    for (const fragment of ["ক", "খ", "কা", "র্ক", "০", "১০"]) {
       expect(vocabulary, fragment).not.toContain(fragment);
     }
-    // Real words from the practice texts are all still in.
+    // Real words from the practice texts and the everyday list are all in.
     expect(vocabulary).toContain("বাংলা");
+    expect(vocabulary).toContain("কি");
   });
 
   it("narrows to a difficulty without emptying", () => {

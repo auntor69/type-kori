@@ -4,6 +4,28 @@ All notable changes to Type Kori are recorded in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The live practice stream and the typing game now draw from an everyday bank
+  of 1,124 Bangla words, built from the curated everyday list
+  (`content/common-words.json`) and the plain words of the practice sentences.
+  The practice sentences alone held 132 distinct words and only 39 in the easy
+  set; the bank is split by word shape: 782 easy (no conjunct, up to three
+  clusters), 113 medium (no conjunct, longer) and 229 hard (with a conjunct).
+  Every word of the bank is checked to be typeable in built-in phonetic mode.
+- The typing game's three speeds draw from matching buckets: easy words on
+  easy, medium words on normal, the whole bank on hard.
+- Results screen: a speed chart of the run's per-second samples, closed with
+  the final average and drawn by the same hand-rolled SVG chart the progress
+  page uses.
+- Lessons index: each card now shows the learner's own mark — **Passed** with
+  the best accuracy, or **Best** accuracy for a lesson attempted but not yet
+  passed.
+- Lesson pages: previous and next lesson links, with the lesson names, at the
+  foot of the page.
+
 ## [0.1.0] — 2026-12-23
 
 First public release of the static Bangla typing trainer
