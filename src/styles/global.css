@@ -169,9 +169,23 @@
 
 /* Live free practice draws its first words in the browser, so the server sends
    the words area empty. Hold the height of the first lines until the words
-   arrive, so the page does not jump when they do. */
-.typing-text:empty {
+   arrive, so the page does not jump when they do. The live area keeps the same
+   floor once it has words: a compact phone stream is about three lines tall, so
+   the live stats below it stay where they were instead of sliding down as the
+   words fill in. */
+.typing-text:empty,
+.typing-text[data-tk-live] {
   min-height: calc(3em * var(--typing-leading) + 3.5rem);
+}
+
+/* On a phone the compact live stream holds ten words in a narrow window: three
+   lines in the Bangla face, but the fallback face during a slow font load can
+   wrap the same words onto a fourth. Reserve four lines for the live stream so
+   the stats below hold still in the empty, fallback and loaded states alike. */
+@media (max-width: 640px) {
+  .typing-text[data-tk-live] {
+    min-height: 15.5rem;
+  }
 }
 
 /* The gliding bar caret: one absolutely positioned bar that slides between

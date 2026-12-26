@@ -59,6 +59,12 @@ jobs:
       - name: Word list is up to date
         run: bun run check:dictionary
 
+      # The live word bank is generated from the everyday word list and the
+      # practice sentences; this fails when the sources changed and the
+      # committed bank did not.
+      - name: Live word bank is up to date
+        run: bun run check:wordbank
+
       - name: Authorship check (changed commits)
         if: github.event_name == 'pull_request'
         env:

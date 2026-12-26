@@ -210,6 +210,8 @@ Other scripts:
 | `bun run validate:text` | Content validator: characters, encodings, review flags |
 | `bun run build:dictionary` | Rebuild the correction index built-in mode consults (`public/dictionary/bn.txt`) |
 | `bun run check:dictionary` | Fail when that file is out of date against the app's vocabulary (CI runs it) |
+| `bun run build:wordbank` | Rebuild the live word bank buckets (`src/content/word-bank.json`) |
+| `bun run check:wordbank` | Fail when the word bank is out of date against its sources (CI runs it) |
 
 Pages: `/` (practice), `/lessons` (the twenty-four-lesson path, one page per lesson),
 `/game` (the arcade mode), `/progress` (history and data), `/keyboard` (input
@@ -300,8 +302,10 @@ the common word they mean. 697 of them change the rules' answer and always win,
 even when the rules already produce some other real word; the build skips any
 mapping that would shadow one of the app's own practice words. The same curated
 list is the main source of the live practice word bank
-(`src/content/vocabulary.ts`), so the words a learner meets in the stream are
-the words built-in mode can spell.
+(`src/content/word-bank.json`, written by `bun run build:wordbank` from the
+rules in `src/content/vocabulary.ts`), so the words a learner meets in the stream
+are the words built-in mode can spell. The bank ships as JSON so the browser
+reads its three buckets instead of classifying every word on each visit.
 
 The list is fetched on demand and cached by the service worker, so built-in mode
 works offline after one visit and system-keyboard users never download it.

@@ -10,7 +10,7 @@
  */
 
 import { mix } from "./colors";
-import { flagThemes } from "./flags";
+import { allFlagThemes, flagThemeFor, isFlagThemeId } from "./flags";
 
 export interface ThemeDef {
   id: string;
@@ -781,12 +781,23 @@ export const themes: readonly ThemeDef[] = [
 
 export type ThemeId = (typeof themes)[number]["id"] | `flag-${string}`;
 
-export const allThemes: readonly ThemeDef[] = [...themes, ...flagThemes];
+let cachedAllThemes: readonly ThemeDef[] | null = null;
 
-const themeIds = new Set<string>(allThemes.map((theme) => theme.id));
+/**
+ * Every theme, the built-ins first and then one per flag, built on first use.
+ * Building the flag palettes is real work, so startup paths never touch this:
+ * validation uses `isThemeId`, a stored choice uses `getTheme`, and only the
+ * pickers ask for the whole catalogue.
+ */
+export function allThemes(): readonly ThemeDef[] {
+  cachedAllThemes ??= [...themes, ...allFlagThemes()];
+  return cachedAllThemes;
+}
+
+const builtinIds = new Set<string>(themes.map((theme) => theme.id));
 
 export function isThemeId(value: unknown): value is ThemeId {
-  return typeof value === "string" && themeIds.has(value);
+  return typeof value === "string" && (builtinIds.has(value) || isFlagThemeId(value));
 }
 
 /** The name to show: an explicit label, the flag name, or the bare id. */
@@ -812,7 +823,7 @@ export function searchThemes(
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const favouriteSet = new Set(favourites);
 
-  return allThemes.filter((theme) => {
+  return allThemes().filter((theme) => {
     if (category === "favourites") {
       if (!favouriteSet.has(theme.id)) return false;
     } else if (category !== "all" && themeCategoryOf(theme) !== category) {
@@ -826,7 +837,7 @@ export function searchThemes(
 }
 
 export function getTheme(id: string): ThemeDef {
-  return allThemes.find((theme) => theme.id === id) ?? themes[0];
+  return themes.find((theme) => theme.id === id) ?? flagThemeFor(id) ?? themes[0];
 }
 
 /**

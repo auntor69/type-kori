@@ -224,9 +224,11 @@ export default function SiteControls({ lang }: Props) {
     });
   };
 
+  // The theme catalogue, and with it every flag palette, is only built once the
+  // drawer is open on its theme tab: hydrating idle controls must not pay for it.
   const filteredThemes = useMemo(
-    () => searchThemes(query, category, settings.themeFavourites),
-    [query, category, settings.themeFavourites],
+    () => (open && tab === "theme" ? searchThemes(query, category, settings.themeFavourites) : []),
+    [open, tab, query, category, settings.themeFavourites],
   );
 
   const notOff = (value: number) => (value === 0 ? t("settings.disabled") : String(value));
@@ -627,7 +629,7 @@ export default function SiteControls({ lang }: Props) {
                   ))}
 
                   <span class="ms-auto text-[0.7rem] tabular-nums text-muted">
-                    {filteredThemes.length}/{allThemes.length}
+                    {filteredThemes.length}/{allThemes().length}
                   </span>
                 </div>
 

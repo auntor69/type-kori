@@ -135,6 +135,9 @@ export default function CommandBar({ lang }: Props) {
   };
 
   const entries = useMemo<Entry[]>(() => {
+    // Nothing is shown while the bar is closed. The list searches themes, which
+    // builds every flag palette, so it must wait until the bar really opens.
+    if (mode === "closed") return [];
     const list: Entry[] = [];
 
     // Test type.
@@ -296,7 +299,7 @@ export default function CommandBar({ lang }: Props) {
     });
 
     return list;
-  }, [query, settings, lang, t]);
+  }, [mode, query, settings, lang, t]);
 
   const filtered = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -341,8 +344,6 @@ export default function CommandBar({ lang }: Props) {
       choose(active);
     }
   };
-
-  const totalThemes = allThemes.length;
 
   return (
     <>
@@ -488,7 +489,7 @@ export default function CommandBar({ lang }: Props) {
                 <kbd class="keycap">Ctrl</kbd> <kbd class="keycap">/</kbd> {t("command.hintLine")}
               </span>
               <span>
-                {totalThemes} {t("command.themes")}
+                {allThemes().length} {t("command.themes")}
               </span>
             </div>
           </div>

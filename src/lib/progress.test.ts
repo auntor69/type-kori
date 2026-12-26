@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { WordResult } from "../engine/compare";
+import { loadGameScores, recordGameScore } from "./gameScores";
 import {
   BACKUP_APP,
   BACKUP_VERSION,
@@ -341,6 +342,7 @@ describe("the backup file", () => {
     expect(backup?.runs).toEqual([]);
     expect(backup?.errorMap).toEqual({});
     expect(backup?.lessons).toEqual({});
+    expect(backup?.game).toEqual({});
     expect(backup?.exportedAt).toBe(0);
   });
 
@@ -362,6 +364,21 @@ describe("the backup file", () => {
     });
   });
 
+  it("carries game best scores, and restores them", () => {
+    const source = seededStorage();
+    recordGameScore("easy", 18, source);
+    recordGameScore("hard", 42, source);
+
+    expect(createBackup(source).game).toEqual({ easy: 18, hard: 42 });
+
+    const target = createMemoryStorage();
+    const backup = parseBackup(JSON.parse(JSON.stringify(createBackup(source))) as unknown);
+    expect(backup).not.toBeNull();
+    applyBackup(backup as NonNullable<typeof backup>, target);
+
+    expect(loadGameScores(target)).toEqual({ easy: 18, hard: 42 });
+  });
+
   it("writes a backup over the current state", () => {
     const target = createMemoryStorage();
     const backup = parseBackup({
@@ -371,6 +388,7 @@ describe("the backup file", () => {
       settings: { theme: "paper" },
       runs: [makeRun({ id: "imported" })],
       errorMap: { খ: { missed: 1, seen: 1 } },
+      game: { hard: 34 },
     });
 
     expect(backup).not.toBeNull();
@@ -378,6 +396,7 @@ describe("the backup file", () => {
     expect(loadSettings(target).theme).toBe("paper");
     expect(loadRuns(target).map((run) => run.id)).toEqual(["imported"]);
     expect(loadErrorMap(target)).toEqual({ খ: { missed: 1, seen: 1 } });
+    expect(loadGameScores(target)).toEqual({ hard: 34 });
   });
 
   it("names the file after the export date", () => {

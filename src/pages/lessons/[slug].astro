@@ -137,6 +137,7 @@ const lessonSchema = {
           title: lesson.title[lang],
           passAccuracy: PASS_ACCURACY,
           texts,
+          next: next === null ? null : { href: lessonHref(next, lang), title: next.title[lang] },
         }}
       />
     </section>

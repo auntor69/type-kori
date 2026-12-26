@@ -1092,4 +1092,68 @@ with the reason. Newest last.
   row built from `lessonNeighbors(id)`, and the new copy (পাস, সেরা, আগের পাঠ,
   পরের পাঠ, পাঠের পথ, and the English labels) is a first draft listed in
   `docs/VERIFY.md` item 22.
+- 2026-12-26 — **The live word bank is prebuilt at build time.** A mobile
+  Lighthouse audit of the home page scored 93 (budget: 95 or more) with a
+  270 ms total blocking time; profiling showed the practice island running
+  `buildBank` over 1,124 words on the main thread before it could draw the
+  first words. The classifier is unchanged and still pure in
+  `src/content/vocabulary.ts`; `scripts/build-wordbank.ts` (following
+  `build-dictionary.ts`) writes its output to `src/content/word-bank.json`
+  (25.7 kB raw, 4.9 kB gzip: 782 easy, 113 medium, 229 hard), and
+  `streamVocabulary` now only imports that JSON. `bun run build:wordbank`
+  regenerates the file, `bun run check:wordbank` fails when it is stale, `bun run
+  build` runs the generator before `astro build`, CI runs the check, and
+  `vocabulary.test.ts` pins freshness against `classifyWords`.
+- 2026-12-26 — **The flag theme palettes are built on first use, not at module
+  load.** `flags.ts` derived all 196 flag palettes with `flagCountries.map(flagTheme)`
+  when the module was imported, and `themes.ts` built `allThemes` on top of it.
+  The practice island imports `themes.ts` through `applySettings`, so every
+  home page paid for 196 palettes it never showed; the idle command bar and
+  settings drawer paid again. Now `allFlagThemes()` and `allThemes()` are cached
+  lazy functions, `isFlagThemeId` answers validation from the country table
+  alone, `flagThemeFor` / `getTheme` derive just the one stored flag, and the
+  command palette and settings drawer build the catalogue only while they are
+  open (`CommandBar` returns an empty list while closed; `SiteControls` filters
+  only on its open theme tab). Importing `themes.ts` in Bun fell from about
+  180 ms to under 20 ms.
+- 2026-12-26 — **The phone live stream is a compact window with a four-line
+  floor.** A phone loaded 36 words at once, which wrap to 5–6 lines (522–576 px)
+  and pushed the stats below it down from 207 px (CLS 0.071).
+  `streamWindow(activeIndex, targetLength, { allLines, narrow })` in
+  `src/lib/run.ts` now gives a narrow live practice stream 10 words at first and
+  a 12-word window after that (2 behind, the active word third, 9 ahead); the
+  next fourteen are drawn once the run starts moving, so the window stays full.
+  Practice reads `matchMedia("(max-width: 640px)")` lazily and passes `narrow:
+  narrow && infinite`, so lessons, custom texts and weak-key drills keep the wide
+  window. CSS reserves four lines for the live area on phones (`15.5rem`; three
+  lines elsewhere): the real Bangla face fits three, the wider fallback face
+  during a slow font load can wrap the same words onto a fourth, and the stats
+  hold still in both cases. The live page also skips the throwaway first run
+  (no `infinite`/`vocabulary` on the placeholder) and does not top up the idle
+  stream before the first keystroke. Mobile Lighthouse on the final build gave
+  100, 100 and 96 in three runs on the same machine (TBT 80, 10 and 210 ms; CLS
+  0.002, 0.002 and 0), against 84–89 for the previous head in the same noisy
+  session; desktop was 100 across the board. With the feature commits on top,
+  alternating runs against that perf-only build gave 95, 97 and 99 for the
+  final head (TBT 260, 200 and 140 ms; CLS 0) beside 98, 86 and 98 for the
+  perf-only build, so the features cost nothing measurable on the home page.
+- 2026-12-26 — **Lesson results lead to the next lesson, and the index marks
+  where to start.** `LessonRun` gains `next?: { href, title } | null`, filled by
+  each lesson page from `lessonNeighbors` at build time and carried to the
+  island in its props, so the practice island never imports the lesson content.
+  The results panel shows a **Next lesson: <name> →** link (the last lesson has
+  none) and an **All lessons** link, both only on lesson pages. On the lessons
+  index the inline script marks the first card, in path order, whose stored
+  record has no `completedAt` with a **Start here** pill; a learner with every
+  lesson passed sees no pill. The cards stay static and the script only reveals
+  a pill element that is already in the markup.
+- 2026-12-26 — **The game keeps a local best score for each speed.**
+  `src/lib/gameScores.ts` stores `Partial<Record<GameLevel, number>>` under
+  `tk:v1:game`; its parser keeps only the three known speeds and finite,
+  non-negative numbers. `recordGameScore` replaces a best only with a strictly
+  higher positive score, so a zero or an equal score never shows **New best!**.
+  The score is shown under the controls for the chosen speed and on the
+  round-over card. The backup file gains a `game` field (create, parse and
+  apply); files exported before it read as an empty record, and `resetAll`
+  clears the key with the rest of the `tk:v1:` prefix.
 

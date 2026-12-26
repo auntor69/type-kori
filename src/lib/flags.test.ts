@@ -4,10 +4,12 @@ import { contrastRatio, hueDistance, hueOf, saturation } from "./colors";
 import {
   FLAG_SOFT_CONTRAST,
   FLAG_TEXT_CONTRAST,
+  allFlagThemes,
   flagCountries,
   flagEmoji,
+  flagThemeFor,
   flagThemeId,
-  flagThemes,
+  isFlagThemeId,
 } from "./flags";
 import { allThemes, getTheme, isThemeId } from "./themes";
 
@@ -49,6 +51,8 @@ describe("flag table", () => {
 });
 
 describe("flag themes", () => {
+  const flagThemes = allFlagThemes();
+
   it("builds one theme per country, with unique ids", () => {
     expect(flagThemes.length).toBe(flagCountries.length);
 
@@ -59,7 +63,7 @@ describe("flag themes", () => {
       const country = flagCountries[index];
       expect(theme.id).toBe(flagThemeId(country.code));
       expect(theme.label).toContain(country.name);
-      expect(allThemes).toContain(theme);
+      expect(allThemes()).toContain(theme);
       expect(isThemeId(theme.id)).toBe(true);
     }
   });
@@ -151,5 +155,15 @@ describe("flag themes", () => {
 
   it("resolves a flag theme by id", () => {
     expect(getTheme("flag-se").label).toContain("Sweden");
+  });
+
+  it("recognises and builds one flag without building all of them", () => {
+    expect(isFlagThemeId("flag-bd")).toBe(true);
+    expect(isFlagThemeId("flag-zz")).toBe(false);
+    expect(isFlagThemeId("flag-BD")).toBe(false);
+    expect(isFlagThemeId("nord")).toBe(false);
+    expect(isThemeId("flag-zz")).toBe(false);
+    expect(flagThemeFor("flag-zz")).toBeUndefined();
+    expect(flagThemeFor("flag-bd")?.id).toBe("flag-bd");
   });
 });

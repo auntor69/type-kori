@@ -46,6 +46,61 @@ export const STREAM_HEAD = STREAM_EXTENSION;
 /** How many recent text ids are excluded when drawing the next fixed text. */
 export const HISTORY_LIMIT = 6;
 
+/** The rendered stream on a wide screen: a line of context, three lines ahead. */
+export const STREAM_BACK = 12;
+export const STREAM_AHEAD = 36;
+/**
+ * The rendered stream on a phone: twelve words, about three lines — the height
+ * the empty page reserves. That block fits on the screen, the live stats below
+ * it stay put when the first words arrive, and the first render builds a third
+ * of the nodes a wide window does.
+ */
+export const STREAM_BACK_NARROW = 2;
+export const STREAM_AHEAD_NARROW = 10;
+
+/** The slice of the target the island renders, as `[start, end)` indices. */
+export interface StreamWindow {
+  start: number;
+  end: number;
+}
+
+/**
+ * The part of the target to render around the caret.
+ *
+ * Before this, every screen rendered one line of committed words and three
+ * lines of pending ones at the wide page width. On a 390px phone that was nine
+ * lines tall: the words area grew from the reserved 207px to 520–576px the
+ * moment the live run arrived (a 0.07 layout shift, the only one Lighthouse
+ * still found), the block was taller than the rest of the page, and every
+ * first render built that many nodes under a throttled CPU. A narrow stream
+ * keeps a compact window instead: the active word is always the third word of
+ * the block once the stream is under way, so the block slides through the
+ * window at a steady height while the pending words ahead stay readable. A fixed
+ * target (a lesson, a paste, a drill) passes `narrow: false` and keeps the
+ * wide window at every width. With "show all lines" off, the window is one
+ * word back and twelve ahead, as before.
+ */
+export function streamWindow(
+  activeIndex: number,
+  targetLength: number,
+  options: { allLines: boolean; narrow: boolean },
+): StreamWindow {
+  const index = Math.max(0, Math.min(activeIndex, targetLength));
+  if (!options.allLines) {
+    return { start: Math.max(0, index - 1), end: Math.min(targetLength, index + 12) };
+  }
+  if (options.narrow) {
+    return {
+      start: Math.max(0, index - STREAM_BACK_NARROW),
+      end: Math.min(targetLength, index + STREAM_AHEAD_NARROW),
+    };
+  }
+  return {
+    start: Math.max(0, index - STREAM_BACK),
+    end: Math.min(targetLength, index + STREAM_AHEAD),
+  };
+}
+
 /** Everything needed to keep feeding words into a running target. */
 export interface WordBankHandle {
   bank: WordBank;

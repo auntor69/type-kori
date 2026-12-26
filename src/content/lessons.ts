@@ -462,6 +462,8 @@ export interface LessonsCopy {
   passedLabel: string;
   /** Badge with the best accuracy so far when the lesson is not passed yet. */
   bestLabel: string;
+  /** Badge on the first lesson whose pass criterion is still open. */
+  startHereLabel: string;
   /** Previous/next lesson links at the foot of a lesson page. */
   previousLabel: string;
   nextLabel: string;
@@ -481,6 +483,7 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
     startLabel: "পাঠ শুরু করুন",
     passedLabel: "পাস",
     bestLabel: "সেরা",
+    startHereLabel: "এখান থেকে শুরু",
     previousLabel: "আগের পাঠ",
     nextLabel: "পরের পাঠ",
     pathLabel: "পাঠের পথ",
@@ -496,6 +499,7 @@ export const lessonsCopy: Record<Lang, LessonsCopy> = {
     startLabel: "Start lesson",
     passedLabel: "Passed",
     bestLabel: "Best",
+    startHereLabel: "Start here",
     previousLabel: "Previous lesson",
     nextLabel: "Next lesson",
     pathLabel: "Lesson path",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  allThemes,
+  allThemes as buildAllThemes,
   applyThemeVars,
   exportTheme,
   getTheme,
@@ -12,6 +12,8 @@ import {
   themes,
   themeStyleVars,
 } from "./themes";
+
+const allThemes = buildAllThemes();
 
 describe("theme registry", () => {
   it("has unique ids", () => {
@@ -61,7 +63,9 @@ describe("theme registry", () => {
 
   it("rejects unknown theme ids", () => {
     expect(isThemeId("nord")).toBe(true);
+    expect(isThemeId("flag-bd")).toBe(true);
     expect(isThemeId("not-a-theme")).toBe(false);
+    expect(isThemeId("flag-zz")).toBe(false);
     expect(isThemeId(42)).toBe(false);
   });
 
