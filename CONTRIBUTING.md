@@ -47,6 +47,7 @@ bun run test            # unit tests, Vitest
 bun run test:scripts    # attribution guard, OG generator, service worker
 bun run validate:text   # content validator (111 items awaiting review is normal)
 bun run check:dictionary
+bun run check:wordbank
 bun run check:attribution
 bun run build           # must produce a clean static build
 bun run test:a11y       # axe over every built page (after build)

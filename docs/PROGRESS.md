@@ -348,3 +348,15 @@ judgement. Phase 4 follows, and Phase 3's sign-off can happen in parallel.
   but not passed), and every lesson page links to the previous and next lesson.
   Lesson progress moved to `src/lib/lessonProgress.ts` so the lessons index can
   read it without loading the rest of the progress code.
+- 2026-12-26 — performance and path polish at the owner's request ("best ever").
+  Mobile Lighthouse on the home page had scored 93 against the 95 budget. Three
+  fixes: the word bank is prebuilt into `src/content/word-bank.json`
+  (`bun run build:wordbank`, checked by `bun run check:wordbank` and CI); the
+  196 flag theme palettes and the theme catalogue are built on first use, not at
+  import; and the phone live stream draws a compact 10→12-word window with a
+  four-line floor so the stats hold still. Final mobile Lighthouse runs: 100,
+  100, 96 (TBT 80, 10, 210 ms; CLS 0.002, 0.002, 0); desktop 100s. New learner
+  path touches: **Next lesson** and **All lessons** links on lesson results, a
+  **Start here** pill on the first unpassed lesson in the index, and a local best
+  score per game speed (in the backup file too). New Bangla strings are listed
+  in `docs/VERIFY.md` item 43.

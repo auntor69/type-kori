@@ -25,6 +25,32 @@ All notable changes to Type Kori are recorded in this file. The format follows
   passed.
 - Lesson pages: previous and next lesson links, with the lesson names, at the
   foot of the page.
+- Lesson results: a **Next lesson** link with the next lesson's name and an
+  **All lessons** link; both appear on lesson pages only, and the last lesson
+  keeps just the link to the index.
+- Lessons index: a **Start here** pill marks the first lesson whose pass
+  criterion is still open. A fresh browser starts at lesson 1; when every
+  lesson is passed, no card is marked.
+- Game: a personal best score for each speed, kept in local storage, carried
+  by the backup file, shown under the controls and on the round-over card, and
+  marked **New best!** when a round beats it.
+
+### Changed
+
+- The live word bank is now prebuilt at build time (`bun run build:wordbank` →
+  `src/content/word-bank.json`; CI checks it is current with
+  `bun run check:wordbank`), so the practice island loads it instead of
+  classifying 1,124 words at startup. The file is 25.7 kB raw and 4.9 kB gzip.
+- The 196 flag theme palettes are now derived on first use instead of at module
+  load. Id validation reads the flag table, a stored flag theme builds only its
+  own palette, and the command palette and the settings drawer build the full
+  theme catalogue only when they open. On the home page this removed the flag
+  palette work from every visit's startup.
+- On phones the live practice stream is a compact window: 10 words at first,
+  then a 12-word window that keeps the active word third, and the words area
+  reserves four lines. The stats below stay in place while the words arrive,
+  including while the fallback font is on screen. Fixed targets (lessons,
+  custom texts, weak-key drills) keep the full window.
 
 ## [0.1.0] — 2026-12-23
 
