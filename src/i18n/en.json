@@ -423,6 +423,8 @@
   "game.over.score": "Total score — one point per character typed",
   "game.over.again": "Play again",
   "game.over.practice": "Back to practice",
+  "game.best": "Best score",
+  "game.newBest": "New best!",
   "game.page.how.title": "How it works",
   "game.page.how.vocabulary": "The words come from the practice library's own vocabulary, so even while playing you are drilling the words real sentences are made of.",
   "game.page.how.motion": "If your system asks for less motion, the words do not fall: each one shows the time it has left, and the rules are unchanged.",

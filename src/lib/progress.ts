@@ -20,6 +20,7 @@ import {
   type CustomLibrary,
   type StoredCustomText,
 } from "./customText";
+import { loadGameScores, parseGameScores, saveGameScores, type GameScoreMap } from "./gameScores";
 import {
   loadLessonProgress,
   parseLessonProgress,
@@ -421,6 +422,8 @@ export interface Backup {
   runs: RunRecord[];
   errorMap: ErrorMap;
   lessons: LessonProgressMap;
+  /** Best score for each game speed; absent in files from before the game. */
+  game: GameScoreMap;
   /** Text the user pasted for custom practice, if there is one. */
   customText: StoredCustomText | null;
   /**
@@ -440,6 +443,7 @@ export function createBackup(storage: StorageAdapter = availableStorage()): Back
     runs: loadRuns(storage),
     errorMap: loadErrorMap(storage),
     lessons: loadLessonProgress(storage),
+    game: loadGameScores(storage),
     customText: loadCustomText(storage),
     customLibrary: loadCustomLibrary(storage),
   };
@@ -466,6 +470,8 @@ export function parseBackup(raw: unknown): Backup | null {
     errorMap: parseErrorMap(value.errorMap),
     // A file exported before lessons existed simply has none, which reads as empty.
     lessons: parseLessonProgress(value.lessons),
+    // Game best scores arrived later still: an older file simply has none.
+    game: parseGameScores(value.game),
     // Same for a file exported before custom text existed: absent reads as none.
     customText: parseStoredCustomText(value.customText),
     customLibrary: parseCustomLibrary(value.customLibrary),
@@ -497,6 +503,7 @@ export function applyBackup(backup: Backup, storage: StorageAdapter = availableS
   const runsStored = saveRuns(backup.runs, storage);
   const mapStored = saveErrorMap(backup.errorMap, storage);
   const lessonsStored = saveLessonProgress(backup.lessons, storage);
+  const gameStored = saveGameScores(backup.game, storage);
 
   const library =
     backup.customLibrary ??
@@ -508,7 +515,7 @@ export function applyBackup(backup: Backup, storage: StorageAdapter = availableS
   if (library === null) clearCustomText(storage);
   else if (!saveCustomLibrary(library, storage)) customStored = false;
 
-  return settingsStored && runsStored && mapStored && lessonsStored && customStored;
+  return settingsStored && runsStored && mapStored && lessonsStored && gameStored && customStored;
 }
 
 /** Forget everything the app owns, settings included. */

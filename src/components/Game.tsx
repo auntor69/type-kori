@@ -21,6 +21,7 @@ import {
   type GameLevel,
   type GameState,
 } from "../lib/game";
+import { loadGameScores, recordGameScore, type GameScoreMap } from "../lib/gameScores";
 import { buildVocabulary } from "../lib/run";
 
 interface Props {
@@ -67,8 +68,11 @@ export default function Game({ lang }: Props) {
   const [paused, setPaused] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [reduced, setReduced] = useState(false);
+  const [scores, setScores] = useState<GameScoreMap>({});
+  const [newBest, setNewBest] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const pausedAt = useRef<number | null>(null);
+  const recorded = useRef<GameState | null>(null);
 
   const focusInput = () => inputRef.current?.focus();
   const over = game !== null && isGameOver(game);
@@ -79,6 +83,12 @@ export default function Game({ lang }: Props) {
   useEffect(() => {
     setMode(loadAndApplySettings().inputMode);
     return onSettingsChange((settings) => setMode(settings.inputMode));
+  }, []);
+
+  // The best score per speed is read once on mount; only a finished round writes
+  // it, in the effect below.
+  useEffect(() => {
+    setScores(loadGameScores());
   }, []);
 
   // Built-in mode's word list is fetched on demand, and the game asks for it as
@@ -108,6 +118,16 @@ export default function Game({ lang }: Props) {
     return () => window.clearInterval(id);
   }, [running]);
 
+  // A finished round is written to the record once: the best score for its
+  // speed, and whether it beat the old best.
+  useEffect(() => {
+    if (game === null || !isGameOver(game) || recorded.current === game) return;
+    recorded.current = game;
+    const result = recordGameScore(game.level, game.score);
+    setScores(result.scores);
+    setNewBest(result.newBest);
+  }, [game]);
+
   const start = () => {
     const config = GAME_LEVELS[level];
     const queue = drawWords(
@@ -119,6 +139,7 @@ export default function Game({ lang }: Props) {
 
     setRoman("");
     setPaused(false);
+    setNewBest(false);
     pausedAt.current = null;
     setNow(at);
     setGame(createGame({ level, queue, now: at }));
@@ -278,6 +299,13 @@ export default function Game({ lang }: Props) {
         )}
       </div>
 
+      {/* The best score for the chosen speed, so the goal is visible before,
+          during and after a round. */}
+      <p class="mt-3 text-center text-xs text-muted">
+        {t("game.best")}:{" "}
+        <span class="font-semibold tabular-nums text-text">{scores[level] ?? "—"}</span>
+      </p>
+
       {game === null ? (
         <div class="mt-6 rounded-card border border-border bg-surface p-6">
           <p class="text-sm leading-relaxed text-muted">{t("game.instructions")}</p>
@@ -292,6 +320,15 @@ export default function Game({ lang }: Props) {
             {gameSummary(game, now).score}
           </p>
           <p class="mt-1 text-sm text-muted">{t("game.over.score")}</p>
+          {newBest && (
+            <p class="mt-3 inline-flex items-center rounded-pill border border-accent/40 bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-text">
+              {t("game.newBest")}
+            </p>
+          )}
+          <p class="mt-2 text-sm text-muted">
+            {t("game.best")}:{" "}
+            <span class="font-semibold tabular-nums text-text">{scores[game.level] ?? 0}</span>
+          </p>
 
           <dl class="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
